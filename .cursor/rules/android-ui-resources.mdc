@@ -1,0 +1,16 @@
+---
+description: Layouts, resources, ViewBinding, and navigation UI conventions
+globs: app/src/main/res/**/*
+alwaysApply: false
+---
+
+# UI & resources
+
+- Prefer ConstraintLayout for complex UIs; use styles/themes; avoid hardcoded dp/sp/colors/strings in XML.
+- ViewBinding for new layouts; keep DataBinding consistent where already wired.
+- User-facing strings → `res/values/strings.xml` (+ `values-hi` / `values-kn` when translating).
+- Colors → `colors.xml` / theme attributes; no hardcoded hex in layouts/code.
+- Shared sizes → create/use `res/values/dimens.xml`; do not invent `@dimen/_NNsdp` from removed libraries.
+- Do not reference external widgets (e.g. `com.okw.salesforce.controls.*`) unless that dependency exists.
+- Follow Material Design for controls and navigation chrome.
+- Navigate with Navigation Component (`R.id` / Safe Args). Bottom-nav IDs in `menu/bottom_navigation_menu.xml` must match graph destinations. `japaFragment` is **not** a bottom tab — open via nav actions with `japaId`.

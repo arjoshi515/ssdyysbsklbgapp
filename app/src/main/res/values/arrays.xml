@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="time_slots">
+        <item>7:30 AM - 9:30 AM</item>
+        <item>9:30 AM - 11:30 AM</item>
+    </string-array>
+</resources>

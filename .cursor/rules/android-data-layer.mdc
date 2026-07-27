@@ -1,0 +1,14 @@
+---
+description: Room, Repository, SharedPref, and Constants conventions
+globs: app/src/main/java/com/example/app/data/**/*.{kt,java}
+alwaysApply: false
+---
+
+# Data layer
+
+- Room access only via `JapaRepository` (or future repositories) on `Dispatchers.IO`.
+- Expose `LiveData` / `Flow` / suspend results to ViewModels — never DAO from Fragments/Activities.
+- Schema changes require version bump + `Migration`; do not rely on `fallbackToDestructiveMigration()` for production decisions without documenting in `ai-context/`.
+- EncryptedSharedPreferences keys belong in `constants/Constants.kt` (via `common/SharedPref`).
+- Feature language uses `LanguageManager` (`language_pref` / `selected_language`) — do not invent a third language store; consolidate before adding keys.
+- New Entity / DAO query / Repository API → update `ai-context/database-schema.md` and `api-catalog.md`.

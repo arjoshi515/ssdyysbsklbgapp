@@ -1,0 +1,152 @@
+# Change Log
+
+## 2026-07-27 01:30 — Home overlay, banner carousel, feed details, login→Home
+
+### Files
+- `HSVJMainActivity`, `layout_topbar`, `activity_hsvj_main`, `HomeFragment`, `fragment_home`
+- `FeedsAdapter`, `item_feed`, `FeedDetailsFragment` (replaces bottom sheet)
+- `JapaHostFragment` (toolbar history), `LoginActivity` → `HSVJMainActivity`
+- `Constants.PROFILE_NAME` / `PROFILE_MOBILE`; Settings reused as Profile
+
+### Summary
+Why: Home uses transparent overlay icons over hero; banner peek (~5%) + dots; feed image-only opens full-page details; post-login always lands Home shell (no legacy bottom nav); drawer shows name/mobile from Firebase/SharedPref; Profile opens SettingsFragment.
+
+### Impacted modules
+- UI (shell + home + feeds + japa host)
+- Auth navigation
+- SharedPref keys
+- Documentation
+
+### Risk
+Medium — header modes and full-bleed Home must stay in sync with fragment `onResume` header calls.
+
+## 2026-07-26 23:35 — Firebase shell + home config + japa flow
+
+### Files
+- Firebase Gradle, `google-services.json` placeholder, `AuthRepository`, `HomeConfigRepository`
+- `HSVJMainActivity`, `HomeFragment`, adapters, offline JSON, deep links, FCM service
+- Japa selection/history/increment UX; nav graph without Settings
+- `firestore.rules`, `FIREBASE_SETUP.md`, `ai-context/ai-summary.md`
+
+### Summary
+Why: convert the app toward the Firebase single-activity shell with role-ready auth, offline home config, and updated Japa navigation while reusing existing Room japa feature and DeeplinkHandler.
+
+### Impacted modules
+- Application / DI entry
+- UI (shell + home)
+- Manifest / Deep links
+- Navigation
+- Repository (firebase)
+- Rules / Documentation
+
+### Risk
+High — new Firebase dependency and launcher path; requires real Firebase project config before Auth/Firestore/FCM work online.
+
+## 2026-07-26 23:05 — Migrate .cursorrules → .cursor/rules/*.mdc
+
+### Files
+- `.cursor/rules/android-architecture.mdc`
+- `.cursor/rules/android-code-conventions.mdc`
+- `.cursor/rules/kotlin-android-style.mdc`
+- `.cursor/rules/android-ui-resources.mdc`
+- `.cursor/rules/android-data-layer.mdc`
+- `.cursor/rules/android-testing.mdc`
+- `.cursor/rules/ai-context-maintenance.mdc`
+- `.cursorrules` (deleted)
+- `ai-context/architecture.md`, `ai-summary.md`, `change-log.md`
+
+### Summary
+Why: Cursor loads project rules from `.cursor/rules/*.mdc`; migrating from monolithic `.cursorrules` JSON keeps enforcement discoverable, scoped by globs, and aligned with `ai-context/` narrative docs.
+
+### Impacted modules
+- Rules
+- Documentation
+
+### Risk
+Medium — rules system change; agents must use `.mdc` files going forward (old `.cursorrules` removed to avoid dual sources of truth).
+
+## 2026-07-26 23:00 — Merge full source-scan findings into context
+
+### Files
+- `ai-context/ai-summary.md`
+- `ai-context/service-flows.md`
+- `ai-context/architecture.md`
+- `ai-context/change-log.md`
+
+### Summary
+Why: the post-regeneration source scan surfaced shipping bugs and wiring gaps (japa count/session desync, login test user insert, push stack fully unwired, shell ClassCast/compile blockers) that must be in session-start context so agents do not assume those flows work.
+
+### Impacted modules
+- Documentation (`ai-context/**`)
+
+### Risk
+Low — docs only; highlights existing product risks (japa counter / push / auth helpers).
+
+## 2026-07-26 22:58 — Full AI context regeneration from source
+
+### Files
+- `ai-context/architecture.md`
+- `ai-context/api-catalog.md`
+- `ai-context/service-flows.md`
+- `ai-context/database-schema.md`
+- `ai-context/dependency-map.md`
+- `ai-context/module-responsibilities.md`
+- `ai-context/change-log.md`
+- `ai-context/ai-summary.md`
+
+### Summary
+Why: regenerate application context end-to-end from the live Android codebase using `.cursorrules` `ai_context_auto_update` schemas so session-start docs match shipping MVVM/Room/Navigation reality (not incremental review fragments).
+
+### Impacted modules
+- Documentation (`ai-context/**`)
+
+### Risk
+Low — narrative documentation only; no runtime/security change. Risk if regeneration drifts from code is mitigated by source-grounded rewrite.
+
+## 2026-07-26 22:55 — Audit follow-up: remaining context + test package
+
+### Files
+- `ai-context/*` (language/deeplink/login/timeout/dead-API/dialog notes)
+- `.cursorrules` (dimens guidance)
+- `app/src/androidTest/.../ExampleInstrumentedTest.kt` (package assert → `com.example.app`)
+
+### Summary
+Why: close leftover inaccuracies from the full codebase audit — deep-link not handled on Main, login trampoline target, screen-timeout drift, unused DAO/dialog/utils, Authorization key, dimens rule realism.
+
+### Impacted modules
+- Rules, Documentation, androidTest
+
+### Risk
+Low — docs + one test assertion; no product behavior change.
+
+## 2026-07-26 22:50 — Review pass: close documentation gaps
+
+### Files
+- `.cursorrules` (lint, language/nav/custom-view rules, self_update + refresh triggers)
+- `ai-context/*`
+
+### Summary
+Why: first review found inaccurate or missing project facts that would mislead future AI edits — dual language stores, bottom-nav vs japaFragment, History remarks stub, NotificationRenderer→DeepLinking Manifest gap, ktlint not configured, orphan CustomTextView.
+
+### Impacted modules
+- Rules
+- Documentation (ai-context)
+
+### Risk
+Low — docs/rules only; no runtime change.
+
+## 2026-07-26 22:45 — Bootstrap AI application context
+
+### Files
+- `.cursorrules`
+- `ai-context/*` (initial scaffold)
+
+### Summary
+Why: enable session-start context for AI agents so changes stay aligned with the real MVVM + Room + Navigation Android codebase (rules were previously Flutter-oriented).
+
+### Impacted modules
+- Rules (`.cursorrules`)
+- Documentation (`ai-context/**`)
+
+### Risk
+Medium — documentation/rules only; incorrect context could misguide future edits (mitigated by grounding in source).

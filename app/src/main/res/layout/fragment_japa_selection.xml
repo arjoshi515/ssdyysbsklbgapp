@@ -4,13 +4,24 @@
     <data>
         <variable
             name="viewModel"
-            type="com.shreeramarchakaru.gayatrijapa.ui.selection.JapaSelectionViewModel" />
+            type="com.example.app.ui.selection.JapaSelectionViewModel" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:padding="16dp">
+
+        <ImageView
+            android:id="@+id/ivHistory"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:contentDescription="@string/history"
+            android:src="@drawable/ic_history"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/primary_color" />
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardGayatri"

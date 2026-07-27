@@ -1,0 +1,13 @@
+---
+description: Cross-cutting coding conventions (binding, keys, dialogs, proposals)
+alwaysApply: true
+---
+
+# Code conventions
+
+- Prefer ViewBinding for new layouts; keep DataBinding where already wired.
+- EncryptedSharedPreferences keys → `constants/Constants.kt`. Language → `LanguageManager` only for feature i18n (do not add a third store).
+- Dialogs: feature screens may use `DialogFragment`/`AlertDialog`. Prefer `dialog.BaseDialog` / `BottomBaseDialog` only when shared chrome/callbacks are needed — document new reusable dialog bases in rules + `ai-context/module-responsibilities.md`.
+- Scaffold new Activities/Fragments with Android Studio templates when practical.
+- Proposals should list files, rationale, affected packages, and lifecycle impact.
+- Prefer complete, compiling changes that handle config changes and errors; preserve existing style.

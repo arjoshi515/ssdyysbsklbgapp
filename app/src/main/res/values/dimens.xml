@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="spacing_small">8dp</dimen>
+    <dimen name="spacing_medium">12dp</dimen>
+    <dimen name="spacing_large">16dp</dimen>
+    <dimen name="hero_banner_height">200dp</dimen>
+    <dimen name="banner_slider_height">160dp</dimen>
+    <dimen name="menu_icon_size">48dp</dimen>
+    <dimen name="feed_thumb_size">72dp</dimen>
+    <dimen name="feed_image_height">180dp</dimen>
+    <dimen name="side_menu_icon">32dp</dimen>
+    <dimen name="topbar_icon">24dp</dimen>
+
+    <!-- Margins & Padding -->
+    <dimen name="margin_tiny">4dp</dimen>
+    <dimen name="margin_small">12dp</dimen>
+    <dimen name="margin_medium">16dp</dimen>
+    <dimen name="margin_10dp">10dp</dimen>
+
+    <dimen name="padding_tiny">4dp</dimen>
+    <dimen name="padding_small">8dp</dimen>
+    <dimen name="padding_medium">16dp</dimen>
+    <dimen name="recycler_padding_bottom">88dp</dimen>
+
+    <!-- Component Sizes -->
+    <dimen name="card_corner_radius">16dp</dimen>
+    <dimen name="search_bar_height">48dp</dimen>
+    <dimen name="search_bar_corner_radius">24dp</dimen>
+    <dimen name="divider_height">32dp</dimen>
+    <dimen name="icon_size_small">20dp</dimen>
+    <dimen name="fab_margin">20dp</dimen>
+
+    <!-- Elevations -->
+    <dimen name="card_elevation_low">2dp</dimen>
+    <dimen name="card_elevation_high">6dp</dimen>
+
+    <!-- Text Sizes -->
+    <dimen name="text_size_small">12sp</dimen>
+    <dimen name="text_size_medium">14sp</dimen>
+    <dimen name="text_size_large">22sp</dimen>
+
+    <dimen name="input_corner_radius">12dp</dimen>
+    <dimen name="text_size_large_title">16sp</dimen>
+    <dimen name="action_btn_size">40dp</dimen>
+    <dimen name="action_btn_radius">20dp</dimen>
+
+    <dimen name="dialog_corner_radius">16dp</dimen>
+    <dimen name="padding_large">24dp</dimen>
+    <dimen name="progress_indicator_size">36dp</dimen>
+    <dimen name="progress_indicator_thickness">4dp</dimen>
+    <dimen name="header_bg_height">130dp</dimen>
+
+    <dimen name="banner_overlap_margin">-32dp</dimen>
+
+    <!-- Tab Dots -->
+    <dimen name="dot_indicator_height">16dp</dimen>
+    <dimen name="dot_indicator_size">12dp</dimen>
+    <dimen name="dot_padding">4dp</dimen>
+    <dimen name="text_size_section_title">18sp</dimen>
+</resources>

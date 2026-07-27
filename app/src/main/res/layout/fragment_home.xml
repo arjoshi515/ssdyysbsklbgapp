@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_screen"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="@dimen/spacing_large">
+
+        <!-- Top Hero Section with Rounded Bottom Overlay -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <ImageView
+                android:id="@+id/ivHeroBanner"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/hero_banner_height"
+                android:contentDescription="@string/banner"
+                android:scaleType="centerCrop"
+                android:src="@drawable/gayatri_half" />
+
+            <!-- Gradient overlay for text contrast on hero image -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/hero_banner_height"
+                android:background="@drawable/bg_hero_gradient" />
+
+        </FrameLayout>
+
+        <!-- ViewPager Banner Slider (Slightly overlapped on Hero Image) -->
+
+
+            <FrameLayout
+                android:layout_marginTop="@dimen/banner_overlap_margin"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <androidx.viewpager2.widget.ViewPager2
+                    android:id="@+id/vpBanners"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/banner_slider_height"
+                    android:clipChildren="false"
+                    android:clipToPadding="false" />
+
+                <com.google.android.material.tabs.TabLayout
+                    android:id="@+id/tabBannerDots"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/dot_indicator_height"
+                    android:layout_gravity="bottom|center_horizontal"
+                    android:layout_marginBottom="@dimen/margin_small"
+                    android:background="@android:color/transparent"
+                    app:tabBackground="@drawable/selector_banner_dot"
+                    app:tabGravity="center"
+                    app:tabIndicatorHeight="0dp"
+                    app:tabMaxWidth="@dimen/dot_indicator_size"
+                    app:tabMinWidth="@dimen/dot_indicator_size"
+                    app:tabPaddingEnd="@dimen/dot_padding"
+                    app:tabPaddingStart="@dimen/dot_padding" />
+            </FrameLayout>
+
+
+        <!-- Quick Links / Menu Section -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_large"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_medium"
+                android:layout_marginEnd="@dimen/margin_medium"
+                android:text="@string/menu"
+                android:textColor="@color/primary_accent"
+                android:textSize="@dimen/text_size_section_title"
+                android:textStyle="bold" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvQuickLinks"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clipToPadding="false"
+                android:nestedScrollingEnabled="false"
+                android:paddingHorizontal="@dimen/padding_small"
+                android:paddingTop="@dimen/padding_small"
+                app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+                app:spanCount="4"
+                tools:itemCount="4"
+                tools:listitem="@android:layout/simple_list_item_1" />
+
+        </LinearLayout>
+
+        <!-- Feeds Section Header -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/margin_medium"
+            android:layout_marginTop="@dimen/spacing_large"
+            android:layout_marginEnd="@dimen/margin_medium">
+
+            <TextView
+                android:id="@+id/tvFeedsTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true"
+                android:text="@string/feeds"
+                android:textColor="@color/primary_accent"
+                android:textSize="@dimen/text_size_section_title"
+                android:textStyle="bold" />
+
+<!--            <TextView
+                android:id="@+id/btnSeeAllFeeds"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:background="?attr/selectableItemBackground"
+                android:padding="@dimen/padding_tiny"
+                android:text="@string/action_see_all"
+                android:textColor="@color/text_secondary"
+                android:textSize="@dimen/text_size_small"
+                android:textStyle="bold" />-->
+
+        </RelativeLayout>
+
+        <!-- Feeds List -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvFeeds"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipToPadding="false"
+            android:nestedScrollingEnabled="false"
+            android:paddingHorizontal="@dimen/padding_small"
+            android:paddingTop="@dimen/padding_small"
+            tools:itemCount="2"
+            tools:listitem="@android:layout/simple_list_item_2" />
+
+    </LinearLayout>
+
+</androidx.core.widget.NestedScrollView>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">गायत्री जप ऐप</string>
+    <string name="app_name">MyApplication</string>
 
     <!-- Language Selection -->
     <string name="select_language">भाषा चुनें</string>
@@ -227,4 +227,7 @@
                   भर्गो देवस्य धीमहि (Bhargo Devasya Dheemahi)
                   धियो यो नः प्रचोदयात् ||(Dhiyo Yo Nah Prachodayat) </b>]]>
     </string>
+
+    <string name="yshbe">Your Session has been expired</string>
+
 </resources>

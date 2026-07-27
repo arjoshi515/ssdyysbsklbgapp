@@ -4,7 +4,7 @@
     <data>
         <variable
             name="viewModel"
-            type="com.shreeramarchakaru.gayatrijapa.ui.settings.SettingsViewModel" />
+            type="com.example.app.ui.settings.SettingsViewModel" />
     </data>
 
     <ScrollView

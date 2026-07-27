@@ -4,7 +4,7 @@
     <data>
         <variable
             name="japa"
-            type="com.shreeramarchakaru.gayatrijapa.data.models.Japa" />
+            type="com.example.app.data.models.Japa" />
     </data>
 
     <com.google.android.material.card.MaterialCardView

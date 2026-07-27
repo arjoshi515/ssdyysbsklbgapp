@@ -29,27 +29,16 @@
         <item name="itemTextColor">@color/bottom_nav_color_selector</item>
         <item name="backgroundTint">@color/white</item>
     </style>
-    <!--<style name="BottomNavigationStyle" parent="Widget.MaterialComponents.BottomNavigationView">
-        <item name="android:background">@drawable/bottom_nav_background</item>
-        <item name="itemIconTint">@color/bottom_nav_color_selector</item>
-        <item name="itemTextColor">@color/bottom_nav_color_selector</item>
-        <item name="itemTextAppearanceActive">@style/BottomNavigationTextAppearanceActive</item>
-        <item name="itemTextAppearanceInactive">@style/BottomNavigationTextAppearanceInactive</item>
-        <item name="elevation">4dp</item>
-        <item name="labelVisibilityMode">labeled</item>
-        <item name="itemIconSize">22dp</item>
-        <item name="itemPaddingTop">6dp</item>
-        <item name="itemPaddingBottom">6dp</item>
-        <item name="android:minHeight">60dp</item>
+    <style name="FadeScrollViewStyle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:fillViewport">true</item>
+        <item name="android:fadingEdgeLength">30dp</item>
+        <item name="android:requiresFadingEdge">vertical</item>
     </style>
 
-    <style name="BottomNavigationTextAppearanceActive" parent="TextAppearance.MaterialComponents.Caption">
-        <item name="android:textSize">11sp</item>
-        <item name="android:textStyle">bold</item>
+    <style name="DialogAnimation">
+        <item name="android:windowEnterAnimation">@anim/slide_up</item>
+        <item name="android:windowExitAnimation">@anim/slide_down</item>
     </style>
-
-    <style name="BottomNavigationTextAppearanceInactive" parent="TextAppearance.MaterialComponents.Caption">
-        <item name="android:textSize">10sp</item>
-        <item name="android:textStyle">normal</item>
-    </style>-->
 </resources>

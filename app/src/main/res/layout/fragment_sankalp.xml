@@ -4,7 +4,7 @@
     <data>
         <variable
             name="viewModel"
-            type="com.shreeramarchakaru.gayatrijapa.ui.selection.sankalp.SankalpViewModel" />
+            type="com.example.app.ui.selection.sankalp.SankalpViewModel" />
     </data>
 
     <ScrollView

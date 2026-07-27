@@ -1,0 +1,59 @@
+# Architecture
+
+## Layers
+
+| Layer | Path | Role |
+|-------|------|------|
+| Application | `com.example.app.HSVJApplication` | `MultiDexApplication`; tracks whether `ui.MainActivity` is visible |
+| UI (shipping) | `com.example.app.ui.**` | Activities, Fragments, DialogFragments, Adapters; ViewBinding / DataBinding |
+| UI (legacy shell) | root `HomeFragment`, `MoreFragment`, `HSVJMainActivity` | Unregistered / incomplete migration leftovers |
+| ViewModel | `ui/**/**ViewModel.kt` | `AndroidViewModel` + `viewModelScope`; `LiveData` / `ObservableBoolean` |
+| Repository | `data/repository/JapaRepository.kt` | Sole Room gateway; `Dispatchers.IO` |
+| Room | `data/database/`, `data/models/` | `JapaDatabase` v2, `JapaDao`, entities |
+| Common | `common/SharedPref.kt`, `NotificationRenderer.java` | Encrypted prefs; push notification UI |
+| Constants | `constants/Constants.kt`, `HeaderTypes.kt` | Keys + shell header enum |
+| Utils | `utils/**` | `LanguageManager`, `LogUtils`, `DateUtils`, language UI helpers |
+| Dialog | `dialog/**` | `BaseDialog`, `MessageDialog`, unused `BottomBaseDialog` |
+| Navigation | `res/navigation/navigation.xml` | Nav graph + Safe Args; bottom nav in `MainActivity` |
+| Deep links | `DeepLinking.kt`, `DeeplinkHandler.kt` | Trampoline + router (partially stubbed; Manifest gaps) |
+
+Strict flow: **UI → ViewModel → Repository → DAO / SharedPref → LiveData back to UI**.
+
+No DI framework: every ViewModel builds `JapaDatabase.getDatabase(app)` + `JapaRepository` in `init`.
+
+## Key Abstractions
+
+- **`JapaRepository`** — auth, japa, sessions, settings (`japa_increment`, `screen_timeout`).
+- **`JapaDatabase`** — DB name `japa_database`; seed Gayatri japa + settings; `MIGRATION_1_2`; `fallbackToDestructiveMigration()`.
+- **`ui.BaseActivity`** — `LanguageManager.attachBaseContext` / `changeLanguage` for Splash, Login, Main.
+- **Root `BaseActivity`** — Glide, deep-link extras, external browser, `launchLoginActivity` (currently starts Main, not Login).
+- **`utils.common.BaseFragment`** — feature fragments (selection, sankalp, japa, history).
+- **Root `BaseFragment`** — shell Home/More + `OnFragmentInteractionListener` / `HeaderTypes`.
+- **`LanguageSelectionDialogFragment`** — sets `LanguageManager` language then restarts into `MainActivity`.
+- **`DeeplinkHandler`** — `linktype` 1–4; only TYPE_EXTERNAL fully live.
+- **Navigation Component** — startDestination `japaSelectionFragment`; `japaId: Long` on sankalp/japa.
+
+## Cross-cutting Concerns
+
+- **Language (dual stores):** feature = `LanguageManager` (`language_pref` / `selected_language`, en|hi|kn); shell More = Encrypted `Constants.LANGUAGE` (en|ar, broken vs root BaseActivity). Locales: `values`, `values-hi`, `values-kn`.
+- **Security storage:** EncryptedSharedPreferences file `ooredoo_isimpel` (AES256_SIV / AES256_GCM) via `SharedPref`.
+- **Auth:** local Room `users.isLoggedIn` only.
+- **Push:** `NotificationRenderer` → `DeepLinking` (not in Manifest); shipping Main does not call `DeeplinkHandler`.
+- **Networking:** Retrofit/OkHttp on classpath; no app API layer.
+- **Images / logging / coroutines:** Glide; `LogUtils`; `viewModelScope` + IO in repository.
+- **Resources gaps:** no `dimens.xml`; `fragment_home.xml` references external `com.okw.salesforce.controls.*` and `@dimen/_10sdp`.
+- **Performance risks:** `HistoryViewModel.observeForever` without remove; duplicate Repository instances per VM.
+- **Host mismatch:** root `BaseFragment` requires root `BaseActivity` — Home/More cannot attach to `ui.MainActivity` without ClassCastException.
+- **Japa counter bugs:** `_currentCount` not seeded on load; session id not bound to `currentSession`; quick-count LiveData never true.
+- **Legacy compile blockers:** `HSVJMainActivity` / `MoreFragment` reference missing layouts, `AppAnalytic`, `com.okw.salesforce.constants`.
+
+## Decisions Log
+
+- **2026-07-26** — Migrated enforced rules from `.cursorrules` → `.cursor/rules/*.mdc` (narrative docs stay in `ai-context/`).
+- **2026-07-26** — Full context regeneration from live source per `ai_context_auto_update` schemas (supersedes incremental review notes for narrative accuracy; prior decision bullets retained below).
+- **2026-07-26** — Package migrated from `com.shreeramarchakaru.gayatrijapa` to `com.example.app`; MVVM + Room + Navigation remain source of truth.
+- **2026-07-26** — Application context lives in `ai-context/`; enforced coding rules in `.cursor/rules/*.mdc`.
+- **2026-07-26** — Review pass documented dual language stores, bottom-nav vs `japaFragment`, History remarks stub, NotificationRenderer→DeepLinking Manifest gap.
+- **Prior** — Room v2 adds `japas.isStarted` and `japas.completedAt` via `MIGRATION_1_2`.
+- **Prior** — Default seed: Gayatri Japa target 1008; `japa_increment=10`, `screen_timeout=120000`.
+- **Prior** — Dual BaseActivity kept: root shell vs `ui` language-aware feature base (consolidate later).

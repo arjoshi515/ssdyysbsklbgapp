@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">ಗಾಯತ್ರಿ ಜಪ ಆ್ಯಪ್</string>
+    <string name="app_name">MyApplication</string>
 
     <!-- Language Selection -->
     <string name="select_language">ಭಾಷೆ ಆಯ್ಕೆಮಾಡಿ</string>
@@ -222,4 +222,6 @@
                   ಭರ್ಗೋ ದೇವಸ್ಯ ಧೀಮಹಿ (Bhargo Devasya Dheemahi)
                   ಧಿಯೋ ಯೋ ನಃ ಪ್ರಚೋದಯಾತ್ ||(Dhiyo Yo Nah Prachodayat) </b>]]>
     </string>
+
+    <string name="yshbe">Your Session has been expired</string>
 </resources>

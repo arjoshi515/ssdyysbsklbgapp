@@ -5,7 +5,7 @@
         <import type="android.view.View" />
         <variable
             name="viewModel"
-            type="com.shreeramarchakaru.gayatrijapa.ui.history.HistoryViewModel" />
+            type="com.example.app.ui.history.HistoryViewModel" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout

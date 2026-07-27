@@ -6,7 +6,7 @@
 
         <variable
             name="viewModel"
-            type="com.shreeramarchakaru.gayatrijapa.ui.japa.JapaViewModel" />
+            type="com.example.app.ui.japa.JapaViewModel" />
     </data>
     <ScrollView
         android:layout_width="match_parent"
@@ -27,9 +27,19 @@
             android:textColor="@color/primary_color"
             android:textSize="24sp"
             android:textStyle="bold"
-            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/ivIncrementSettings"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageView
+            android:id="@+id/ivIncrementSettings"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:contentDescription="@string/change_increment"
+            android:src="@android:drawable/ic_menu_manage"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/tvJapaName"
+            app:tint="@color/primary_color" />
 
         <!-- Status indicator -->
         <TextView

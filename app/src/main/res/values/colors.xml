@@ -11,16 +11,28 @@
     <color name="background_color">#FAFAFA</color>
     <color name="surface_color">#FFFFFF</color>
 
-    <color name="text_primary">#212121</color>
-    <color name="text_secondary">#757575</color>
-
     <color name="white">#FFFFFF</color>
     <color name="black">#000000</color>
     <color name="light_gray">#F5F5F5</color>
     <color name="gray">#9E9E9E</color>
+    <color name="red">#F44336</color>
+    <color name="pigment_red">#C62828</color>
 
 
     <color name="success_color">#FF4CAF50</color>
     <color name="warning_color">#FFFF9800</color>
     <color name="info_color">#FF2196F3</color>
+
+
+    <color name="text_primary">#1A1A1A</color>
+    <color name="text_hint">#9E9E9E</color>
+    <color name="divider_color">#E0E0E0</color>
+    <color name="icon_dark">#424242</color>
+    <color name="bg_action_btn">#E8F5E9</color>
+    <color name="header_gradient_start">#E8EFF8</color>
+
+    <color name="bg_screen">#F5F7FA</color>
+    <color name="card_background">#FFFFFF</color>
+    <color name="primary_accent">#2E7D32</color>
+    <color name="text_secondary">#757575</color>
 </resources>

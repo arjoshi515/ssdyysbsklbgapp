@@ -1,0 +1,136 @@
+{
+  "heroImageUrl": "",
+  "banners": {
+    "list": [
+      {
+        "bannerid": "100",
+        "filename": "tets national",
+        "imageurl": "https://lh3.googleusercontent.com/d/1cxkyh9-NZ01DZQgQh0fl-BaknMhyy_sF",
+        "order": "1",
+        "interval": "2",
+        "activationdate": "10/3/2024 12:00:00 AM",
+        "url": ""
+      },
+      {
+        "bannerid": "102",
+        "filename": "test banner 001",
+        "imageurl": "https://lh3.googleusercontent.com/d/1cxkyh9-NZ01DZQgQh0fl-BaknMhyy_sF",
+        "order": "1",
+        "interval": "2",
+        "activationdate": "10/3/2024 12:00:00 AM",
+        "url": ""
+      },
+      {
+        "bannerid": "103",
+        "filename": "test Banner 9988",
+        "imageurl": "https://lh3.googleusercontent.com/d/1cxkyh9-NZ01DZQgQh0fl-BaknMhyy_sF",
+        "order": "3",
+        "interval": "2",
+        "activationdate": "10/3/2024 12:00:00 AM",
+        "url": ""
+      }
+    ],
+    "status_code": "0",
+    "status_desc": "success"
+  },
+  "menus": {
+    "list": [
+      {
+        "name": "JAPA",
+        "code": "M0001",
+        "imageurl": "https://lh3.googleusercontent.com/d/1THh72xJ90RIVpC7d-0WaKMAs0f2aKqij",
+        "linkurl": "ALL##REDIRECT##JAPA",
+        "order": "1",
+        "linktype": "1"
+      },
+      {
+        "name": "Register",
+        "code": "M0002",
+        "imageurl": "https://lh3.googleusercontent.com/d/1THh72xJ90RIVpC7d-0WaKMAs0f2aKqij",
+        "linkurl": "https://script.google.com/macros/s/AKfycbxl4Ff1jNaAHycnpF1HLd318XVXHJakfKNkmjSZ5KC33ucVc21N8KkftF1LTvRaUFsm/exec",
+        "order": "2",
+        "linktype": "3"
+      },
+      {
+        "name": "Register",
+        "code": "M0003",
+        "imageurl": "https://lh3.googleusercontent.com/d/1THh72xJ90RIVpC7d-0WaKMAs0f2aKqij",
+        "linkurl": "https://script.google.com/macros/s/AKfycbxl4Ff1jNaAHycnpF1HLd318XVXHJakfKNkmjSZ5KC33ucVc21N8KkftF1LTvRaUFsm/exec",
+        "order": "3",
+        "linktype": "2"
+      },
+      {
+        "name": "PDF",
+        "code": "M0004",
+        "imageurl": "https://lh3.googleusercontent.com/d/1THh72xJ90RIVpC7d-0WaKMAs0f2aKqij",
+        "linkurl": "https://www.google.com/",
+        "order": "4",
+        "linktype": "4"
+      }
+    ],
+    "status_code": "0",
+    "status_desc": "success"
+  },
+  "feeds": {
+    "count": 2,
+    "list": [
+      {
+        "imgurl": "https://lh3.googleusercontent.com/d/1THh72xJ90RIVpC7d-0WaKMAs0f2aKqij",
+        "id": 100,
+        "title": "Inaguration",
+        "dsec": "Banner Inaguration",
+        "summery": "<p>Sahabat MOBO!</p><p>Berikut panduan lengkap <strong>Cek Status Paket Data</strong> di i-Simpel</p>",
+        "linkurl": "ALL##REDIRECT##FEEDDETAILS",
+        "linktype": "1"
+      },
+      {
+        "imgurl": "https://lh3.googleusercontent.com/d/1THh72xJ90RIVpC7d-0WaKMAs0f2aKqij",
+        "id": 101,
+        "title": "Update on aradane",
+        "dsec": "Update on aradane",
+        "summery": "<p>Sahabat MOBO!</p><p>Berikut panduan lengkap <strong>Cek Status Paket Data</strong> di i-Simpel</p>",
+        "linkurl": "ALL##REDIRECT##FEEDDETAILS",
+        "linktype": "1"
+      }
+    ],
+    "status_code": "0",
+    "status_desc": "Success"
+  },
+  "sidemenu": {
+    "sidemenu": [
+      {
+        "name": "JAPA",
+        "code": "SM0001",
+        "imageurl": "https://lh3.googleusercontent.com/d/1THh72xJ90RIVpC7d-0WaKMAs0f2aKqij",
+        "linkurl": "ALL##REDIRECT##JAPA",
+        "order": "1",
+        "linktype": "1"
+      },      {
+        "name": "JAPA TRACKER",
+        "code": "SM0002",
+        "imageurl": "https://lh3.googleusercontent.com/d/1THh72xJ90RIVpC7d-0WaKMAs0f2aKqij",
+        "linkurl": "ALL##REDIRECT##JAPATRACKER",
+        "order": "2",
+        "linktype": "1"
+      },
+      {
+        "name": "Register",
+        "code": "SM0003",
+        "imageurl": "https://lh3.googleusercontent.com/d/1THh72xJ90RIVpC7d-0WaKMAs0f2aKqij",
+        "linkurl": "https://script.google.com/macros/s/AKfycbxl4Ff1jNaAHycnpF1HLd318XVXHJakfKNkmjSZ5KC33ucVc21N8KkftF1LTvRaUFsm/exec",
+        "order": "3",
+        "linktype": "3"
+      },
+      {
+        "name": "Register",
+        "code": "SM0004",
+        "imageurl": "https://lh3.googleusercontent.com/d/1THh72xJ90RIVpC7d-0WaKMAs0f2aKqij",
+        "linkurl": "https://script.google.com/macros/s/AKfycbxl4Ff1jNaAHycnpF1HLd318XVXHJakfKNkmjSZ5KC33ucVc21N8KkftF1LTvRaUFsm/exec",
+        "order": "4",
+        "linktype": "2"
+      }
+    ],
+    "status_code": "0",
+    "status_desc": "success"
+  }
+}

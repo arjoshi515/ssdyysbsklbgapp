@@ -5,7 +5,7 @@
         <import type="android.view.View" />
         <variable
             name="viewModel"
-            type="com.shreeramarchakaru.gayatrijapa.ui.splash.SplashViewModel" />
+            type="com.example.app.ui.splash.SplashViewModel" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout

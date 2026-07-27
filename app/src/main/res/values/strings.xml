@@ -1,5 +1,13 @@
 <resources>
-    <string name="app_name">Gayatri Japa App</string>
+    <string name="app_name">Gayatri Japa</string>
+    <string name="home">Home</string>
+    <string name="banner">Banner</string>
+    <string name="profile">Profile</string>
+    <string name="notifications">Notifications</string>
+    <string name="login_or_profile">Login / Profile</string>
+    <string name="browser">Browser</string>
+    <string name="pdf">PDF</string>
+    <string name="inbox_empty_placeholder">No notifications yet. Push inbox will list FCM messages here.</string>
 
         <!-- Language Selection -->
         <string name="select_language">Select Language</string>
@@ -228,4 +236,34 @@
                   ಭರ್ಗೋ ದೇವಸ್ಯ ಧೀಮಹಿ (Bhargo Devasya Dheemahi)
                   ಧಿಯೋ ಯೋ ನಃ ಪ್ರಚೋದಯಾತ್ ||(Dhiyo Yo Nah Prachodayat) </b>]]>
     </string>
+
+    <string name="yshbe">Your Session has been expired</string>
+    <string name="confirmation">Confirmation</string>
+    <string name="ayswtlya">Are you sure want to <b>Logout</b> your account?</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+
+    <string name="label_total_japa_count">Total Japa Count</string>
+    <string name="label_total_records">Total Records</string>
+    <string name="default_count">0</string>
+    <string name="hint_search">Search by name, phone or slot no</string>
+
+    <!-- Accessibility Descriptions -->
+    <string name="cd_filter">Filter search results</string>
+    <string name="cd_add_entry">Add new record</string>
+
+    <string name="hint_slot_number">Slot Number</string>
+    <string name="hint_date">Date (e.g. 24-Jul-2026)</string>
+    <string name="hint_name">Name</string>
+    <string name="hint_phone">Phone number</string>
+    <string name="hint_age">Age</string>
+    <string name="hint_slot_time">Slot Time (e.g. 7:30 AM - 9:30 AM)</string>
+    <string name="hint_japa_count">Japa Count</string>
+    <string name="cd_call">Call contact</string>
+    <string name="msg_please_wait">Please wait…</string>
+    <string name="msg_no_data">No records found</string>
+
+    <string name="menu">Quick Access</string>
+    <string name="feeds">Feeds &amp; Updates</string>
+    <string name="action_see_all">See All</string>
 </resources>
