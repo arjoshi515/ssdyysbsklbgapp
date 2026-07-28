@@ -1,5 +1,24 @@
 # Change Log
 
+## 2026-07-28 — Toolbar spacing, drawer footer, DayNight attrs, localization
+
+### Files
+- `HSVJMainActivity` (overlay vs below-toolbar constraints; no extra padding)
+- `activity_hsvj_main` (Language Settings, version, GYS)
+- `styles.xml` + layouts (theme attrs for DayNight)
+- `values` / `values-hi` / `values-kn` strings; hardcoded UI → `@string`
+
+### Summary
+Why: remove double top gap on non-Home pages, Home transparent overlay, drawer language/version/developer, system dark mode via Material attrs, keep en/hi/kn in sync.
+
+### Impacted modules
+- UI shell / drawer
+- Resources / themes
+- Localization
+
+### Risk
+Medium — constraint switching for Home overlay; Material default dark palette (no custom night colors).
+
 ## 2026-07-27 01:30 — Home overlay, banner carousel, feed details, login→Home
 
 ### Files

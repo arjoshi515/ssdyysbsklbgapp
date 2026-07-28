@@ -3,7 +3,7 @@
     <data>
         <variable
             name="japa"
-            type="com.example.app.data.models.Japa" />
+            type="com.shreeramarchakaru.gysrayarmattapp.data.models.Japa" />
     </data>
 
     <LinearLayout
@@ -16,7 +16,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
-            android:text="🎉 Congratulations! 🎉"
+            android:text="@string/congratulations_banner"
             android:textSize="18sp"
             android:textStyle="bold"
             android:textColor="@color/accent_color" />
@@ -33,9 +33,9 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="What would you like to do next?"
+            android:text="@string/what_would_you_like_next"
             android:textSize="14sp"
-            android:textColor="@color/text_secondary" />
+            android:textColor="?android:attr/textColorSecondary" />
 
     </LinearLayout>
 </layout>

@@ -12,7 +12,7 @@
     app:cardCornerRadius="@dimen/card_corner_radius"
     app:cardElevation="@dimen/card_elevation_low"
     app:strokeWidth="0dp"
-    app:cardBackgroundColor="@color/card_background">
+    app:cardBackgroundColor="?attr/colorSurface">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
@@ -27,7 +27,7 @@
             android:layout_marginEnd="@dimen/margin_small"
             android:ellipsize="end"
             android:maxLines="1"
-            android:textColor="@color/text_primary"
+            android:textColor="?attr/colorOnSurface"
             android:textSize="@dimen/text_size_large_title"
             android:textStyle="bold"
             app:layout_constraintEnd_toStartOf="@id/tvSlotNumber"
@@ -58,7 +58,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/margin_tiny"
             android:layout_marginEnd="@dimen/margin_small"
-            android:textColor="@color/text_secondary"
+            android:textColor="?android:attr/textColorSecondary"
             android:textSize="@dimen/text_size_medium"
             app:layout_constraintEnd_toStartOf="@id/btnCall"
             app:layout_constraintStart_toStartOf="parent"

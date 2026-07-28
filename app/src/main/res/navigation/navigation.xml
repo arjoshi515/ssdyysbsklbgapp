@@ -6,7 +6,7 @@
 
     <fragment
         android:id="@+id/japaSelectionFragment"
-        android:name="com.example.app.ui.selection.JapaSelectionFragment"
+        android:name="com.shreeramarchakaru.gysrayarmattapp.ui.selection.JapaSelectionFragment"
         android:label="Japa Selection">
         <action
             android:id="@+id/action_selection_to_sankalp"
@@ -21,7 +21,7 @@
 
     <fragment
         android:id="@+id/sankalpFragment"
-        android:name="com.example.app.ui.selection.sankalp.SankalpFragment"
+        android:name="com.shreeramarchakaru.gysrayarmattapp.ui.selection.sankalp.SankalpFragment"
         android:label="Sankalp">
         <action
             android:id="@+id/action_sankalp_to_japa"
@@ -34,7 +34,7 @@
 
     <fragment
         android:id="@+id/japaFragment"
-        android:name="com.example.app.ui.japa.JapaFragment"
+        android:name="com.shreeramarchakaru.gysrayarmattapp.ui.japa.JapaFragment"
         android:label="Japa">
         <argument
             android:name="japaId"
@@ -47,7 +47,7 @@
 
     <fragment
         android:id="@+id/historyFragment"
-        android:name="com.example.app.ui.history.HistoryFragment"
+        android:name="com.shreeramarchakaru.gysrayarmattapp.ui.history.HistoryFragment"
         android:label="History" />
 
 </navigation>

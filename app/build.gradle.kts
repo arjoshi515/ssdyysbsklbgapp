@@ -8,11 +8,11 @@ plugins {
 }
 
 android {
-    namespace = "com.example.app"
+    namespace = "com.shreeramarchakaru.gysrayarmattapp"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.example.app"
+        applicationId = "com.shreeramarchakaru.gysrayarmattapp"
         minSdk = 24
         targetSdk = 36
         versionCode = 1
@@ -102,6 +102,7 @@ dependencies {
     implementation(libs.firebase.auth)
     implementation(libs.firebase.firestore)
     implementation(libs.firebase.messaging)
+    implementation(libs.firebase.database)
     implementation(libs.firebase.storage)
     implementation(libs.firebase.analytics)
 

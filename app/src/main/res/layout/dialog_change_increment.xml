@@ -9,14 +9,14 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Set how many japas should be added with each tap on the japa image:"
+            android:text="@string/increment_instruction"
             android:textSize="14sp" />
 
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:hint="Increment Value">
+            android:hint="@string/increment_value">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etIncrement"
@@ -31,8 +31,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="Recommended: 1, 5, 10, or 108"
-            android:textColor="@color/text_secondary"
+            android:text="@string/increment_recommendation"
+            android:textColor="?android:attr/textColorSecondary"
             android:textSize="12sp" />
 
     </LinearLayout>

@@ -5,13 +5,13 @@
         <import type="android.view.View" />
         <variable
             name="viewModel"
-            type="com.example.app.ui.history.HistoryViewModel" />
+            type="com.shreeramarchakaru.gysrayarmattapp.ui.history.HistoryViewModel" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/background_color">
+        android:background="?android:attr/colorBackground">
 
         <!-- Header Section -->
         <com.google.android.material.card.MaterialCardView
@@ -34,7 +34,7 @@
                     android:id="@+id/tvHistoryTitle"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:text="Japa History"
+                    android:text="@string/japa_history"
                     android:textColor="@color/primary_color"
                     android:textSize="20sp"
                     android:textStyle="bold"
@@ -58,8 +58,8 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="Track your spiritual journey and add remarks"
-                    android:textColor="@color/text_secondary"
+                    android:text="@string/track_journey"
+                    android:textColor="?android:attr/textColorSecondary"
                     android:textSize="14sp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
@@ -89,7 +89,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="4dp"
                 android:layout_weight="1"
-                android:text="All"
+                android:text="@string/all"
                 android:textSize="12sp" />
 
             <com.google.android.material.button.MaterialButton
@@ -99,7 +99,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="4dp"
                 android:layout_weight="1"
-                android:text="Completed"
+                android:text="@string/completed"
                 android:textSize="12sp" />
 
             <com.google.android.material.button.MaterialButton
@@ -109,7 +109,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="4dp"
                 android:layout_weight="1"
-                android:text="In Progress"
+                android:text="@string/in_progress"
                 android:textSize="12sp" />
 
         </LinearLayout>
@@ -170,8 +170,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="No Japa History Found"
-                android:textColor="@color/text_secondary"
+                android:text="@string/no_history_found"
+                android:textColor="?android:attr/textColorSecondary"
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
@@ -180,8 +180,8 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:gravity="center"
-                android:text="Start your spiritual journey by\nadding and completing japas"
-                android:textColor="@color/text_secondary"
+                android:text="@string/start_journey"
+                android:textColor="?android:attr/textColorSecondary"
                 android:textSize="14sp" />
 
             <com.google.android.material.button.MaterialButton
@@ -189,7 +189,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Start Your First Japa"
+                android:text="@string/start_first_japa"
                 android:textSize="14sp" />
 
         </LinearLayout>

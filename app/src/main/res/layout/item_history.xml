@@ -6,7 +6,7 @@
 
         <variable
             name="japa"
-            type="com.example.app.data.models.Japa" />
+            type="com.shreeramarchakaru.gysrayarmattapp.data.models.Japa" />
     </data>
 
     <com.google.android.material.card.MaterialCardView
@@ -62,8 +62,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="Tap to add remarks"
-                android:textColor="@color/text_secondary"
+                android:text="@string/tap_to_add_remarks"
+                android:textColor="?android:attr/textColorSecondary"
                 android:textSize="12sp"
                 android:textStyle="italic"
                 app:layout_constraintStart_toStartOf="parent"

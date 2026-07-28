@@ -1,20 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- General -->
     <string name="app_name">MyApplication</string>
+    <string name="home">ಮುಖಪುಟ</string>
+    <string name="banner">ಬ್ಯಾನರ್</string>
+    <string name="profile">ಪ್ರೊಫೈಲ್</string>
+    <string name="notifications">ಅಧಿಸೂಚನೆಗಳು</string>
+    <string name="login_or_profile">ಲಾಗಿನ್ / ಪ್ರೊಫೈಲ್</string>
+    <string name="browser">ಬ್ರೌಸರ್</string>
+    <string name="pdf">ಪಿಡಿಎಫ್</string>
+    <string name="inbox_empty_placeholder">ಇನ್ನೂ ಯಾವುದೇ ಅಧಿಸೂಚನೆಗಳಿಲ್ಲ. FCM ಸಂದೇಶಗಳು ಇಲ್ಲಿ ತೋರಿಸಲಾಗುತ್ತವೆ.</string>
 
-    <!-- Language Selection -->
-    <string name="select_language">ಭಾಷೆ ಆಯ್ಕೆಮಾಡಿ</string>
-    <string name="english">English</string>
-    <string name="hindi">हिंदी</string>
+    <!-- Language -->
+    <string name="select_language">ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ</string>
+    <string name="english">ಇಂಗ್ಲಿಷ್</string>
+    <string name="hindi">ಹಿಂದಿ</string>
     <string name="kannada">ಕನ್ನಡ</string>
-    <string name="language_changed">ಭಾಷೆ ಯಶಸ್ವಿಯಾಗಿ ಬದಲಾಯಿಸಲಾಗಿದೆ</string>
+    <string name="language_changed">ಭಾಷೆಯನ್ನು ಯಶಸ್ವಿಯಾಗಿ ಬದಲಾಯಿಸಲಾಗಿದೆ</string>
 
     <!-- Common -->
     <string name="ok">ಸರಿ</string>
     <string name="cancel">ರದ್ದುಮಾಡಿ</string>
     <string name="save">ಉಳಿಸಿ</string>
     <string name="delete">ಅಳಿಸಿ</string>
-    <string name="edit">ಸಂಪಾದಿಸಿ</string>
+    <string name="edit">ತಿದ್ದು</string>
     <string name="add">ಸೇರಿಸಿ</string>
     <string name="search">ಹುಡುಕಿ</string>
     <string name="settings">ಸೆಟ್ಟಿಂಗ್‌ಗಳು</string>
@@ -24,7 +33,7 @@
     <string name="close">ಮುಚ್ಚಿ</string>
 
     <!-- Login -->
-    <string name="welcome_message">ಗಾಯತ್ರಿ ಜಪ ಅಪ್ಲಿಕೇಶನ್‌ಗೆ ಸ್ವಾಗತ</string>
+    <string name="welcome_message">ಸ್ವಾಗತ</string>
     <string name="enter_name">ನಿಮ್ಮ ಪೂರ್ಣ ಹೆಸರನ್ನು ನಮೂದಿಸಿ</string>
     <string name="enter_mobile">ಮೊಬೈಲ್ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ</string>
     <string name="login_register">ಲಾಗಿನ್ / ನೋಂದಣಿ</string>
@@ -41,17 +50,16 @@
     <string name="current_count">ಪ್ರಸ್ತುತ ಸಂಖ್ಯೆ</string>
     <string name="complete_japa">ಜಪ ಪೂರ್ಣಗೊಳಿಸಿ</string>
     <string name="japa_completed">ಜಪ ಪೂರ್ಣಗೊಂಡಿದೆ!</string>
-    <string name="tap_to_add">%d ಸೇರಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ</string>
+    <string name="tap_to_add">%d ಸೇರಿಸಲು ಸ್ಪರ್ಶಿಸಿ</string>
     <string name="japa_count">%d / %d</string>
     <string name="start_japa">ಜಪ ಪ್ರಾರಂಭಿಸಿ</string>
 
     <!-- Sankalp -->
     <string name="sankalp">ಸಂಕಲ್ಪ</string>
     <string name="sankalp_title">ಸಂಕಲ್ಪ</string>
-    <string name="sankalp_done">ಸಂಕಲ್ಪ ಪೂರ್ಣ - ಜಪ ಪ್ರಾರಂಭಿಸಿ</string>
-    <string name="sankalp_text">ನಾನು ಇಂದಿನಿಂದ ನನ್ನ ಜಪದ ಸಂಕಲ್ಪವನ್ನು ತೆಗೆದುಕೊಳ್ಳುತ್ತೇನೆ।\n\nಭಗವಂತನ ಕೃಪೆಯಿಂದ ನಾನು ಈ ಜಪವನ್ನು ಪೂರ್ಣಗೊಳಿಸುತ್ತೇನೆ।\n\nಈ ಜಪವು ನನ್ನ ಮನಸ್ಸಿನ ಶುದ್ಧತೆ ಮತ್ತು ಆಧ್ಯಾತ್ಮಿಕ ಪ್ರಗತಿಗಾಗಿ।\n\nಓಂ ಶಾಂತಿ ಶಾಂತಿ ಶಾಂತಿ:</string>
+    <string name="sankalp_done">ಸಂಕಲ್ಪ ಪೂರ್ಣಗೊಂಡಿದೆ - ಜಪ ಪ್ರಾರಂಭಿಸಿ</string>
     <string name="target_label">ಗುರಿ: %d ಬಾರಿ</string>
-
+    <string name="sankalp_text">ನಾನು ಇಂದಿನಿಂದ ನನ್ನ ಜಪದ ಸಂಕಲ್ಪವನ್ನು ಮಾಡುತ್ತೇನೆ.\n\nಭಗವಂತನ ಕೃಪೆಯಿಂದ ಈ ಜಪವನ್ನು ಸಂಪೂರ್ಣಗೊಳಿಸುತ್ತೇನೆ.\n\nಈ ಜಪವು ನನ್ನ ಮನಸ್ಸಿನ ಶುದ್ಧತೆ ಮತ್ತು ಆಧ್ಯಾತ್ಮಿಕ ಉನ್ನತಿಗಾಗಿ ಸಮರ್ಪಿತವಾಗಿದೆ.\n\nಓಂ ಶಾಂತಿ ಶಾಂತಿ ಶಾಂತಿಃ</string>
     <!-- History -->
     <string name="history">ಇತಿಹಾಸ</string>
     <string name="add_remarks">ಟಿಪ್ಪಣಿ ಸೇರಿಸಿ</string>
@@ -60,91 +68,97 @@
     <string name="in_progress">ಪ್ರಗತಿಯಲ್ಲಿದೆ</string>
     <string name="japa_history">ಜಪ ಇತಿಹಾಸ</string>
     <string name="total_japas">ಒಟ್ಟು: %d</string>
-    <string name="track_journey">ನಿಮ್ಮ ಆಧ್ಯಾತ್ಮಿಕ ಪ್ರಯಾಣವನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ ಮತ್ತು ಟಿಪ್ಪಣಿಗಳನ್ನು ಸೇರಿಸಿ</string>
-    <string name="no_history_found">ಯಾವುದೇ ಜಪ ಇತಿಹಾಸ ಕಂಡುಬಂದಿಲ್ಲ</string>
-    <string name="start_journey">ಜಪಗಳನ್ನು ಸೇರಿಸಿ ಮತ್ತು ಪೂರ್ಣಗೊಳಿಸುವ ಮೂಲಕ\nನಿಮ್ಮ ಆಧ್ಯಾತ್ಮಿಕ ಪ್ರಯಾಣವನ್ನು ಪ್ರಾರಂಭಿಸಿ</string>
+    <string name="track_journey">ನಿಮ್ಮ ಆಧ್ಯಾತ್ಮಿಕ ಪಯಣವನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ ಮತ್ತು ಟಿಪ್ಪಣಿಗಳನ್ನು ಸೇರಿಸಿ</string>
+    <string name="no_history_found">ಯಾವುದೇ ಜಪ ಇತಿಹಾಸ ಲಭ್ಯವಿಲ್ಲ</string>
+    <string name="start_journey">ಜಪಗಳನ್ನು ಸೇರಿಸಿ ಮತ್ತು ಪೂರ್ಣಗೊಳಿಸುವ ಮೂಲಕ ನಿಮ್ಮ ಆಧ್ಯಾತ್ಮಿಕ ಪಯಣವನ್ನು ಪ್ರಾರಂಭಿಸಿ</string>
     <string name="start_first_japa">ನಿಮ್ಮ ಮೊದಲ ಜಪವನ್ನು ಪ್ರಾರಂಭಿಸಿ</string>
-    <string name="tap_to_add_remarks">ಟಿಪ್ಪಣಿ ಸೇರಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ</string>
+    <string name="tap_to_add_remarks">ಟಿಪ್ಪಣಿ ಸೇರಿಸಲು ಸ್ಪರ್ಶಿಸಿ</string>
     <string name="all">ಎಲ್ಲಾ</string>
     <string name="filter">ಫಿಲ್ಟರ್</string>
 
     <!-- Settings -->
-    <string name="japa_increment">ಜಪ ಹೆಚ್ಚಳ</string>
-    <string name="change_increment">ಹೆಚ್ಚಳ ಬದಲಾಯಿಸಿ</string>
-    <string name="logout">ಲಾಗ್‌ಔಟ್</string>
+    <string name="japa_increment">ಜಪ ಹೆಚ್ಚುವರಿ</string>
+    <string name="change_increment">ಹೆಚ್ಚುವರಿ ಬದಲಾಯಿಸಿ</string>
+    <string name="logout">ಲಾಗ್ ಔಟ್</string>
     <string name="japa_settings">ಜಪ ಸೆಟ್ಟಿಂಗ್‌ಗಳು</string>
-    <string name="increment_per_tap">ಪ್ರತಿ ಟ್ಯಾಪ್‌ಗೆ ಜಪ ಹೆಚ್ಚಳ</string>
+    <string name="increment_per_tap">ಪ್ರತಿ ಸ್ಪರ್ಶಕ್ಕೆ ಜಪ ಸಂಖ್ಯೆ</string>
     <string name="change">ಬದಲಾಯಿಸಿ</string>
-    <string name="change_japa_increment">ಜಪ ಹೆಚ್ಚಳ ಬದಲಾಯಿಸಿ</string>
-    <string name="increment_instruction">ಜಪ ಚಿತ್ರದ ಮೇಲೆ ಪ್ರತಿ ಟ್ಯಾಪ್‌ನೊಂದಿಗೆ ಎಷ್ಟು ಜಪಗಳನ್ನು ಸೇರಿಸಬೇಕು:</string>
-    <string name="increment_value">ಹೆಚ್ಚಳ ಮೌಲ್ಯ</string>
-    <string name="invalid_mobile">ದಯವಿಟ್ಟು ಮಾನ್ಯವಾದ 10-ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ</string>
+    <string name="change_japa_increment">ಜಪ ಹೆಚ್ಚುವರಿಯನ್ನು ಬದಲಾಯಿಸಿ</string>
+    <string name="increment_instruction">ಜಪ ಚಿತ್ರದ ಮೇಲೆ ಪ್ರತಿಯೊಂದು ಸ್ಪರ್ಶಕ್ಕೂ ಎಷ್ಟು ಜಪ ಸೇರಬೇಕು ಎಂದು ಹೊಂದಿಸಿ:</string>
+    <string name="increment_value">ಹೆಚ್ಚುವರಿ ಮೌಲ್ಯ</string>
+    <string name="increment_recommendation">ಶಿಫಾರಸು: 1, 5, 10 ಅಥವಾ 108</string>
+    <string name="language">ಭಾಷೆ</string>
+    <string name="change_language">English</string>
+
+    <!-- Validation -->
+    <string name="please_enter_name">ದಯವಿಟ್ಟು ನಿಮ್ಮ ಹೆಸರನ್ನು ನಮೂದಿಸಿ</string>
+    <string name="please_enter_mobile">ದಯವಿಟ್ಟು ಮೊಬೈಲ್ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ</string>
+    <string name="invalid_mobile">ದಯವಿಟ್ಟು ಮಾನ್ಯವಾದ 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ</string>
     <string name="please_enter_japa_name">ದಯವಿಟ್ಟು ಜಪದ ಹೆಸರನ್ನು ನಮೂದಿಸಿ</string>
     <string name="please_enter_mantra">ದಯವಿಟ್ಟು ಮಂತ್ರವನ್ನು ನಮೂದಿಸಿ</string>
     <string name="please_enter_target_count">ದಯವಿಟ್ಟು ಗುರಿ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ</string>
     <string name="invalid_target_count">ದಯವಿಟ್ಟು ಮಾನ್ಯವಾದ ಗುರಿ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ</string>
-    <string name="please_enter_increment">ದಯವಿಟ್ಟು ಹೆಚ್ಚಳ ಮೌಲ್ಯವನ್ನು ನಮೂದಿಸಿ</string>
-    <string name="invalid_increment">ದಯವಿಟ್ಟು ಮಾನ್ಯವಾದ ಹೆಚ್ಚಳ ಮೌಲ್ಯವನ್ನು ನಮೂದಿಸಿ</string>
+    <string name="please_enter_increment">ದಯವಿಟ್ಟು ಹೆಚ್ಚುವರಿ ಮೌಲ್ಯವನ್ನು ನಮೂದಿಸಿ</string>
+    <string name="invalid_increment">ದಯವಿಟ್ಟು ಮಾನ್ಯವಾದ ಹೆಚ್ಚುವರಿ ಮೌಲ್ಯವನ್ನು ನಮೂದಿಸಿ</string>
     <string name="please_enter_count">ದಯವಿಟ್ಟು ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ</string>
     <string name="invalid_count">ದಯವಿಟ್ಟು ಮಾನ್ಯವಾದ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ</string>
 
-    <!-- Dialog Messages -->
+    <!-- Dialog -->
     <string name="add_custom_japa_title">ಕಸ್ಟಮ್ ಜಪ ಸೇರಿಸಿ</string>
     <string name="japa_completion_title">🎉 ಜಪ ಪೂರ್ಣಗೊಂಡಿದೆ!</string>
     <string name="completion_message">ಅಭಿನಂದನೆಗಳು! ನೀವು ನಿಮ್ಮ ಜಪವನ್ನು ಪೂರ್ಣಗೊಳಿಸಿದ್ದೀರಿ.</string>
-    <string name="add_remarks_question">ಈ ಸೆಷನ್ ಬಗ್ಗೆ ನೀವು ಯಾವುದೇ ಟಿಪ್ಪಣಿಗಳನ್ನು ಸೇರಿಸಲು ಬಯಸುತ್ತೀರಾ?</string>
+    <string name="add_remarks_question">ಈ ಜಪದ ಬಗ್ಗೆ ಯಾವುದೇ ಟಿಪ್ಪಣಿ ಸೇರಿಸಲು ಬಯಸುವಿರಾ?</string>
     <string name="remarks_optional">ಟಿಪ್ಪಣಿ (ಐಚ್ಛಿಕ)</string>
-    <string name="skip">ಬಿಟ್ಟುಬಿಡಿ</string>
+    <string name="skip">ಬಿಡಿ</string>
     <string name="add_quick_count">ತ್ವರಿತ ಸಂಖ್ಯೆ ಸೇರಿಸಿ</string>
-    <string name="enter_count_to_add">ಸೇರಿಸಬೇಕಾದ ಜಪಗಳ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ:</string>
+    <string name="enter_count_to_add">ಸೇರಿಸಬೇಕಾದ ಜಪ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ:</string>
     <string name="count">ಸಂಖ್ಯೆ</string>
-    <string name="update">ಅಪ್‌ಡೇಟ್ ಮಾಡಿ</string>
+    <string name="update">ನವೀಕರಿಸಿ</string>
     <string name="add_remarks_for">%s ಗಾಗಿ ಟಿಪ್ಪಣಿ ಸೇರಿಸಿ</string>
     <string name="total_count_display">ಒಟ್ಟು ಸಂಖ್ಯೆ: %d / %d</string>
-    <string name="add_your_remarks">ನಿಮ್ಮ ಟಿಪ್ಪಣಿಗಳನ್ನು ಸೇರಿಸಿ</string>
+    <string name="add_your_remarks">ನಿಮ್ಮ ಟಿಪ್ಪಣಿಯನ್ನು ಸೇರಿಸಿ</string>
 
     <!-- Navigation -->
     <string name="japa_selection">ಜಪ ಆಯ್ಕೆ</string>
     <string name="japa">ಜಪ</string>
-
     <!-- Japa Status -->
     <string name="not_started">ಪ್ರಾರಂಭವಾಗಿಲ್ಲ</string>
-    <string name="tap_to_start">ಪ್ರಾರಂಭಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ</string>
-    <string name="tap_to_continue">ಮುಂದುವರಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ</string>
+    <string name="tap_to_start">ಪ್ರಾರಂಭಿಸಲು ಸ್ಪರ್ಶಿಸಿ</string>
+    <string name="tap_to_continue">ಮುಂದುವರಿಸಲು ಸ್ಪರ್ಶಿಸಿ</string>
     <string name="japa_completed_status">ಜಪ ಪೂರ್ಣಗೊಂಡಿದೆ!</string>
     <string name="target_reached">ಗುರಿ ತಲುಪಿದೆ!</string>
-    <string name="continue_japa">ಜಪ ಮುಂದುವರಿಸಿ</string>
-    <string name="view_history">ಇತಿಹಾಸ ವೀಕ್ಷಿಸಿ</string>
+    <string name="continue_japa">ಜಪವನ್ನು ಮುಂದುವರಿಸಿ</string>
+    <string name="view_history">ಇತಿಹಾಸವನ್ನು ನೋಡಿ</string>
 
     <!-- Completion Dialog -->
-    <string name="target_reached_message">ಅಭಿನಂದನೆಗಳು! ನೀವು ನಿಮ್ಮ ಗುರಿ ಸಂಖ್ಯೆಯನ್ನು ತಲುಪಿದ್ದೀರಿ. ನೀವು ಈ ಜಪವನ್ನು ಪೂರ್ಣಗೊಳಿಸಲು ಬಯಸುತ್ತೀರಾ ಅಥವಾ ಮುಂದುವರಿಸಲು ಬಯಸುತ್ತೀರಾ?</string>
+    <string name="target_reached_message">ಅಭಿನಂದನೆಗಳು! ನೀವು ನಿಮ್ಮ ಗುರಿ ಸಂಖ್ಯೆಯನ್ನು ತಲುಪಿದ್ದೀರಿ. ಈ ಜಪವನ್ನು ಪೂರ್ಣಗೊಳಿಸಲು ಬಯಸುವಿರಾ ಅಥವಾ ಮುಂದುವರಿಸಲು ಬಯಸುವಿರಾ?</string>
     <string name="complete_japa_button">ಜಪ ಪೂರ್ಣಗೊಳಿಸಿ</string>
     <string name="continue_japa_button">ಜಪ ಮುಂದುವರಿಸಿ</string>
 
-    <!-- Additional Japa Related Strings -->
-    <string name="japa_in_progress">ಪ್ರಗತಿಯಲ್ಲಿದೆ</string>
-    <string name="japa_paused">ವಿರಾಮಗೊಳಿಸಲಾಗಿದೆ</string>
-    <string name="resume_japa">ಜಪ ಮರುಪ್ರಾರಂಭಿಸಿ</string>
-    <string name="start_new_japa">ಹೊಸ ಜಪ ಪ್ರಾರಂಭಿಸಿ</string>
-    <string name="japa_session">ಜಪ ಸೆಷನ್</string>
-    <string name="session_time">ಸೆಷನ್ ಸಮಯ</string>
-    <string name="total_sessions">ಒಟ್ಟು ಸೆಷನ್‌ಗಳು</string>
-    <string name="average_per_session">ಪ್ರತಿ ಸೆಷನ್‌ಗೆ ಸರಾಸರಿ</string>
-    <string name="completion_rate">ಪೂರ್ಣಗೊಳಿಸುವ ದರ</string>
-    <string name="days_to_complete">ಪೂರ್ಣಗೊಳಿಸಲು ದಿನಗಳು</string>
+    <!-- Additional Japa Strings -->
+    <string name="japa_in_progress">ಜಪ ಪ್ರಗತಿಯಲ್ಲಿದೆ</string>
+    <string name="japa_paused">ಜಪ ವಿರಾಮದಲ್ಲಿದೆ</string>
+    <string name="resume_japa">ಜಪವನ್ನು ಪುನರಾರಂಭಿಸಿ</string>
+    <string name="start_new_japa">ಹೊಸ ಜಪವನ್ನು ಪ್ರಾರಂಭಿಸಿ</string>
+    <string name="japa_session">ಜಪ ಅವಧಿ</string>
+    <string name="session_time">ಅವಧಿಯ ಸಮಯ</string>
+    <string name="total_sessions">ಒಟ್ಟು ಅವಧಿಗಳು</string>
+    <string name="average_per_session">ಪ್ರತಿ ಅವಧಿಯ ಸರಾಸರಿ</string>
+    <string name="completion_rate">ಪೂರ್ಣಗೊಂಡ ಪ್ರಮಾಣ</string>
+    <string name="days_to_complete">ಪೂರ್ಣಗೊಳ್ಳಲು ತೆಗೆದುಕೊಂಡ ದಿನಗಳು</string>
     <string name="congratulations">ಅಭಿನಂದನೆಗಳು!</string>
-    <string name="well_done">ಚೆನ್ನಾಗಿ ಮಾಡಿದ್ದೀರಿ!</string>
-    <string name="keep_going">ಮುಂದುವರಿಸಿ!</string>
-    <string name="almost_there">ಬಹುತೇಕ ತಲುಪಿದ್ದೀರಿ!</string>
+    <string name="well_done">ತುಂಬಾ ಚೆನ್ನಾಗಿದೆ!</string>
+    <string name="keep_going">ಹೀಗೆ ಮುಂದುವರಿಯಿರಿ!</string>
+    <string name="almost_there">ಇನ್ನೇನು ಗುರಿ ಸಮೀಪದಲ್ಲಿದೆ!</string>
     <string name="excellent_progress">ಅತ್ಯುತ್ತಮ ಪ್ರಗತಿ!</string>
 
     <!-- Motivational Messages -->
-    <string name="milestone_25_percent">ನೀವು 25% ತಲುಪಿದ್ದೀರಿ! ಅದ್ಭುತ ಪ್ರಾರಂಭ!</string>
-    <string name="milestone_50_percent">ಅರ್ಧದಷ್ಟು ಮುಗಿದಿದೆ! ಒಳ್ಳೆಯ ಕೆಲಸ ಮುಂದುವರಿಸಿ!</string>
-    <string name="milestone_75_percent">75% ಪೂರ್ಣಗೊಂಡಿದೆ! ನೀವು ಬಹುತೇಕ ತಲುಪಿದ್ದೀರಿ!</string>
-    <string name="milestone_90_percent">90% ಮುಗಿದಿದೆ! ಇನ್ನು ಸ್ವಲ್ಪ ಮಾತ್ರ!</string>
-    <string name="daily_goal_reached">ದೈನಂದಿನ ಗುರಿ ತಲುಪಿದೆ! ಚೆನ್ನಾಗಿ ಮಾಡಿದ್ದೀರಿ!</string>
-    <string name="streak_message">%d ದಿನಗಳ ನಿರಂತರ ಸಾಧನೆ! ಅದ್ಭುತ ಸಮರ್ಪಣೆ!</string>
+    <string name="milestone_25_percent">ನೀವು 25% ಪೂರ್ಣಗೊಳಿಸಿದ್ದೀರಿ! ಉತ್ತಮ ಆರಂಭ!</string>
+    <string name="milestone_50_percent">ಅರ್ಧ ದಾರಿ ಮುಗಿದಿದೆ! ಹೀಗೆ ಮುಂದುವರಿಯಿರಿ!</string>
+    <string name="milestone_75_percent">75% ಪೂರ್ಣಗೊಂಡಿದೆ! ಗುರಿ ಬಹಳ ಸಮೀಪದಲ್ಲಿದೆ!</string>
+    <string name="milestone_90_percent">90% ಪೂರ್ಣಗೊಂಡಿದೆ! ಇನ್ನೂ ಸ್ವಲ್ಪ ಮಾತ್ರ ಬಾಕಿಯಿದೆ!</string>
+    <string name="daily_goal_reached">ಇಂದಿನ ಗುರಿ ತಲುಪಿದ್ದೀರಿ! ಅಭಿನಂದನೆಗಳು!</string>
+    <string name="streak_message">%d ದಿನಗಳ ನಿರಂತರ ಜಪ! ಅದ್ಭುತ ಸಮರ್ಪಣೆ!</string>
     <string name="first_japa_complete">ನಿಮ್ಮ ಮೊದಲ ಜಪ ಪೂರ್ಣಗೊಂಡಿದೆ! ಅಭಿನಂದನೆಗಳು!</string>
 
     <string name="sankalpa_mantra">
@@ -209,12 +223,10 @@
 
         <b>ಅಥ ಸಂಕಲ್ಪ :-</b>
 
-        ಶ್ರೀಗೋವಿಂದಗೋವಿಂದ ಶ್ರೀಮದ್ಭಗವತೋ ಮಹಾಪುರುಷಸ್ಯ ್ರೀವಿಷ್ಟೋರಾಜ್ಞಯಾ ಪ್ರವರ್ತಮಾನಸ್ಯ ಆದ್ಯಬ್ರಹ್ಮಣಃ ದ್ವಿತೀಯಪರಾರ್ಧೆ ಶ್ರೀಶ್ವೇತವರಾಹಕಲೇ ವೈವಸ್ವತಮನ್ವಂತರೇ ಕಲಿಯುಗೇ ಪ್ರಥಮಚರಣೇ ಭರತವರ್ಷೇ ಭರತಖಂಡೇ ಜಂಬೂದ್ವೀಪೇ ದಂಡಕಾರಣ್ಯ ದೇಶೇ ಗೋದಾವರ್ಯಾಃ ದಕ್ಷಿಣೇ ತೀರೇ ಶಾಲಿವಾಹನಶಕೇ ಬೌದ್ಧಾವತಾರೇ ರಾಮಕ್ಷೇತ್ರೇ ಅಸ್ಮಿನ್ ವರ್ತಮಾನೇ ಚಾಂದ್ರಮಾನೇ.... ನಾಮಸಂವತ್ಸರೇ....ಆಯನೇ ....ಋತೌ ....ಮಾಸೇ ....ಪಕ್ಷೇ....ತಿಥ್‌....ವಾಸರೇ...ನಕ್ಷತೇ ಶುಭಯೋಗೇ ಶುಭಕರಣೇ ಏವಂಗುಣ ವಿಶೇಷಣ ವಿಶಿಷ್ಟಾಯಾಂ ಶುಭತಿಥ್ ಮಮ ಆತ್ಮನಃ ಸಕಲಶ್ರುತಿ-ಸ್ಮೃತಿಪುರಾಣೋಕ್ತ ಫಲಪ್ರಾಪ್ತರ್ಥಂ ಅಸ್ಮಾಕಂ ಸರ್ವೇಷಾಂ ಸಹಕುಟುಂಬಾನಾಂ ಕ್ಷೇಮ-ಸ್ಥೆರ್ಯ-ವಿಜಯ ಆಯುಃ-ಆರೋಗ್ಯ-ಐಶ್ವರ್ಯಾಭಿವೃದ್ಧರ್ಥಂ ವಿಶೇಷತಃ ಜ್ಞಾನ-ಭಕ್ತಿ-ವೈರಾಗ್ಯಾದಿ ಸಿದ್ಧರ್ಥಂ ಭಾರತೀರಮಣ ಮುಖ್ಯಪ್ರಾಣಾಂತರ್ಗತ ಶ್ರೀಸೀತಾಪತಿ ಶ್ರೀಮನ್ಮೂಲರಾಮಚಂದ್ರ ಪ್ರೇರಣಯಾ ಶ್ರೀಸೀತಾಪತಿ ಶ್ರೀಮನ್ಮೂಲರಾಮಚಂದ್ರ ಪ್ರೀತ್ಯರ್ಥಂ .......... ಕರಿಷ್ಟೇ |
+        ಶ್ರೀಗೋವಿಂದಗೋವಿಂದ ಶ್ರೀಮದ್ಭಗವತೋ ಮಹಾಪುರುಷಸ್ಯ ಶ್ರೀವಿಷ್ಟೋರಾಜ್ಞಯಾ ಪ್ರವರ್ತಮಾನಸ್ಯ ಆದ್ಯಬ್ರಹ್ಮಣಃ ದ್ವಿತೀಯಪರಾರ್ಧೆ ಶ್ರೀಶ್ವೇತವರಾಹಕಲೇ ವೈವಸ್ವತಮನ್ವಂತರೇ ಕಲಿಯುಗೇ ಪ್ರಥಮಚರಣೇ ಭರತವರ್ಷೇ ಭರತಖಂಡೇ ಜಂಬೂದ್ವೀಪೇ ದಂಡಕಾರಣ್ಯ ದೇಶೇ ಗೋದಾವರ್ಯಾಃ ದಕ್ಷಿಣೇ ತೀರೇ ಶಾಲಿವಾಹನಶಕೇ ಬೌದ್ಧಾವತಾರೇ ರಾಮಕ್ಷೇತ್ರೇ ಅಸ್ಮಿನ್ ವರ್ತಮಾನೇ ಚಾಂದ್ರಮಾನೇ.... ನಾಮಸಂವತ್ಸರೇ....ಆಯನೇ ....ಋತೌ ....ಮಾಸೇ ....ಪಕ್ಷೇ....ತಿಥ್‌....ವಾಸರೇ...ನಕ್ಷತೇ ಶುಭಯೋಗೇ ಶುಭಕರಣೇ ಏವಂಗುಣ ವಿಶೇಷಣ ವಿಶಿಷ್ಟಾಯಾಂ ಶುಭತಿಥ್ ಮಮ ಆತ್ಮನಃ ಸಕಲಶ್ರುತಿ-ಸ್ಮೃತಿಪುರಾಣೋಕ್ತ ಫಲಪ್ರಾಪ್ತರ್ಥಂ ಅಸ್ಮಾಕಂ ಸರ್ವೇಷಾಂ ಸಹಕುಟುಂಬಾನಾಂ ಕ್ಷೇಮ-ಸ್ಥೆರ್ಯ-ವಿಜಯ ಆಯುಃ-ಆರೋಗ್ಯ-ಐಶ್ವರ್ಯಾಭಿವೃದ್ಧರ್ಥಂ ವಿಶೇಷತಃ ಜ್ಞಾನ-ಭಕ್ತಿ-ವೈರಾಗ್ಯಾದಿ ಸಿದ್ಧರ್ಥಂ ಭಾರತೀರಮಣ ಮುಖ್ಯಪ್ರಾಣಾಂತರ್ಗತ ಶ್ರೀಸೀತಾಪತಿ ಶ್ರೀಮನ್ಮೂಲರಾಮಚಂದ್ರ ಪ್ರೇರಣಯಾ ಶ್ರೀಸೀತಾಪತಿ ಶ್ರೀಮನ್ಮೂಲರಾಮಚಂದ್ರ ಪ್ರೀತ್ಯರ್ಥಂ .......... ಕರಿಷ್ಟೇ |
         ]]>
     </string>
-
     <string name="gayatri_java_text">gayatri Japa</string>
-
     <string name="gayatri_mantra_text">
         <![CDATA[ <b>ಓಂ (Om)
                   ಭೂರ್ಭುವಃ ಸ್ವಃ (Bhur Bhuvah Svah)
@@ -223,5 +235,57 @@
                   ಧಿಯೋ ಯೋ ನಃ ಪ್ರಚೋದಯಾತ್ ||(Dhiyo Yo Nah Prachodayat) </b>]]>
     </string>
 
-    <string name="yshbe">Your Session has been expired</string>
+    <string name="yshbe">ನಿಮ್ಮ ಸೆಷನ್ ಅವಧಿ ಮುಕ್ತಾಯಗೊಂಡಿದೆ</string>
+    <string name="confirmation">ದೃಢೀಕರಣ</string>
+    <string name="ayswtlya">ನೀವು ಖಚಿತವಾಗಿ ನಿಮ್ಮ ಖಾತೆಯಿಂದ <b>ಲಾಗ್ ಔಟ್</b> ಆಗಲು ಬಯಸುವಿರಾ?</string>
+    <string name="yes">ಹೌದು</string>
+    <string name="no">ಇಲ್ಲ</string>
+
+    <!-- Labels -->
+    <string name="label_total_japa_count">ಒಟ್ಟು ಜಪ ಸಂಖ್ಯೆ</string>
+    <string name="label_total_records">ಒಟ್ಟು ದಾಖಲೆಗಳು</string>
+    <string name="default_count">0</string>
+    <string name="hint_search">ಹೆಸರು, ಫೋನ್ ಅಥವಾ ಸ್ಲಾಟ್ ಸಂಖ್ಯೆಯಿಂದ ಹುಡುಕಿ</string>
+
+    <!-- Accessibility -->
+    <string name="cd_filter">ಹುಡುಕಾಟ ಫಲಿತಾಂಶಗಳನ್ನು ಫಿಲ್ಟರ್ ಮಾಡಿ</string>
+    <string name="cd_add_entry">ಹೊಸ ದಾಖಲೆಯನ್ನು ಸೇರಿಸಿ</string>
+    <string name="cd_call">ಸಂಪರ್ಕಕ್ಕೆ ಕರೆ ಮಾಡಿ</string>
+    <string name="cd_back">ಹಿಂದೆ ಹೋಗಿ</string>
+    <string name="cd_menu">ಮೆನು ತೆರೆಯಿರಿ</string>
+    <string name="cd_notifications">ಅಧಿಸೂಚನೆಗಳು</string>
+    <string name="cd_history">ಇತಿಹಾಸ</string>
+    <string name="cd_profile">ಪ್ರೊಫೈಲ್</string>
+
+    <!-- Hints -->
+    <string name="hint_slot_number">ಸ್ಲಾಟ್ ಸಂಖ್ಯೆ</string>
+    <string name="hint_date">ದಿನಾಂಕ (ಉದಾ: 24-Jul-2026)</string>
+    <string name="hint_name">ಹೆಸರು</string>
+    <string name="hint_phone">ಫೋನ್ ಸಂಖ್ಯೆ</string>
+    <string name="hint_age">ವಯಸ್ಸು</string>
+    <string name="hint_slot_time">ಸ್ಲಾಟ್ ಸಮಯ (ಉದಾ: 7:30 AM - 9:30 AM)</string>
+    <string name="hint_japa_count">ಜಪ ಸಂಖ್ಯೆ</string>
+
+    <!-- Messages -->
+    <string name="msg_please_wait">ದಯವಿಟ್ಟು ನಿರೀಕ್ಷಿಸಿ…</string>
+    <string name="msg_no_data">ಯಾವುದೇ ದಾಖಲೆಗಳು ಲಭ್ಯವಿಲ್ಲ</string>
+
+    <!-- Menu -->
+    <string name="menu">ತ್ವರಿತ ಪ್ರವೇಶ</string>
+    <string name="feeds">ಸುದ್ದಿಗಳು ಮತ್ತು ನವೀಕರಣಗಳು</string>
+    <string name="action_see_all">ಎಲ್ಲವನ್ನೂ ನೋಡಿ</string>
+
+    <string name="language_settings">ಭಾಷಾ ಸೆಟ್ಟಿಂಗ್‌ಗಳು</string>
+    <string name="app_version_format">ಆವೃತ್ತಿ %1$s</string>
+    <string name="developer_name">GYS</string>
+    <string name="add_japa">ಜಪ ಸೇರಿಸಿ</string>
+    <string name="completed_with_check">ಪೂರ್ಣಗೊಂಡಿದೆ ✓</string>
+    <string name="tap_to_restart_or_view_history">ಮರುಪ್ರಾರಂಭಿಸಲು ಅಥವಾ ಇತಿಹಾಸ ನೋಡಲು ಸ್ಪರ್ಶಿಸಿ</string>
+    <string name="congratulations_banner">🎉 ಅಭಿನಂದನೆಗಳು! 🎉</string>
+    <string name="what_would_you_like_next">ಮುಂದೆ ನೀವು ಏನು ಮಾಡಲು ಬಯಸುವಿರಿ?</string>
+    <string name="complete_japa_confirm_message">ಈ ಜಪವನ್ನು ಪೂರ್ಣಗೊಳಿಸಲು ನೀವು ಖಚಿತವಾಗಿ ಬಯಸುವಿರಾ? ಈ ಕ್ರಿಯೆಯನ್ನು ರದ್ದುಗೊಳಿಸಲಾಗುವುದಿಲ್ಲ.</string>
+    <string name="yes_complete">ಹೌದು, ಪೂರ್ಣಗೊಳಿಸಿ</string>
+    <string name="japa_name_completed">%1$s ಪೂರ್ಣಗೊಂಡಿದೆ!</string>
+    <string name="restart_this_japa">ಈ ಜಪವನ್ನು ಮರುಪ್ರಾರಂಭಿಸಿ</string>
+
 </resources>

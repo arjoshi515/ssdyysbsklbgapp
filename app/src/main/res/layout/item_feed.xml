@@ -12,7 +12,7 @@
         android:layout_height="wrap_content"
         android:paddingHorizontal="@dimen/spacing_medium"
         android:paddingTop="@dimen/spacing_small"
-        android:textColor="@color/text_primary"
+        android:textColor="?attr/colorOnSurface"
         android:textSize="16sp"
         android:textStyle="bold" />
 
@@ -32,5 +32,5 @@
         android:layout_marginTop="@dimen/spacing_small"
         android:maxLines="3"
         android:paddingHorizontal="@dimen/spacing_medium"
-        android:textColor="@color/text_secondary" />
+        android:textColor="?android:attr/textColorSecondary" />
 </LinearLayout>

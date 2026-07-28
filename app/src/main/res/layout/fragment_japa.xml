@@ -6,7 +6,7 @@
 
         <variable
             name="viewModel"
-            type="com.example.app.ui.japa.JapaViewModel" />
+            type="com.shreeramarchakaru.gysrayarmattapp.ui.japa.JapaViewModel" />
     </data>
     <ScrollView
         android:layout_width="match_parent"
@@ -74,7 +74,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@{`/ ` + viewModel.japa.targetCount}"
-            android:textColor="@color/text_secondary"
+            android:textColor="?android:attr/textColorSecondary"
             android:textSize="18sp"
             app:layout_constraintStart_toEndOf="@+id/tvCurrentCount"
             app:layout_constraintTop_toTopOf="@+id/tvCurrentCount"
@@ -135,7 +135,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:text="@{viewModel.isJapaCompleted ? `Japa Completed!` : `Tap to add ` + viewModel.japaIncrement}"
-            android:textColor="@color/text_secondary"
+            android:textColor="?android:attr/textColorSecondary"
             android:textSize="14sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"

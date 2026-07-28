@@ -4,7 +4,7 @@
     <data>
         <variable
             name="viewModel"
-            type="com.example.app.ui.selection.sankalp.SankalpViewModel" />
+            type="com.shreeramarchakaru.gysrayarmattapp.ui.selection.sankalp.SankalpViewModel" />
     </data>
 
     <ScrollView
@@ -66,7 +66,7 @@
                         android:layout_marginTop="12dp"
                         android:gravity="center"
                         android:text="@{viewModel.japa.mantra}"
-                        android:textColor="@color/text_primary"
+                        android:textColor="?attr/colorOnSurface"
                         android:textSize="16sp"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
@@ -108,7 +108,7 @@
                     android:lineSpacingExtra="4dp"
                     android:padding="20dp"
                     android:text="@{viewModel.sankalpText}"
-                    android:textColor="@color/text_primary"
+                    android:textColor="?attr/colorOnSurface"
                     android:textSize="16sp" />
 
             </com.google.android.material.card.MaterialCardView>

@@ -1,7 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">MyApplication</string>
+    <string name="home">होम</string>
+    <string name="banner">बैनर</string>
+    <string name="profile">प्रोफ़ाइल</string>
+    <string name="notifications">सूचनाएँ</string>
+    <string name="login_or_profile">लॉगिन / प्रोफ़ाइल</string>
+    <string name="browser">ब्राउज़र</string>
 
+    <string name="pdf">पीडीएफ</string>
+    <string name="inbox_empty_placeholder">अभी तक कोई सूचना नहीं है। पुश इनबॉक्स में यहाँ FCM संदेश दिखाई देंगे।</string>
     <!-- Language Selection -->
     <string name="select_language">भाषा चुनें</string>
     <string name="english">English</string>
@@ -80,7 +88,7 @@
     <string name="increment_value">वृद्धि मान</string>
     <string name="increment_recommendation">सुझाव: 1, 5, 10, या 108</string>
     <string name="language">भाषा</string>
-    <string name="change_language">भाषा बदलें</string>
+    <string name="change_language">English</string>
 
     <!-- Validation Messages -->
     <string name="please_enter_name">कृपया अपना नाम दर्ज करें</string>
@@ -221,13 +229,62 @@
     <string name="gayatri_java_text">gayatri Japa</string>
 
     <string name="gayatri_mantra_text">
-        <![CDATA[ <b>ॐ (Om)
-                  भूर्भुवः स्वः (Bhur Bhuvah Svah)
-                  तत्सवितुर्वरेण्यं (Tatsaviturvarenyam)
-                  भर्गो देवस्य धीमहि (Bhargo Devasya Dheemahi)
-                  धियो यो नः प्रचोदयात् ||(Dhiyo Yo Nah Prachodayat) </b>]]>
-    </string>
+    <![CDATA[
+    <b>ॐ
+    भूर्भुवः स्वः
+    तत्सवितुर्वरेण्यं
+    भर्गो देवस्य धीमहि
+    धियो यो नः प्रचोदयात् ॥</b>
+    ]]>
+</string>
 
-    <string name="yshbe">Your Session has been expired</string>
+    <string name="yshbe">आपका सत्र समाप्त हो गया है</string>
+    <string name="confirmation">पुष्टिकरण</string>
+    <string name="ayswtlya">क्या आप वाकई अपने खाते से <b>लॉग आउट</b> करना चाहते हैं?</string>
+    <string name="yes">हाँ</string>
+    <string name="no">नहीं</string>
+
+    <string name="label_total_japa_count">कुल जप संख्या</string>
+    <string name="label_total_records">कुल रिकॉर्ड</string>
+    <string name="default_count">0</string>
+    <string name="hint_search">नाम, फ़ोन या स्लॉट नंबर से खोजें</string>
+
+    <!-- Accessibility Descriptions -->
+    <string name="cd_filter">खोज परिणाम फ़िल्टर करें</string>
+    <string name="cd_add_entry">नई प्रविष्टि जोड़ें</string>
+
+    <string name="hint_slot_number">स्लॉट नंबर</string>
+    <string name="hint_date">तारीख (उदा. 24-Jul-2026)</string>
+    <string name="hint_name">नाम</string>
+    <string name="hint_phone">फ़ोन नंबर</string>
+    <string name="hint_age">आयु</string>
+    <string name="hint_slot_time">स्लॉट समय (उदा. 7:30 AM - 9:30 AM)</string>
+    <string name="hint_japa_count">जप संख्या</string>
+    <string name="cd_call">संपर्क को कॉल करें</string>
+    <string name="msg_please_wait">कृपया प्रतीक्षा करें…</string>
+    <string name="msg_no_data">कोई रिकॉर्ड नहीं मिला</string>
+
+    <string name="menu">त्वरित पहुँच</string>
+    <string name="feeds">समाचार एवं अपडेट</string>
+    <string name="action_see_all">सभी देखें</string>
+
+    <string name="cd_back">वापस जाएँ</string>
+    <string name="cd_menu">मेनू खोलें</string>
+    <string name="cd_notifications">सूचनाएँ</string>
+    <string name="cd_history">इतिहास</string>
+    <string name="cd_profile">प्रोफ़ाइल</string>
+
+    <string name="language_settings">भाषा सेटिंग्स</string>
+    <string name="app_version_format">संस्करण %1$s</string>
+    <string name="developer_name">GYS</string>
+    <string name="add_japa">जप जोड़ें</string>
+    <string name="completed_with_check">पूर्ण ✓</string>
+    <string name="tap_to_restart_or_view_history">पुनः आरंभ या इतिहास देखने के लिए टैप करें</string>
+    <string name="congratulations_banner">🎉 बधाई हो! 🎉</string>
+    <string name="what_would_you_like_next">आगे आप क्या करना चाहेंगे?</string>
+    <string name="complete_japa_confirm_message">क्या आप वाकई इस जप को पूर्ण करना चाहते हैं? यह क्रिया पूर्ववत नहीं की जा सकती।</string>
+    <string name="yes_complete">हाँ, पूर्ण करें</string>
+    <string name="japa_name_completed">%1$s पूर्ण!</string>
+    <string name="restart_this_japa">इस जप को पुनः आरंभ करें</string>
 
 </resources>

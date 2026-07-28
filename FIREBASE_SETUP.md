@@ -1,15 +1,117 @@
-# Firebase setup
+# Firebase setup — project `com-shreeramarchakaru-gysrmapp`
 
-1. Create a Firebase project in the console.
-2. Add an Android app with package name `com.example.app`.
-3. Download the real `google-services.json` and replace `app/google-services.json` (placeholder currently).
-4. Enable **Authentication** → Email/Password (and Phone later if needed).
-5. Create Firestore database; deploy `firestore.rules` from the project root.
-6. Create collections:
-   - `users/{uid}` with fields: `displayName`, `email`, `phone`, `photoUrl`, `role` (`superadmin`|`admin`|`user`)
-   - `app_config/home` — optional mirror of `assets/offline_home_config.json`
-   - `feeds`, `japa_tracker` as needed
-7. Seed the first Superadmin by creating a user in Auth, then setting `users/{uid}.role = "superadmin"` in Firestore (Console).
-8. Enable Cloud Messaging for push; `AppFirebaseMessagingService` is registered in the Manifest.
+Console (sign in as your Google account first):  
+https://console.firebase.google.com/u/1/project/com-shreeramarchakaru-gysrmapp/database/com-shreeramarchakaru-gysrmapp-default-rtdb/data
 
-Offline: home banners/menus/feeds/side menu load from Firestore when online, else SharedPref cache, else `assets/offline_home_config.json`.
+Android package in app / `google-services.json`: `com.shreeramarchakaru.gysrayarmattapp`
+
+> The agent cannot log into your Gmail or Firebase Console. Complete the steps below while signed in.
+
+## Checklist
+
+### 1. Confirm Realtime Database
+1. Open [Realtime Database data](https://console.firebase.google.com/u/1/project/com-shreeramarchakaru-gysrmapp/database/com-shreeramarchakaru-gysrmapp-default-rtdb/data).
+2. If DB was never created: **Build → Realtime Database → Create database** (pick a region) → start in **locked** mode (rules will be replaced next).
+
+### 2. Import seed JSON
+1. In the data viewer, open the **⋮** (three dots) at the root → **Import JSON**.
+2. Select project file: `rtdb_seed.json` (repo root).
+3. Confirm. You should see nodes: `home_common`, `feeds`, `popup_banner`, `notifications`.
+
+Or import only under a path: create child `home_common` → Import JSON from `assets/offline_home_config.json` (without the top-level `feeds` if you prefer feeds under `feeds/732` only — prefer full `rtdb_seed.json`).
+
+### 3. Deploy / paste rules (`database.rules.json`)
+**Console:** Realtime Database → **Rules** tab → paste contents of `database.rules.json` → **Publish**.
+
+**CLI (optional, after you run `firebase login` yourself):**
+```bash
+npm i -g firebase-tools
+firebase login
+firebase use com-shreeramarchakaru-gysrmapp
+firebase deploy --only database
+```
+
+### 4. `google-services.json`
+1. Project settings → Your apps → Android app `com.shreeramarchakaru.gysrayarmattapp`.
+2. If the app is missing: **Add app** → Android → package `com.shreeramarchakaru.gysrayarmattapp`.
+3. Download `google-services.json` → replace `app/google-services.json`.
+
+Also ensure `google-services.json` includes:
+
+```json
+"firebase_url": "https://com-shreeramarchakaru-gysrmapp-default-rtdb.asia-southeast1.firebasedatabase.app"
+```
+
+The app uses [Rtdb.DATABASE_URL](app/src/main/java/com/shreeramarchakaru/gysrayarmattapp/data/firebase/Rtdb.kt) explicitly (asia-southeast1). Default `FirebaseDatabase.getInstance()` without this URL returns no data.
+
+### 5. Cloud Messaging
+1. **Engage → Messaging** (or Project settings → Cloud Messaging) — ensure API is enabled for the project.
+2. No extra client file is required beyond `google-services.json` + `AppFirebaseMessagingService` (already in the Manifest).
+
+### 6. Auth (email/password) + first Super Admin
+1. **Build → Authentication → Sign-in method → Email/Password → Enable.**
+2. Create your account in the app (**Register**) or Console (**Authentication → Users → Add user**).
+3. After first login, open RTDB `users/{yourUid}` and set:
+   - `role`: `"superadmin"`
+   - `roleid`: `"732"` (feeds/popup path)
+4. New self-registered users default to `role: "user"`. Super Admin assigns `admin` / `superadmin` from **Admin → Manage users**.
+
+Inbox path is `notifications/{firebaseAuthUid}`. Push jobs land in `push_queue` (pending); send the FCM data message from **Engage → Messaging** (or a Cloud Function later).
+
+## App path map
+
+| Node | Used by |
+|------|---------|
+| `home_common` | Hero, banners, quick menu, side menu (role-filtered via item `roles`) |
+| `feeds/{roleid}` | Feed list |
+| `popup_banner/{roleid}` | Home popup |
+| `notifications/{uid}/List/{id}` | Inbox |
+| `users/{uid}` | Profile + `role` + `roleid` + `fcmToken` |
+| `push_queue/{autoId}` | Super Admin queued FCM jobs (`status: pending`) |
+
+## Roles (in-app Admin menu)
+
+| Role | Can do |
+|------|--------|
+| `user` | Normal home / feeds / japa |
+| `admin` | Feeds editor |
+| `superadmin` | Users/roles, home_common, side menu, popup, push_queue, feeds |
+
+Menu/feed items may include `"roles": "user,admin,superadmin"` (empty = all).
+
+## Storage (profile photos)
+Enable **Build → Storage** if not already. Profile uploads go to `users/{uid}/profile.jpg`.  
+Suggested rules (authenticated users can write their own folder):
+
+```
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /users/{userId}/{allPaths=**} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}
+```
+
+## FCM test payload (data message — all values strings)
+
+```json
+{
+  "notifytype": "update",
+  "notifyid": "1008",
+  "imagepath": "https://lh3.googleusercontent.com/d/1cxkyh9-NZ01DZQgQh0fl-BaknMhyy_sF",
+  "linkurl": "ALL##REDIRECT##JAPA",
+  "linktype": "1",
+  "code": "adminconfig",
+  "type": "image",
+  "title": "JAPA",
+  "message": "updated news"
+}
+```
+
+## After you finish
+1. Publish updated `database.rules.json` (role-based writes).
+2. Rebuild/run. Login with email/password → drawer shows **Admin** for admin/superadmin.
+3. Super Admin: assign roles, edit home sections, enqueue push (then send from Console Messaging).

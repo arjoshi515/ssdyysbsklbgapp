@@ -2,26 +2,28 @@
 
 ## Current project state
 
-Firebase-oriented Android shell on `HSVJMainActivity` (drawer + **overlay** top bar + FragmentTransaction). **Home:** transparent icons (menu / notification / profile) over full-bleed hero; banner ViewPager2 with ~5% peek + dots; menu grid unchanged; news-style feeds — **image tap only** opens `FeedDetailsFragment` (full page, image ~30%). Non-Home: solid primary toolbar with back + title; Japa list (`JapaSelectionFragment` via `JapaHostFragment`) also shows history on toolbar. After login always `HSVJMainActivity` Home — never legacy `ui.MainActivity` bottom nav. Profile reuses `SettingsFragment`. Drawer name/mobile from Firebase displayName/phone with SharedPref (`PROFILE_NAME` / `PROFILE_MOBILE`) fallback. Roles via `AuthRepository`. Local Room still stores japa counts. Placeholder `google-services.json` must be replaced.
+Firebase-oriented Android shell on `HSVJMainActivity`. **Data:** Realtime Database SDK — `home_common` (sections 1–3 + side menu), separate `feeds/{roleid}`, `notifications/{userid}`, `popup_banner/{roleid}`. **Push:** FCM via `AppFirebaseMessagingService` (sample data keys + inbox upsert + token → `users/{userid}/fcmToken`). Offline fallback: `assets/offline_home_config.json`. Auth roles may still use Firestore. Replace placeholder `google-services.json` with a real project file.
 
 ## Recent changes (last 10)
 
-1. **2026-07-27 01:30** — Home overlay toolbar, banner peek+dots, feed full page, login→Home, Settings-as-Profile, drawer prefs. Risk: Medium.
-2. **2026-07-26 23:35** — Firebase shell, home config, japa flow updates, deep links. Risk: High.
-3. **2026-07-26 23:05** — Migrate rules to `.cursor/rules/*.mdc`. Risk: Medium.
+1. **2026-07-28** — Home overlay vs non-Home spacing, drawer language/version/GYS, DayNight theme attrs, string localization sync. Risk: Medium.
+2. **2026-07-27 01:30** — Home overlay toolbar, banner peek+dots, feed full page, login→Home, Settings-as-Profile. Risk: Medium.
+3. **2026-07-26 23:35** — Firebase shell, home config, japa flow updates, deep links. Risk: High.
+4. **2026-07-26 23:05** — Migrate rules to `.cursor/rules/*.mdc`. Risk: Medium.
 
 ## Known risks
 
 - Placeholder Firebase project — Auth/Firestore/FCM will fail until real `google-services.json`.
 - Custom claims not yet synced from Cloud Functions (Firestore role field only).
-- Superadmin CMS UI not built (config writable via Console / rules).
+- Superadmin CMS UI not built.
 - Feed like/dislike/comments not implemented.
 - Legacy `ui.MainActivity` still present but not launcher / not post-login.
+- Some dialog binding expressions still concatenate English (e.g. completed-japa summary line).
 
 ## Open follow-ups
 
 - Replace `app/google-services.json`; follow `FIREBASE_SETUP.md`; deploy `firestore.rules`.
-- Wire LoginActivity to Firebase Auth (email/phone); seed first Superadmin.
-- Build Superadmin screens for banners/menus/feeds/roles.
+- Wire LoginActivity to Firebase Auth; seed first Superadmin.
+- Optional `values-night` palette if product wants branded dark colors beyond Material defaults.
 - Persist push inbox; feed interactions for User role.
 - Remove or fully retire `ui.MainActivity` once verified.

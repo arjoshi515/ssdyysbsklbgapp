@@ -1,21 +1,22 @@
 {
   "project_info": {
-    "project_number": "000000000000",
-    "project_id": "REPLACE_WITH_YOUR_FIREBASE_PROJECT_ID",
-    "storage_bucket": "REPLACE_WITH_YOUR_FIREBASE_PROJECT_ID.appspot.com"
+    "project_number": "1075988709607",
+    "project_id": "com-shreeramarchakaru-gysrmapp",
+    "storage_bucket": "com-shreeramarchakaru-gysrmapp.firebasestorage.app",
+    "firebase_url": "https://com-shreeramarchakaru-gysrmapp-default-rtdb.asia-southeast1.firebasedatabase.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:000000000000:android:0000000000000000000000",
+        "mobilesdk_app_id": "1:1075988709607:android:419715d05d261f50f66242",
         "android_client_info": {
-          "package_name": "com.example.app"
+          "package_name": "com.shreeramarchakaru.gysrayarmattapp"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "REPLACE_WITH_YOUR_FIREBASE_API_KEY"
+          "current_key": "AIzaSyAJAaf8BVFdq3JFVxebKiv0ZSNFNbCOANk"
         }
       ],
       "services": {

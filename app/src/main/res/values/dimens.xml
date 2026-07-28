@@ -14,12 +14,10 @@
     <!-- Margins & Padding -->
     <dimen name="margin_tiny">4dp</dimen>
     <dimen name="margin_small">12dp</dimen>
-    <dimen name="margin_medium">16dp</dimen>
     <dimen name="margin_10dp">10dp</dimen>
 
     <dimen name="padding_tiny">4dp</dimen>
     <dimen name="padding_small">8dp</dimen>
-    <dimen name="padding_medium">16dp</dimen>
     <dimen name="recycler_padding_bottom">88dp</dimen>
 
     <!-- Component Sizes -->
@@ -57,4 +55,51 @@
     <dimen name="dot_indicator_size">12dp</dimen>
     <dimen name="dot_padding">4dp</dimen>
     <dimen name="text_size_section_title">18sp</dimen>
+
+    <!-- Margins & Paddings -->
+    <dimen name="margin_medium">16dp</dimen>
+    <dimen name="margin_extra_large">32dp</dimen>
+    <dimen name="padding_medium">16dp</dimen>
+
+    <!-- UI Elements -->
+    <dimen name="logo_size">120dp</dimen>
+    <dimen name="button_height">54dp</dimen>
+    <dimen name="progress_size">40dp</dimen>
+    <dimen name="button_corner_radius">20dp</dimen>
+
+    <!-- Typography -->
+
+    <dimen name="text_size_button">16sp</dimen>
+    <dimen name="text_size_welcome">22sp</dimen>
+
+
+    <!-- Component Sizes -->
+    <dimen name="topbar_icon_touch_size">40dp</dimen>
+    <dimen name="badge_min_size">16dp</dimen>
+
+    <!-- Typography -->
+    <dimen name="text_size_badge">10sp</dimen>
+    <dimen name="text_size_toolbar_title">18sp</dimen>
+
+    <dimen name="drawer_width">280dp</dimen>
+    <dimen name="drawer_avatar_size">48dp</dimen>
+
+    <!-- Margins & Padding -->
+    <dimen name="margin_tiny2">2dp</dimen>
+    <dimen name="margin_small8">8dp</dimen>
+
+    <!-- Typography -->
+    <dimen name="text_size_subtitle">13sp</dimen>
+    <dimen name="text_size_title">16sp</dimen>
+
+
+
+
+    <!-- UI Elements -->
+    <dimen name="profile_avatar_size">56dp</dimen>
+
+    <dimen name="icon_size_medium">24dp</dimen>
+
+
+
 </resources>

@@ -4,7 +4,7 @@
     <data>
         <variable
             name="japa"
-            type="com.example.app.data.models.Japa" />
+            type="com.shreeramarchakaru.gysrayarmattapp.data.models.Japa" />
     </data>
 
     <com.google.android.material.card.MaterialCardView
@@ -59,7 +59,7 @@
                 android:ellipsize="end"
                 android:maxLines="2"
                 android:text="@{japa.mantra}"
-                android:textColor="@color/text_secondary"
+                android:textColor="?android:attr/textColorSecondary"
                 android:textSize="14sp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"

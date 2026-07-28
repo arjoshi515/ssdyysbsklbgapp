@@ -35,4 +35,6 @@
     <color name="card_background">#FFFFFF</color>
     <color name="primary_accent">#2E7D32</color>
     <color name="text_secondary">#757575</color>
+    <color name="badge_color">#E53935</color>
+
 </resources>

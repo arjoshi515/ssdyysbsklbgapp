@@ -4,7 +4,7 @@
     <data>
         <variable
             name="viewModel"
-            type="com.example.app.ui.selection.JapaSelectionViewModel" />
+            type="com.shreeramarchakaru.gysrayarmattapp.ui.selection.JapaSelectionViewModel" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -69,7 +69,7 @@
             android:layout_width="wrap_content"
             android:layout_height="56dp"
             android:layout_marginTop="14dp"
-            android:text="Add Japa"
+            android:text="@string/add_japa"
             android:textSize="18sp"
             app:icon="@drawable/ic_add"
             app:layout_constraintEnd_toEndOf="parent"
@@ -81,7 +81,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
-            android:text="My Japas"
+            android:text="@string/my_japas"
             android:textColor="@color/primary_color"
             android:textSize="18sp"
             android:textStyle="bold"

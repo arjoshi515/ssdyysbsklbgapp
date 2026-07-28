@@ -3,7 +3,7 @@
     <data>
         <variable
             name="japa"
-            type="com.example.app.data.models.Japa" />
+            type="com.shreeramarchakaru.gysrayarmattapp.data.models.Japa" />
     </data>
 
     <LinearLayout
