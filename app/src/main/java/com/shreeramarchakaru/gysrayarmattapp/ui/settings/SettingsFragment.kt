@@ -28,7 +28,7 @@ class SettingsFragment : Fragment() {
     private val pickImage = registerForActivityResult(
         ActivityResultContracts.GetContent()
     ) { uri: Uri? ->
-        if (uri != null) viewModel.uploadProfilePhoto(uri)
+        if (uri != null) viewModel.saveLocalProfilePhoto(uri)
     }
 
     override fun onCreateView(
@@ -53,6 +53,14 @@ class SettingsFragment : Fragment() {
     override fun onResume() {
         super.onResume()
         viewModel.loadProfile()
+        try {
+            com.shreeramarchakaru.gysrayarmattapp.utils.AnalyticsHelper.logScreen(
+                requireContext(),
+                "Profile",
+                this::class.java.name
+            )
+        } catch (_: Exception) {
+        }
     }
 
     private fun observeViewModel() {
@@ -77,12 +85,12 @@ class SettingsFragment : Fragment() {
                 Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
             }
         }
-        viewModel.photoUrl.observe(viewLifecycleOwner) { url ->
-            if (url.isNullOrBlank()) {
+        viewModel.photoPath.observe(viewLifecycleOwner) { path ->
+            if (path.isNullOrBlank()) {
                 binding.ivProfile.setImageResource(R.drawable.ic_person)
             } else {
                 Glide.with(binding.ivProfile)
-                    .load(url)
+                    .load(java.io.File(path))
                     .placeholder(R.drawable.ic_person)
                     .error(R.drawable.ic_person)
                     .into(binding.ivProfile)

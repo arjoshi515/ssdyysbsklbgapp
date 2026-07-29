@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">MyApplication</string>
+    <string name="app_name">GYS APP</string>
     <string name="home">होम</string>
     <string name="banner">बैनर</string>
     <string name="profile">प्रोफ़ाइल</string>
@@ -49,8 +49,8 @@
     <string name="current_count">वर्तमान संख्या</string>
     <string name="complete_japa">जप पूर्ण करें</string>
     <string name="japa_completed">जप पूर्ण हुआ!</string>
-    <string name="tap_to_add">%d जोड़ने के लिए टैप करें</string>
-    <string name="japa_count">%d / %d</string>
+    <string name="tap_to_add">%1$s जोड़ने के लिए टैप करें</string>
+    <string name="japa_count">%1$s / %2$s</string>
     <string name="start_japa">जप प्रारंभ करें</string>
 
     <!-- Sankalp -->
@@ -58,7 +58,7 @@
     <string name="sankalp_title">संकल्प</string>
     <string name="sankalp_done">संकल्प पूर्ण - जप प्रारंभ करें</string>
     <string name="sankalp_text">मैं आज से अपने जप का संकल्प लेता/लेती हूँ।\n\nभगवान की कृपा से मैं इस जप को पूर्ण करूंगा/करूंगी।\n\nयह जप मेरे मन की शुद्धता और आध्यात्मिक उन्नति के लिए है।\n\nॐ शांति शांति शांति:</string>
-    <string name="target_label">लक्ष्य: %d बार</string>
+    <string name="target_label">लक्ष्य: %1$s बार</string>
 
     <!-- History -->
     <string name="history">इतिहास</string>
@@ -67,7 +67,7 @@
     <string name="completed">पूर्ण</string>
     <string name="in_progress">प्रगति में</string>
     <string name="japa_history">जप इतिहास</string>
-    <string name="total_japas">कुल: %d</string>
+    <string name="total_japas">कुल: %1$s</string>
     <string name="track_journey">अपनी आध्यात्मिक यात्रा को ट्रैक करें और टिप्पणी जोड़ें</string>
     <string name="no_history_found">कोई जप इतिहास नहीं मिला</string>
     <string name="start_journey">जप जोड़कर और पूरा करके\nअपनी आध्यात्मिक यात्रा शुरू करें</string>
@@ -115,7 +115,7 @@
     <string name="count">संख्या</string>
     <string name="update">अपडेट करें</string>
     <string name="add_remarks_for">%s के लिए टिप्पणी जोड़ें</string>
-    <string name="total_count_display">कुल संख्या: %d / %d</string>
+    <string name="total_count_display">कुल संख्या: %1$s / %2$s</string>
     <string name="add_your_remarks">अपनी टिप्पणी जोड़ें</string>
 
     <!-- Navigation -->
@@ -159,7 +159,7 @@
     <string name="milestone_75_percent">75% पूरा! आप लगभग पहुंच गए!</string>
     <string name="milestone_90_percent">90% हो गया! बस थोड़ा और!</string>
     <string name="daily_goal_reached">दैनिक लक्ष्य पूरा! बहुत बढ़िया!</string>
-    <string name="streak_message">%d दिन की लगातार साधना! अद्भुत समर्पण!</string>
+    <string name="streak_message">%1$s दिन की लगातार साधना! अद्भुत समर्पण!</string>
     <string name="first_japa_complete">आपका पहला जप पूरा हुआ! बधाई हो!</string>
 
     <string name="sankalpa_mantra">
@@ -240,7 +240,7 @@
 
     <string name="yshbe">आपका सत्र समाप्त हो गया है</string>
     <string name="confirmation">पुष्टिकरण</string>
-    <string name="ayswtlya">क्या आप वाकई अपने खाते से <b>लॉग आउट</b> करना चाहते हैं?</string>
+    <string name="ayswtlya"><![CDATA[क्या आप वाकई अपने खाते से <b>लॉग आउट</b> करना चाहते हैं?]]></string>
     <string name="yes">हाँ</string>
     <string name="no">नहीं</string>
 
@@ -285,6 +285,68 @@
     <string name="complete_japa_confirm_message">क्या आप वाकई इस जप को पूर्ण करना चाहते हैं? यह क्रिया पूर्ववत नहीं की जा सकती।</string>
     <string name="yes_complete">हाँ, पूर्ण करें</string>
     <string name="japa_name_completed">%1$s पूर्ण!</string>
-    <string name="restart_this_japa">इस जप को पुनः आरंभ करें</string>
+    <string name="email">ईमेल</string>
+    <string name="password">पासवर्ड</string>
+    <string name="login">लॉगिन</string>
+    <string name="register">पंजीकरण</string>
+    <string name="create_account">खाता बनाएँ</string>
+    <string name="back_to_login">लॉगिन पर वापस जाएँ</string>
+    <string name="auth_role_hint">नए खाते उपयोगकर्ता भूमिका से शुरू होते हैं। एडमिन या सुपर एडमिन की भूमिका केवल सुपर एडमिन द्वारा दी जा सकती है।</string>
 
+    <string name="admin">एडमिन</string>
+    <string name="admin_hub">एडमिन</string>
+    <string name="manage_users">उपयोगकर्ताओं का प्रबंधन करें</string>
+    <string name="manage_hero">पहला अनुभाग (हीरो)</string>
+    <string name="manage_banners">दूसरा अनुभाग (बैनर)</string>
+    <string name="manage_quick_menu">तीसरा अनुभाग (त्वरित मेनू)</string>
+    <string name="manage_side_menu">साइड मेनू</string>
+    <string name="manage_feeds">फ़ीड्स</string>
+    <string name="manage_popup">पॉप-अप बैनर</string>
+    <string name="manage_push">पुश कतार</string>
+
+    <string name="save_changes">सहेजें</string>
+    <string name="assign_role">भूमिका सौंपें</string>
+    <string name="create_user">उपयोगकर्ता बनाएँ</string>
+
+    <string name="role_user">उपयोगकर्ता</string>
+    <string name="role_admin">एडमिन</string>
+    <string name="role_superadmin">सुपर एडमिन</string>
+
+    <string name="push_title">शीर्षक</string>
+    <string name="push_message">संदेश</string>
+    <string name="push_queued">push_queue और inbox में सहेजा गया। भेजने के लिए Firebase Console Messaging का उपयोग करें।</string>
+
+    <string name="admin_saved">सहेजा गया</string>
+    <string name="admin_only">केवल एडमिन को अनुमति है</string>
+
+    <string name="add_item">आइटम जोड़ें</string>
+    <string name="delete_item">हटाएँ</string>
+
+    <string name="image_url">चित्र URL</string>
+    <string name="link_url">लिंक URL</string>
+    <string name="link_type">लिंक प्रकार (1-4)</string>
+    <string name="roles_csv">भूमिकाएँ (कॉमा से अलग करें: user, admin, superadmin) खाली = सभी</string>
+
+    <string name="order">क्रम</string>
+    <string name="interval_sec">अंतराल</string>
+    <string name="show_popup">पॉप-अप दिखाएँ (T/F)</string>
+    <string name="target_userid">लक्षित उपयोगकर्ता ID (Auth UID)</string>
+
+    <string name="feed_title">फ़ीड शीर्षक</string>
+    <string name="feed_desc">विवरण</string>
+    <string name="feed_summary">सारांश (HTML)</string>
+
+    <string name="change_photo">फ़ोटो</string>
+    <string name="admin_profile_subtitle">सामग्री, उपयोगकर्ताओं और पुश कतार का प्रबंधन करें</string>
+
+    <string name="role_label">भूमिका: %1$s</string>
+
+    <string name="photo_updated">प्रोफ़ाइल फ़ोटो सफलतापूर्वक अपडेट की गई</string>
+    <string name="photo_upload_failed">प्रोफ़ाइल फ़ोटो अपलोड नहीं की जा सकी</string>
+    <string name="restart_this_japa">इस जप को पुनः आरंभ करें</string>
+    <string name="acuiafyaycutawtuppwtu">आपके ऐप के लिए एक नया अपडेट उपलब्ध है। इस अपडेट के बिना आप ऐप का उपयोग नहीं कर सकते। कृपया अपडेट जारी रखें।\n\nनोट: डाउनलोड स्वचालित रूप से शुरू हो जाएगा। नया ऐप इंस्टॉल करने के लिए कृपया डाउनलोड की गई फ़ाइल पर क्लिक करें।</string>
+
+    <string name="new_version_available">नया संस्करण उपलब्ध है</string>
+
+    <string name="skip_text">छोड़ें &gt;</string>
 </resources>

@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">MyApplication</string>
+    <string name="app_name">GYS APP</string>
     <string name="home">Home</string>
     <string name="banner">Banner</string>
     <string name="profile">Profile</string>
@@ -47,8 +47,8 @@
         <string name="current_count">Current Count</string>
         <string name="complete_japa">Complete Japa</string>
         <string name="japa_completed">Japa Completed!</string>
-        <string name="tap_to_add">Tap to add %d</string>
-        <string name="japa_count">%d / %d</string>
+        <string name="tap_to_add">Tap to add %1$s</string>
+        <string name="japa_count">%1$s / %2$s</string>
         <string name="start_japa">Start Japa</string>
 
         <!-- Sankalp -->
@@ -56,7 +56,7 @@
         <string name="sankalp_title">Sankalp</string>
         <string name="sankalp_done">Sankalp Competed - Start Japa</string>
         <string name="sankalp_text">मैं आज से अपने जप का संकल्प लेता/लेती हूँ।\n\nभगवान की कृपा से मैं इस जप को पूर्ण करूंगा/करूंगी।\n\nयह जप मेरे मन की शुद्धता और आध्यात्मिक उन्नति के लिए है।\n\nॐ शांति शांति शांति:</string>
-        <string name="target_label">Target: %d times</string>
+        <string name="target_label">Target: %1$s times</string>
 
         <!-- History -->
         <string name="history">History</string>
@@ -65,7 +65,7 @@
         <string name="completed">Completed</string>
         <string name="in_progress">In Progress</string>
         <string name="japa_history">Japa History</string>
-        <string name="total_japas">Total: %d</string>
+        <string name="total_japas">Total: %1$s</string>
         <string name="track_journey">Track your spiritual journey and add remarks</string>
         <string name="no_history_found">No Japa History Found</string>
         <string name="start_journey">Start your spiritual journey by\nadding and completing japas</string>
@@ -113,7 +113,7 @@
         <string name="count">Count</string>
         <string name="update">Update</string>
         <string name="add_remarks_for">Add Remarks for %s</string>
-        <string name="total_count_display">Total Count: %d / %d</string>
+        <string name="total_count_display">Total Count: %1$s / %2$s</string>
         <string name="add_your_remarks">Add your remarks</string>
 
         <!-- Navigation -->
@@ -158,7 +158,7 @@
     <string name="milestone_75_percent">75% complete! You\'re almost there!</string>
     <string name="milestone_90_percent">90% done! Just a little more!</string>
     <string name="daily_goal_reached">Daily goal reached! Well done!</string>
-    <string name="streak_message">%d days streak! Amazing dedication!</string>
+    <string name="streak_message">%1$s days streak! Amazing dedication!</string>
     <string name="first_japa_complete">Your first japa is complete! Congratulations!</string>
 
 
@@ -251,7 +251,7 @@
 
     <string name="yshbe">Your Session has been expired</string>
     <string name="confirmation">Confirmation</string>
-    <string name="ayswtlya">Are you sure want to <b>Logout</b> your account?</string>
+    <string name="ayswtlya"><![CDATA[Are you sure want to <b>Logout</b> your account?]]></string>
     <string name="yes">Yes</string>
     <string name="no">No</string>
 
@@ -287,7 +287,7 @@
 
     <string name="language_settings">Language Settings</string>
     <string name="app_version_format">Version %1$s</string>
-    <string name="developer_name">GYS</string>
+    <string name="developer_name">by GYS</string>
     <string name="add_japa">Add Japa</string>
     <string name="completed_with_check">Completed ✓</string>
     <string name="tap_to_restart_or_view_history">Tap to restart or view history</string>
@@ -313,6 +313,15 @@
     <string name="manage_feeds">Feeds</string>
     <string name="manage_popup">Popup banner</string>
     <string name="manage_push">Push queue</string>
+    <string name="manage_force_update">Force update</string>
+    <string name="min_version_code">Min version code (e.g. 2)</string>
+    <string name="force_update_tf">Force update (T/F)</string>
+    <string name="force_update_description">Update message</string>
+    <string name="update_button_text">Update button text</string>
+    <string name="skip_button_text">Skip button text</string>
+    <string name="force_update_current_version">This app build: versionCode %1$d (%2$s). Dialog shows only when min_version_code is higher than this.</string>
+    <string name="force_update_min_bumped">min_version_code was raised to %1$d so this build will show the update dialog</string>
+    <string name="invalid_min_version">Enter a valid min version code</string>
     <string name="save_changes">Save</string>
     <string name="assign_role">Assign role</string>
     <string name="create_user">Create user</string>
@@ -343,5 +352,17 @@
     <string name="photo_updated">Profile photo updated</string>
     <string name="photo_upload_failed">Could not upload photo</string>
     <string name="restart_this_japa">Restart This Japa</string>
-
+    <string name="acuiafyaycutawtuppwtu">An update is available for your app. You cannot use the app without this update. Please proceed with the update. \n Note: Download will start automatically. Please click on the downloaded file to install the new App</string>
+    <string name="new_version_available">New Version Available</string>
+    <string name="skip_text">Skip ></string>
+    <string name="cd_close">Close</string>
+    <string name="start_japa_phone_title">Start Japa</string>
+    <string name="start_japa_phone_hint">Enter mobile number to continue. This dialog stays open until you submit.</string>
+    <string name="continue_label">Continue</string>
+    <string name="submit">Submit</string>
+    <string name="force_japa_submit_title">Confirm Japa submission</string>
+    <string name="japa_count_label">Japa count: %1$d</string>
+    <string name="force_japa_success_message">Thank you for submitting Japa through GYS!</string>
+    <string name="update_now">Update</string>
+    <string name="update_later">Later</string>
 </resources>

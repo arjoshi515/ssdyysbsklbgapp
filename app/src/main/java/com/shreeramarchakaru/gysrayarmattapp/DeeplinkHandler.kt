@@ -88,6 +88,7 @@ object DeeplinkHandler {
             }
             "LOGOUT" -> main.showLogoutPopUp()
             "ADMIN", "ADMINHUB" -> main.openAdmin()
+            "STARTJAPA" -> main.openStartJapaFlow()
             else -> LogUtils.logE("DeeplinkHandler", "Unknown in-app page: $page")
         }
     }

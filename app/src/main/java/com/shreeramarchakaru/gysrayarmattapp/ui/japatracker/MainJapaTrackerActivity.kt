@@ -40,6 +40,9 @@ class MainJapaTrackerActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_japa_tracker_main)
+        com.shreeramarchakaru.gysrayarmattapp.utils.AnalyticsHelper.logScreen(
+            this, "JapaTracker", this::class.java.name
+        )
 
         recyclerView = findViewById(R.id.recyclerView)
         searchEditText = findViewById(R.id.etSearch)

@@ -30,6 +30,7 @@ import com.shreeramarchakaru.gysrayarmattapp.ui.settings.SettingsFragment
 import com.shreeramarchakaru.gysrayarmattapp.ui.web.PdfReaderFragment
 import com.shreeramarchakaru.gysrayarmattapp.ui.web.WebViewFragment
 import com.shreeramarchakaru.gysrayarmattapp.utils.LogUtils
+import com.shreeramarchakaru.gysrayarmattapp.utils.PermissionHelper
 import com.shreeramarchakaru.gysrayarmattapp.utils.common.LanguageSelectionDialogFragment
 import com.google.gson.Gson
 import kotlinx.coroutines.launch
@@ -48,6 +49,9 @@ class HSVJMainActivity : BaseActivity(), BaseFragment.OnFragmentInteractionListe
     private lateinit var configRepository: HomeConfigRepository
     private lateinit var sharedPref: SharedPref
 
+    private val notificationPermissionLauncher =
+        PermissionHelper.registerPostNotificationsLauncher(this)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityHsvjMainBinding.inflate(layoutInflater)
@@ -56,6 +60,8 @@ class HSVJMainActivity : BaseActivity(), BaseFragment.OnFragmentInteractionListe
         authRepository = AuthRepository.getInstance(this)
         configRepository = HomeConfigRepository(this)
         sharedPref = SharedPref.getInstance(this)
+
+        PermissionHelper.requestPostNotificationsIfNeeded(this, notificationPermissionLauncher)
 
         binding.topbar.ivMenu.setOnClickListener { binding.drawerLayout.open() }
         binding.topbar.ivBack.setOnClickListener { onBackPressedDispatcher.onBackPressed() }
@@ -156,7 +162,7 @@ class HSVJMainActivity : BaseActivity(), BaseFragment.OnFragmentInteractionListe
         lifecycleScope.launch {
             val user = authRepository.getCurrentAppUser()
             val config = configRepository.loadHomeConfig(role = user.role)
-            val items = config.sideMenu.toMutableList()
+            var items = config.sideMenu.toMutableList()
             if (items.isEmpty()) {
                 items.add(
                     SideMenuItem(
@@ -168,7 +174,42 @@ class HSVJMainActivity : BaseActivity(), BaseFragment.OnFragmentInteractionListe
                     )
                 )
             }
-            if (user.role.canManageFeeds() || user.role.canManageHomeConfig()) {
+            if (user.role == UserRole.ADMIN) {
+                items = items.filter { item ->
+                    val link = item.linkurl.uppercase()
+                    val name = item.name.uppercase()
+                    link.contains("JAPATRACKER") ||
+                        link.contains("FEED") ||
+                        name.contains("FEED") ||
+                        name.contains("UPDATE") ||
+                        name.contains("JAPA TRACKER")
+                }.toMutableList()
+                if (items.none { it.linkurl.uppercase().contains("FEED") || it.name.uppercase().contains("FEED") }) {
+                    items.add(
+                        0,
+                        SideMenuItem(
+                            name = getString(R.string.feeds),
+                            code = "FEEDS",
+                            linkurl = "ALL##REDIRECT##HOME",
+                            order = "1",
+                            linktype = "1",
+                            roles = "admin"
+                        )
+                    )
+                }
+                if (items.none { it.linkurl.uppercase().contains("JAPATRACKER") }) {
+                    items.add(
+                        SideMenuItem(
+                            name = "JAPA TRACKER",
+                            code = "SM0002",
+                            linkurl = "ALL##REDIRECT##JAPATRACKER",
+                            order = "2",
+                            linktype = "1",
+                            roles = "admin"
+                        )
+                    )
+                }
+            } else if (user.role.canManageHomeConfig()) {
                 val hasAdmin = items.any {
                     it.linkurl.contains("ADMIN", ignoreCase = true) ||
                         it.code.equals("ADMIN", true)
@@ -181,7 +222,7 @@ class HSVJMainActivity : BaseActivity(), BaseFragment.OnFragmentInteractionListe
                             linkurl = "ALL##REDIRECT##ADMIN",
                             order = "99",
                             linktype = "1",
-                            roles = "admin,superadmin"
+                            roles = "superadmin"
                         )
                     )
                 }
@@ -194,11 +235,28 @@ class HSVJMainActivity : BaseActivity(), BaseFragment.OnFragmentInteractionListe
         switchFragment(com.shreeramarchakaru.gysrayarmattapp.ui.admin.AdminHubFragment())
     }
 
+    fun openStartJapaFlow() {
+        if (supportFragmentManager.findFragmentByTag(com.shreeramarchakaru.gysrayarmattapp.dialog.StartJapaPhoneDialog.TAG) != null) {
+            return
+        }
+        com.shreeramarchakaru.gysrayarmattapp.dialog.StartJapaPhoneDialog.newInstance()
+            .setOnContinue { openJapaHome() }
+            .show(supportFragmentManager, com.shreeramarchakaru.gysrayarmattapp.dialog.StartJapaPhoneDialog.TAG)
+    }
+
     fun switchFragment(fragment: Fragment, addToBackStack: Boolean = true) {
         val tx = supportFragmentManager.beginTransaction()
             .replace(R.id.fragment_container, fragment)
         if (addToBackStack) tx.addToBackStack(fragment::class.java.simpleName)
         tx.commit()
+        try {
+            com.shreeramarchakaru.gysrayarmattapp.utils.AnalyticsHelper.logScreen(
+                this,
+                fragment::class.java.simpleName,
+                fragment::class.java.name
+            )
+        } catch (_: Exception) {
+        }
     }
 
     fun openJapaHome() {

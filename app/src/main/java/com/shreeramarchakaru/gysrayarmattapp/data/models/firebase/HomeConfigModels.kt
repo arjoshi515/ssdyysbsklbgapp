@@ -92,3 +92,13 @@ data class PopupBannerResponse(
     val status_code: String = "0",
     val status_desc: String = "success"
 )
+
+/** RTDB `app_config` — drives AppUpdateDialog on Home. */
+data class AppUpdateConfig(
+    val minVersionCode: Long = 1,
+    val forceUpdate: Boolean = false,
+    val title: String = "",
+    val description: String = "",
+    val buttonText: String = "",
+    val skipButtonText: String = ""
+)

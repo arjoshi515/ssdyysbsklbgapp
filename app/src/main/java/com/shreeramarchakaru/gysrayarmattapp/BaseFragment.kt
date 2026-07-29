@@ -19,11 +19,26 @@ open class BaseFragment : Fragment() {
 
     var mListener: OnFragmentInteractionListener? = null
 
+    /** Override to customize Analytics screen_name; default = simple class name. */
+    protected open fun analyticsScreenName(): String = this::class.java.simpleName
+
     override fun onAttach(context: Context) {
         super.onAttach(context)
         mContext = context
         mActivity = context as BaseActivity
         mListener = context as OnFragmentInteractionListener
+    }
+
+    override fun onResume() {
+        super.onResume()
+        try {
+            com.shreeramarchakaru.gysrayarmattapp.utils.AnalyticsHelper.logScreen(
+                requireContext(),
+                analyticsScreenName(),
+                this::class.java.name
+            )
+        } catch (_: Exception) {
+        }
     }
 
     interface OnFragmentInteractionListener {

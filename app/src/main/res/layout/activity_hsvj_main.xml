@@ -144,8 +144,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="start|center_vertical"
-                android:paddingHorizontal="@dimen/padding_medium"
-                android:text="@string/language_settings"
+                android:drawableLeft="@drawable/ic_language"
+                android:paddingHorizontal="@dimen/margin_small"
+                android:text="@string/language"
                 android:textColor="?attr/colorOnSurface" />
 
             <TextView

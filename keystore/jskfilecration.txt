@@ -1,0 +1,27 @@
+C:\Users\ashwath.j>"C:\Program Files\Java\jdk-17\bin\keytool.exe" -genkeypair ^
+More? -alias mykey ^
+More? -keyalg RSA ^
+More? -keysize 2048 ^
+More? -validity 10000 ^
+More? -keystore my-release-key.jks
+Enter keystore password:
+
+Re-enter new password:
+
+What is your first and last name?
+  [Unknown]:  shreeramarchakaru
+What is the name of your organizational unit?
+  [Unknown]:  shreeramarchakaru
+What is the name of your organization?
+  [Unknown]:  shreeramarchakaru
+What is the name of your City or Locality?
+  [Unknown]:  kalaburagi
+What is the name of your State or Province?
+  [Unknown]:  karnataka
+What is the two-letter country code for this unit?
+  [Unknown]:  91
+Is CN=shreeramarchakaru, OU=shreeramarchakaru, O=shreeramarchakaru, L=kalaburagi, ST=karnataka, C=91 correct?
+  [no]:  y
+
+Generating 2,048 bit RSA key pair and self-signed certificate (SHA256withRSA) with a validity of 10,000 days
+        for: CN=shreeramarchakaru, OU=shreeramarchakaru, O=shreeramarchakaru, L=kalaburagi, ST=karnataka, C=91

@@ -9,6 +9,7 @@ import com.shreeramarchakaru.gysrayarmattapp.data.database.JapaDatabase
 import com.shreeramarchakaru.gysrayarmattapp.data.models.Japa
 import com.shreeramarchakaru.gysrayarmattapp.data.models.JapaSession
 import com.shreeramarchakaru.gysrayarmattapp.data.repository.JapaRepository
+import com.shreeramarchakaru.gysrayarmattapp.utils.LogUtils
 import kotlinx.coroutines.launch
 
 class JapaViewModel(application: Application) : AndroidViewModel(application) {
@@ -210,7 +211,11 @@ class JapaViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun onScreenTimeout() {
-        // Handle screen timeout - could show a gentle reminder
+        try {
+            // Soft idle reminder — keep page active, do not crash
+            LogUtils.logE("Japa", "Screen idle timeout (5 min)")
+        } catch (_: Exception) {
+        }
     }
 
     // In JapaViewModel or Fragment

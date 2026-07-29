@@ -12,6 +12,7 @@ import androidx.navigation.NavController
 import com.bumptech.glide.Glide
 import com.shreeramarchakaru.gysrayarmattapp.common.SharedPref
 import com.shreeramarchakaru.gysrayarmattapp.constants.Constants
+import com.shreeramarchakaru.gysrayarmattapp.utils.AnalyticsHelper
 import com.shreeramarchakaru.gysrayarmattapp.utils.LogUtils
 
 /**
@@ -28,6 +29,14 @@ open class BaseActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+    }
+
+    override fun onResume() {
+        super.onResume()
+        try {
+            AnalyticsHelper.logScreen(this, this::class.java.simpleName, this::class.java.name)
+        } catch (_: Exception) {
+        }
     }
 
     open fun getNavController(): NavController? = null

@@ -12,8 +12,14 @@ enum class UserRole(val claimValue: String) {
 
     companion object {
         fun from(value: String?): UserRole {
+            if (value.isNullOrBlank()) return GUEST
+            val normalized = value.trim().lowercase()
+                .replace(" ", "")
+                .replace("_", "")
+                .replace("-", "")
             return entries.firstOrNull {
-                it.claimValue.equals(value, ignoreCase = true) || it.name.equals(value, ignoreCase = true)
+                it.claimValue.replace("_", "") == normalized ||
+                    it.name.lowercase().replace("_", "") == normalized
             } ?: GUEST
         }
     }

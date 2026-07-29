@@ -2,9 +2,12 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Normal permissions (granted at install; no runtime prompt) -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <!-- Runtime on API 33+ (requested in HSVJMainActivity) -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
@@ -17,6 +20,7 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.GayatriJapa"
+        android:usesCleartextTraffic="false"
         tools:targetApi="31">
 
         <activity
@@ -52,6 +56,7 @@
         <activity
             android:name=".DeepLinking"
             android:exported="true"
+            android:screenOrientation="portrait"
             android:theme="@style/Theme.GayatriJapa.NoActionBar">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
@@ -64,7 +69,8 @@
         </activity>
         <activity
             android:name=".ui.japatracker.MainJapaTrackerActivity"
-            android:exported="false"/>
+            android:exported="false"
+            android:screenOrientation="portrait" />
         <service
             android:name=".firebase.AppFirebaseMessagingService"
             android:exported="false">

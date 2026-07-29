@@ -30,6 +30,9 @@ class LoginActivity : BaseActivity() {
         observeViewModel()
         setupClickListeners()
         applyMode()
+        com.shreeramarchakaru.gysrayarmattapp.utils.AnalyticsHelper.logScreen(
+            this, "Login", this::class.java.name
+        )
     }
 
     private fun observeViewModel() {

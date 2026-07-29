@@ -1,40 +1,71 @@
 {
-  "home_common": {
-    "top_bg": {
-      "top_bg": "Banner",
-      "imageurl": "https://lh3.googleusercontent.com/d/1cxkyh9-NZ01DZQgQh0fl-BaknMhyy_sF",
-      "activationdate": "10/3/2024 12:00:00 AM",
+  "app_config": {
+    "buttontext": "Update",
+    "description": "A new version of the app is available on the Play Store.",
+    "force_update": "T",
+    "min_version_code": 1,
+    "skipbuttontext": "Later",
+    "title": "New Version Available"
+  },
+  "feeds": {
+    "732": {
+      "count": 2,
+      "feedname": "Feeds & Updates",
+      "list": [
+        {
+          "dsec": "Banner Inaguration",
+          "id": 100,
+          "imgurl": "https://drive.google.com/uc?export=view&id=1PNz6mwvI_LPgEHjCqv0T4x7eeLavLIaA",
+          "linktype": "1",
+          "linkurl": "ALL##REDIRECT##FEEDDETAILS",
+          "roles": "",
+          "summery": "<p>Sahabat MOBO!</p><p>Berikut panduan lengkap <strong>Cek Status Paket Data</strong> di i-Simpel</p>",
+          "title": "Inaguration"
+        },
+        {
+          "dsec": "Update on japa",
+          "id": 101,
+          "imgurl": "https://drive.google.com/uc?export=view&id=1p8afCPtORMld2izwKXVyeo6b9ma_rO6B",
+          "linktype": "1",
+          "linkurl": "ALL##REDIRECT##FEEDDETAILS",
+          "roles": "",
+          "summery": "<p>Update on Japa!</p><p>please try to attend<strong>Gayatri Japa</strong> on 23 August</p>",
+          "title": "Update on japa"
+        }
+      ],
       "status_code": "0",
-      "status_desc": "success"
-    },
+      "status_desc": "Success"
+    }
+  },
+  "home_common": {
     "banners": {
       "banner": "Banner",
       "list": [
         {
+          "activationdate": "10/3/2024 12:00:00 AM",
           "bannerid": "100",
           "filename": "tets national",
-          "imageurl": "https://lh3.googleusercontent.com/d/1cxkyh9-NZ01DZQgQh0fl-BaknMhyy_sF",
-          "order": "1",
+          "imageurl": "https://drive.google.com/uc?export=view&id=1p8afCPtORMld2izwKXVyeo6b9ma_rO6B",
           "interval": "2",
-          "activationdate": "10/3/2024 12:00:00 AM",
+          "order": "1",
           "url": ""
         },
         {
+          "activationdate": "10/3/2024 12:00:00 AM",
           "bannerid": "102",
           "filename": "test banner 001",
-          "imageurl": "https://lh3.googleusercontent.com/d/1cxkyh9-NZ01DZQgQh0fl-BaknMhyy_sF",
-          "order": "1",
+          "imageurl": "https://drive.google.com/uc?export=view&id=1PNz6mwvI_LPgEHjCqv0T4x7eeLavLIaA",
           "interval": "2",
-          "activationdate": "10/3/2024 12:00:00 AM",
+          "order": "1",
           "url": ""
         },
         {
+          "activationdate": "10/3/2024 12:00:00 AM",
           "bannerid": "103",
           "filename": "test Banner 9988",
-          "imageurl": "https://lh3.googleusercontent.com/d/1cxkyh9-NZ01DZQgQh0fl-BaknMhyy_sF",
-          "order": "3",
+          "imageurl": "https://drive.google.com/uc?export=view&id=1p8afCPtORMld2izwKXVyeo6b9ma_rO6B",
           "interval": "2",
-          "activationdate": "10/3/2024 12:00:00 AM",
+          "order": "3",
           "url": ""
         }
       ],
@@ -42,159 +73,156 @@
       "status_desc": "success"
     },
     "quickmenu": {
-      "quickmenu": "Quick Access",
       "list": [
         {
-          "name": "JAPA",
           "code": "M0001",
           "imageurl": "https://lh3.googleusercontent.com/d/1THh72xJ90RIVpC7d-0WaKMAs0f2aKqij",
+          "linktype": "1",
           "linkurl": "ALL##REDIRECT##JAPA",
-          "order": "1",
-          "linktype": "1"
+          "name": "JAPA",
+          "order": "1"
         },
         {
-          "name": "Register",
           "code": "M0002",
           "imageurl": "https://lh3.googleusercontent.com/d/1THh72xJ90RIVpC7d-0WaKMAs0f2aKqij",
+          "linktype": "3",
           "linkurl": "https://script.google.com/macros/s/AKfycbxl4Ff1jNaAHycnpF1HLd318XVXHJakfKNkmjSZ5KC33ucVc21N8KkftF1LTvRaUFsm/exec",
-          "order": "2",
-          "linktype": "3"
+          "name": "Register",
+          "order": "2"
         },
         {
-          "name": "Register",
           "code": "M0003",
           "imageurl": "https://lh3.googleusercontent.com/d/1THh72xJ90RIVpC7d-0WaKMAs0f2aKqij",
+          "linktype": "2",
           "linkurl": "https://script.google.com/macros/s/AKfycbxl4Ff1jNaAHycnpF1HLd318XVXHJakfKNkmjSZ5KC33ucVc21N8KkftF1LTvRaUFsm/exec",
-          "order": "3",
-          "linktype": "2"
+          "name": "Register",
+          "order": "3"
         },
         {
-          "name": "PDF",
           "code": "M0004",
           "imageurl": "https://lh3.googleusercontent.com/d/1THh72xJ90RIVpC7d-0WaKMAs0f2aKqij",
-          "linkurl": "https://www.google.com/",
-          "order": "4",
-          "linktype": "4"
+          "linktype": "4",
+          "linkurl": "https://drive.google.com/file/d/1NeUGwiJM9tzFJS4Umuckd-HKHyNrV8sC/view?usp=sharing",
+          "name": "PDF",
+          "order": "4"
         }
       ],
+      "quickmenu": "Quick Access",
       "status_code": "0",
       "status_desc": "success"
     },
     "sidemenu": {
       "sidemenu": [
         {
-          "name": "JAPA",
           "code": "SM0001",
           "imageurl": "https://lh3.googleusercontent.com/d/1THh72xJ90RIVpC7d-0WaKMAs0f2aKqij",
+          "linktype": "1",
           "linkurl": "ALL##REDIRECT##JAPA",
-          "order": "1",
-          "linktype": "1"
+          "name": "JAPA",
+          "order": "1"
         },
         {
-          "name": "JAPA TRACKER",
           "code": "SM0002",
           "imageurl": "https://lh3.googleusercontent.com/d/1THh72xJ90RIVpC7d-0WaKMAs0f2aKqij",
+          "linktype": "1",
           "linkurl": "ALL##REDIRECT##JAPATRACKER",
-          "order": "2",
-          "linktype": "1"
+          "name": "JAPA TRACKER",
+          "order": "2"
         },
         {
-          "name": "Admin",
           "code": "ADMIN",
           "imageurl": "https://lh3.googleusercontent.com/d/1THh72xJ90RIVpC7d-0WaKMAs0f2aKqij",
-          "linkurl": "ALL##REDIRECT##ADMIN",
-          "order": "98",
           "linktype": "1",
+          "linkurl": "ALL##REDIRECT##ADMIN",
+          "name": "Admin",
+          "order": "98",
           "roles": "admin,superadmin"
         },
         {
-          "name": "Register",
           "code": "SM0003",
           "imageurl": "https://lh3.googleusercontent.com/d/1THh72xJ90RIVpC7d-0WaKMAs0f2aKqij",
+          "linktype": "3",
           "linkurl": "https://script.google.com/macros/s/AKfycbxl4Ff1jNaAHycnpF1HLd318XVXHJakfKNkmjSZ5KC33ucVc21N8KkftF1LTvRaUFsm/exec",
-          "order": "3",
-          "linktype": "3"
+          "name": "Share app",
+          "order": "3"
         },
         {
-          "name": "Register",
           "code": "SM0004",
           "imageurl": "https://lh3.googleusercontent.com/d/1THh72xJ90RIVpC7d-0WaKMAs0f2aKqij",
+          "linktype": "2",
           "linkurl": "https://script.google.com/macros/s/AKfycbxl4Ff1jNaAHycnpF1HLd318XVXHJakfKNkmjSZ5KC33ucVc21N8KkftF1LTvRaUFsm/exec",
-          "order": "4",
-          "linktype": "2"
+          "name": "Social Media",
+          "order": "4"
         }
       ],
       "status_code": "0",
       "status_desc": "success"
-    }
-  },
-  "feeds": {
-    "732": {
-      "feedname": "Feeds & Updates",
-      "count": 2,
-      "list": [
-        {
-          "imgurl": "https://lh3.googleusercontent.com/d/1THh72xJ90RIVpC7d-0WaKMAs0f2aKqij",
-          "id": 100,
-          "title": "Inaguration",
-          "dsec": "Banner Inaguration",
-          "summery": "<p>Sahabat MOBO!</p><p>Berikut panduan lengkap <strong>Cek Status Paket Data</strong> di i-Simpel</p>",
-          "linkurl": "ALL##REDIRECT##FEEDDETAILS",
-          "linktype": "1"
-        },
-        {
-          "imgurl": "https://lh3.googleusercontent.com/d/1THh72xJ90RIVpC7d-0WaKMAs0f2aKqij",
-          "id": 101,
-          "title": "Update on aradane",
-          "dsec": "Update on aradane",
-          "summery": "<p>Sahabat MOBO!</p><p>Berikut panduan lengkap <strong>Cek Status Paket Data</strong> di i-Simpel</p>",
-          "linkurl": "ALL##REDIRECT##FEEDDETAILS",
-          "linktype": "1"
-        }
-      ],
+    },
+    "top_bg": {
+      "activationdate": "7/28/2026 9:11:22 AM",
+      "imageurl": "https://drive.google.com/uc?export=view&id=1Shgy06YnJPmvRS5eRdOGLefzcIG6leIq",
       "status_code": "0",
-      "status_desc": "Success"
-    }
-  },
-  "push_queue": {},
-  "popup_banner": {
-    "732": {
-      "data": {
-        "showhomepopup": "T",
-        "imageurl": "https://lh3.googleusercontent.com/d/1cxkyh9-NZ01DZQgQh0fl-BaknMhyy_sF",
-        "interval": "30",
-        "deeplinkurl": "ALL##REDIRECT##JAPA",
-        "linktype": "1"
-      },
-      "status_code": "0",
-      "status_desc": "success"
+      "status_desc": "success",
+      "top_bg": "Banner"
     }
   },
   "notifications": {
     "_sample_userid_replace_me": {
       "List": {
         "1008": {
-          "id": "1008",
-          "text": "Registration already stated please enrole gyatri japa",
-          "status": "1",
-          "transdate": "4/1/2026 11:07:13 AM",
-          "title": "Registration Your self",
           "deeplinkurl": "https://script.google.com/macros/s/AKfycbxl4Ff1jNaAHycnpF1HLd318XVXHJakfKNkmjSZ5KC33ucVc21N8KkftF1LTvRaUFsm/exec",
-          "linktype": "2"
+          "id": "1008",
+          "linktype": "2",
+          "status": "1",
+          "text": "Registration already stated please enrole gyatri japa",
+          "title": "Registration Your self",
+          "transdate": "4/1/2026 11:07:13 AM"
         },
         "1009": {
-          "id": "1009",
-          "text": "Gayatri Japa has been stated click on notification stated doing japa",
-          "status": "2",
-          "transdate": "4/1/2026 10:46:44 AM",
-          "title": "Gayatri Japa Stated!",
           "deeplinkurl": "ALL##REDIRECT##JAPA",
-          "linktype": "1"
+          "id": "1009",
+          "linktype": "1",
+          "status": "2",
+          "text": "Gayatri Japa has been stated click on notification stated doing japa",
+          "title": "Gayatri Japa Stated!",
+          "transdate": "4/1/2026 10:46:44 AM"
         }
       },
       "count": 2,
       "status_code": "0",
       "status_desc": "Success"
+    }
+  },
+  "popup_banner": {
+    "732": {
+      "data": {
+        "deeplinkurl": "ALL##REDIRECT##JAPA",
+        "imageurl": "https://lh3.googleusercontent.com/d/1cxkyh9-NZ01DZQgQh0fl-BaknMhyy_sF",
+        "interval": "30",
+        "linktype": "1",
+        "showhomepopup": "F"
+      },
+      "status_code": "0",
+      "status_desc": "success"
+    }
+  },
+  "app_config": {
+    "min_version_code": 2,
+    "force_update": "T",
+    "title": "New Version Available",
+    "description": "A new version of the app is available. Please update to continue.",
+    "buttontext": "Update",
+    "skipbuttontext": "Later"
+  },
+  "users": {
+    "IUWC56PeZ4gBTvspXgp8cHknFck1": {
+      "displayName": "Ashwath joshi",
+      "email": "joshi.ashwath3@gmail.com",
+      "fcmToken": "dOBbK_ISTvWhqkJIxTZp63:APA91bFGJDhrRtSwxCZymBhlsnkaMGnomAap1VWGDif3NPTTF2UUl-duE13VWnuNxFVNYx-mffR-kUcLyYyhCFSFwdbdxVYO-HqdYf3B4-tiKC6FRSHqeQs",
+      "phone": "",
+      "photoUrl": "",
+      "role": "superadmin",
+      "roleid": "732"
     }
   }
 }

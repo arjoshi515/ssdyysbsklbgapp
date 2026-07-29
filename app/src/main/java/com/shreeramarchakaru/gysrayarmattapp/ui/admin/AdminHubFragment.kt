@@ -53,11 +53,18 @@ class AdminHubFragment : BaseFragment() {
             val btn = MaterialButton(requireContext()).apply {
                 text = getString(label)
                 setOnClickListener { open() }
+                layoutParams = ViewGroup.MarginLayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT
+                ).apply {
+                    bottomMargin = (8 * resources.displayMetrics.density).toInt()
+                }
             }
             binding.llAdminActions.addView(btn)
         }
 
-        if (role.canManageRoles()) {
+        // Super Admin tools (including Force update)
+        if (role.canManageHomeConfig()) {
             add(R.string.manage_users) {
                 host.switchFragment(AdminUsersFragment())
             }
@@ -78,6 +85,9 @@ class AdminHubFragment : BaseFragment() {
             }
             add(R.string.manage_push) {
                 host.switchFragment(AdminPushFragment())
+            }
+            add(R.string.manage_force_update) {
+                host.switchFragment(AdminForceUpdateFragment())
             }
         }
         if (role.canManageFeeds()) {

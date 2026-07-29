@@ -14,6 +14,18 @@ abstract class BaseFragment : Fragment() {
         super.onAttach(updatedContext)
     }
 
+    override fun onResume() {
+        super.onResume()
+        try {
+            com.shreeramarchakaru.gysrayarmattapp.utils.AnalyticsHelper.logScreen(
+                requireContext(),
+                this::class.java.simpleName,
+                this::class.java.name
+            )
+        } catch (_: Exception) {
+        }
+    }
+
     protected fun showLanguageDialog() {
         val dialog = LanguageSelectionDialogFragment { languageCode ->
             // Language will be changed and activity will be recreated

@@ -41,7 +41,7 @@ class AdminListFragment : BaseFragment() {
 
     private var _binding: FragmentAdminListBinding? = null
     private val binding get() = _binding!!
-    private val repo = AdminContentRepository()
+    private val repo by lazy { AdminContentRepository(context = requireContext().applicationContext) }
     private lateinit var type: String
     private var roleid: String = "732"
 

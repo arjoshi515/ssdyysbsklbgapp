@@ -20,7 +20,7 @@ import kotlinx.coroutines.launch
 
 class AdminHeroFragment : BaseFragment() {
 
-    private val repo = AdminContentRepository()
+    private val repo by lazy { AdminContentRepository(context = requireContext().applicationContext) }
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -54,7 +54,7 @@ class AdminHeroFragment : BaseFragment() {
 }
 
 class AdminPopupFragment : BaseFragment() {
-    private val repo = AdminContentRepository()
+    private val repo by lazy { AdminContentRepository(context = requireContext().applicationContext) }
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -113,7 +113,7 @@ class AdminPopupFragment : BaseFragment() {
 }
 
 class AdminPushFragment : BaseFragment() {
-    private val repo = AdminContentRepository()
+    private val repo by lazy { AdminContentRepository(context = requireContext().applicationContext) }
 
     override fun onCreateView(
         inflater: LayoutInflater,

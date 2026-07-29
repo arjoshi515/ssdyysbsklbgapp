@@ -91,15 +91,14 @@
     <!-- Typography -->
     <dimen name="text_size_subtitle">13sp</dimen>
     <dimen name="text_size_title">16sp</dimen>
-
-
-
-
     <!-- UI Elements -->
     <dimen name="profile_avatar_size">56dp</dimen>
 
     <dimen name="icon_size_medium">24dp</dimen>
 
-
+    <dimen name="line_spacing_extra">2dp</dimen>
+    <dimen name="close_btn_size">28dp</dimen>
+    <dimen name="update_icon_badge_size">64dp</dimen>
+    <dimen name="update_icon_badge_radius">32dp</dimen>
 
 </resources>

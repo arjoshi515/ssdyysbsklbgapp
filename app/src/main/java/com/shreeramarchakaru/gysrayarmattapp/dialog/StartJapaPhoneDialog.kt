@@ -1,0 +1,119 @@
+package com.shreeramarchakaru.gysrayarmattapp.dialog
+
+import android.app.Dialog
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.view.WindowManager
+import android.widget.Toast
+import androidx.fragment.app.DialogFragment
+import com.shreeramarchakaru.gysrayarmattapp.R
+import com.shreeramarchakaru.gysrayarmattapp.common.SharedPref
+import com.shreeramarchakaru.gysrayarmattapp.constants.Constants
+import com.shreeramarchakaru.gysrayarmattapp.data.forcejapa.ForceStartJapaStore
+import com.shreeramarchakaru.gysrayarmattapp.databinding.DialogStartJapaPhoneBinding
+import com.shreeramarchakaru.gysrayarmattapp.ui.japatracker.ApiClient
+import com.shreeramarchakaru.gysrayarmattapp.utils.LogUtils
+import org.json.JSONObject
+
+/**
+ * Non-dismissible until phone is submitted. Searches ApiClient then continues to Japa.
+ */
+class StartJapaPhoneDialog : DialogFragment() {
+
+    private var _binding: DialogStartJapaPhoneBinding? = null
+    private val binding get() = _binding!!
+    private var onContinue: (() -> Unit)? = null
+
+    fun setOnContinue(block: () -> Unit): StartJapaPhoneDialog {
+        onContinue = block
+        return this
+    }
+
+    override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
+        return super.onCreateDialog(savedInstanceState).apply {
+            setCanceledOnTouchOutside(false)
+            setCancelable(false)
+            setOnKeyListener { _, keyCode, _ -> keyCode == android.view.KeyEvent.KEYCODE_BACK }
+        }
+    }
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        _binding = DialogStartJapaPhoneBinding.inflate(inflater, container, false)
+        val prefPhone = SharedPref.getInstance(requireContext())
+            .getFromStore(Constants.PROFILE_MOBILE)
+        if (prefPhone.isNotBlank()) {
+            binding.etPhone.setText(prefPhone)
+        }
+        binding.btnContinue.setOnClickListener { submit() }
+        return binding.root
+    }
+
+    override fun onStart() {
+        super.onStart()
+        dialog?.window?.setLayout(
+            WindowManager.LayoutParams.MATCH_PARENT,
+            WindowManager.LayoutParams.WRAP_CONTENT
+        )
+    }
+
+    private fun submit() {
+        val phone = binding.etPhone.text?.toString()?.trim().orEmpty()
+        val digits = phone.filter { it.isDigit() }
+        if (digits.length < 10) {
+            Toast.makeText(requireContext(), R.string.invalid_mobile, Toast.LENGTH_SHORT).show()
+            return
+        }
+        binding.progress.visibility = View.VISIBLE
+        binding.btnContinue.isEnabled = false
+        ApiClient.search(phone, object : ApiClient.Callback {
+            override fun onResult(success: Boolean, data: JSONObject?, error: String?) {
+                if (!isAdded) return
+                requireActivity().runOnUiThread {
+                    try {
+                        binding.progress.visibility = View.GONE
+                        binding.btnContinue.isEnabled = true
+                        val records = if (success && data != null) {
+                            ApiClient.parseRecords(data)
+                        } else {
+                            emptyList()
+                        }
+                        val match = records.firstOrNull {
+                            it.phone.filter { c -> c.isDigit() }.endsWith(digits.takeLast(10))
+                        } ?: records.firstOrNull()
+                        ForceStartJapaStore.save(
+                            requireContext(),
+                            phone = phone,
+                            record = match,
+                            rawSearchJson = data?.toString().orEmpty()
+                        )
+                        SharedPref.getInstance(requireContext())
+                            .addToStore(Constants.PROFILE_MOBILE, phone)
+                        dismissAllowingStateLoss()
+                        onContinue?.invoke()
+                    } catch (e: Exception) {
+                        LogUtils.logException(e)
+                        binding.progress.visibility = View.GONE
+                        binding.btnContinue.isEnabled = true
+                        Toast.makeText(requireContext(), e.message, Toast.LENGTH_LONG).show()
+                    }
+                }
+            }
+        })
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
+
+    companion object {
+        const val TAG = "StartJapaPhoneDialog"
+        fun newInstance() = StartJapaPhoneDialog()
+    }
+}

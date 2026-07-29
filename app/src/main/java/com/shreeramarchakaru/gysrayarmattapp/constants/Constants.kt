@@ -24,4 +24,16 @@ object Constants {
 
     const val ROLE_ID = "roleid"
 
+    const val PROFILE_PHOTO_PATH = "profile_photo_path"
+
+    const val FORCE_START_JAPA = "forcestartjapa"
+
+    const val FORCE_START_PHONE = "forcestartjapa_phone"
+
+    const val FORCE_START_NAME = "forcestartjapa_name"
+
+    const val FORCE_START_RECORD_JSON = "forcestartjapa_record"
+
+    const val FORCE_START_SEARCH_JSON = "forcestartjapa_search"
+
 }

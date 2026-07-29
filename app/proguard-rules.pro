@@ -1,21 +1,74 @@
-# Add project specific ProGuard rules here.
-# You can control the set of applied configuration files using the
-# proguardFiles setting in build.gradle.
-#
-# For more details, see
-#   http://developer.android.com/guide/developing/tools/proguard.html
+# R8 / ProGuard — Gayatri Japa release
 
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
+-keepattributes SourceFile,LineNumberTable,*Annotation*,Signature,InnerClasses,EnclosingMethod
+-renamesourcefileattribute SourceFile
 
-# Uncomment this to preserve the line number information for
-# debugging stack traces.
-#-keepattributes SourceFile,LineNumberTable
+# ---------- Kotlin / Parcelize ----------
+-dontwarn kotlin.**
+-keep class kotlin.Metadata { *; }
+-keepclassmembers class **$WhenMappings { <fields>; }
+-keepclassmembers class **$creator { public static ** getInstance(); }
 
-# If you keep the line number information, uncomment this to
-# hide the original source file name.
-#-renamesourcefileattribute SourceFile
+# ---------- Gson / JSON models ----------
+-keepattributes Signature
+-keep class com.google.gson.** { *; }
+-keep class * implements com.google.gson.TypeAdapter
+-keep class * implements com.google.gson.TypeAdapterFactory
+-keep class * implements com.google.gson.JsonSerializer
+-keep class * implements com.google.gson.JsonDeserializer
+-keepclassmembers,allowobfuscation class * {
+  @com.google.gson.annotations.SerializedName <fields>;
+}
+-keep class com.shreeramarchakaru.gysrayarmattapp.data.models.** { *; }
+-keep class com.shreeramarchakaru.gysrayarmattapp.data.models.firebase.** { *; }
+-keep class com.shreeramarchakaru.gysrayarmattapp.ui.japatracker.Record { *; }
+
+# ---------- Room ----------
+-keep class * extends androidx.room.RoomDatabase
+-keep @androidx.room.Entity class *
+-dontwarn androidx.room.paging.**
+
+# ---------- Firebase ----------
+-keep class com.google.firebase.** { *; }
+-keep class com.google.android.gms.** { *; }
+-dontwarn com.google.firebase.**
+-dontwarn com.google.android.gms.**
+
+# ---------- OkHttp / Okio ----------
+-dontwarn okhttp3.**
+-dontwarn okio.**
+-keep class okhttp3.** { *; }
+-keep interface okhttp3.** { *; }
+
+# ---------- Glide ----------
+-keep public class * implements com.bumptech.glide.module.GlideModule
+-keep class * extends com.bumptech.glide.module.AppGlideModule { *; }
+-keep public enum com.bumptech.glide.load.ImageHeaderParser$** {
+  **[] $VALUES;
+  public *;
+}
+-dontwarn com.bumptech.glide.load.resource.bitmap.VideoDecoder
+
+# ---------- Navigation / Safe Args ----------
+-keep class * extends androidx.navigation.Navigator
+-keepnames class androidx.navigation.fragment.NavHostFragment
+
+# ---------- Data Binding / View Binding ----------
+-keep class * extends androidx.databinding.DataBinderMapper
+-keep class **.DataBinderMapperImpl { *; }
+-keep class **.BR { *; }
+-keepclassmembers class ** {
+  *** set*(***);
+  *** get*();
+}
+
+# ---------- Enums used in RTDB / SharedPref ----------
+-keepclassmembers enum * {
+  public static **[] values();
+  public static ** valueOf(java.lang.String);
+}
+
+# ---------- Keep Application / FCM entry points ----------
+-keep class com.shreeramarchakaru.gysrayarmattapp.HSVJApplication { *; }
+-keep class com.shreeramarchakaru.gysrayarmattapp.firebase.AppFirebaseMessagingService { *; }
+-keep class * extends com.google.firebase.messaging.FirebaseMessagingService { *; }

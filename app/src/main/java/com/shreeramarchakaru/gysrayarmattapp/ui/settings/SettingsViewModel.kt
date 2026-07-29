@@ -6,7 +6,6 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
-import com.google.firebase.storage.FirebaseStorage
 import com.shreeramarchakaru.gysrayarmattapp.R
 import com.shreeramarchakaru.gysrayarmattapp.common.SharedPref
 import com.shreeramarchakaru.gysrayarmattapp.constants.Constants
@@ -17,8 +16,10 @@ import com.shreeramarchakaru.gysrayarmattapp.data.models.firebase.UserRole
 import com.shreeramarchakaru.gysrayarmattapp.data.repository.JapaRepository
 import com.shreeramarchakaru.gysrayarmattapp.utils.LanguageManager
 import com.shreeramarchakaru.gysrayarmattapp.utils.LogUtils
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.tasks.await
+import kotlinx.coroutines.withContext
+import java.io.File
 
 class SettingsViewModel(application: Application) : AndroidViewModel(application) {
 
@@ -39,8 +40,8 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
     private val _profileRoleLabel = MutableLiveData("")
     val profileRoleLabel: LiveData<String> = _profileRoleLabel
 
-    private val _photoUrl = MutableLiveData("")
-    val photoUrl: LiveData<String> = _photoUrl
+    private val _photoPath = MutableLiveData("")
+    val photoPath: LiveData<String> = _photoPath
 
     private val _canAccessAdmin = MutableLiveData(false)
     val canAccessAdmin: LiveData<Boolean> = _canAccessAdmin
@@ -96,7 +97,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
                 R.string.role_label,
                 appUser.role.claimValue
             )
-            _photoUrl.value = appUser.photoUrl
+            _photoPath.value = sharedPref.getFromStore(Constants.PROFILE_PHOTO_PATH)
             _canAccessAdmin.value =
                 appUser.role.canManageFeeds() || appUser.role.canManageHomeConfig()
         }
@@ -143,21 +144,20 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         _message.value = "Language changed successfully"
     }
 
-    fun uploadProfilePhoto(uri: Uri) {
-        val uid = currentUser.uid.ifBlank { authRepository.currentFirebaseUser()?.uid.orEmpty() }
-        if (uid.isBlank()) {
-            _message.value = getApplication<Application>().getString(R.string.photo_upload_failed)
-            return
-        }
+    /** Copy picked image into app files and store local path only. */
+    fun saveLocalProfilePhoto(uri: Uri) {
         viewModelScope.launch {
             _uploading.value = true
             try {
-                val ref = FirebaseStorage.getInstance()
-                    .reference.child("users").child(uid).child("profile.jpg")
-                ref.putFile(uri).await()
-                val url = ref.downloadUrl.await().toString()
-                authRepository.updatePhotoUrl(uid, url)
-                _photoUrl.value = url
+                val path = withContext(Dispatchers.IO) {
+                    val dest = File(getApplication<Application>().filesDir, "profile_photo.jpg")
+                    getApplication<Application>().contentResolver.openInputStream(uri)?.use { input ->
+                        dest.outputStream().use { output -> input.copyTo(output) }
+                    } ?: throw IllegalStateException("Unable to read image")
+                    dest.absolutePath
+                }
+                sharedPref.addToStore(Constants.PROFILE_PHOTO_PATH, path)
+                _photoPath.value = path
                 _message.value = getApplication<Application>().getString(R.string.photo_updated)
             } catch (e: Exception) {
                 LogUtils.logException(e)

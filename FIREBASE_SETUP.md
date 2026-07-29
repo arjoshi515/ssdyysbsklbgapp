@@ -79,6 +79,22 @@ Inbox path is `notifications/{firebaseAuthUid}`. Push jobs land in `push_queue` 
 
 Menu/feed items may include `"roles": "user,admin,superadmin"` (empty = all).
 
+## App update dialog
+Optional RTDB node `app_config`:
+
+```json
+{
+  "min_version_code": 2,
+  "force_update": "F",
+  "title": "New Version Available",
+  "description": "...",
+  "buttontext": "Update",
+  "skipbuttontext": "Later"
+}
+```
+
+Shown on Home when `VERSION_CODE < min_version_code`. Update opens Play Store package page.
+
 ## Storage (profile photos)
 Enable **Build → Storage** if not already. Profile uploads go to `users/{uid}/profile.jpg`.  
 Suggested rules (authenticated users can write their own folder):

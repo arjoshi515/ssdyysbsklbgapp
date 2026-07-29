@@ -79,9 +79,8 @@ class JapaFragment :  BaseFragment() {
 
         viewModel.navigateToHistory.observe(viewLifecycleOwner) { navigate ->
             if (navigate) {
-                // Navigate to history page
-                findNavController().navigate(R.id.historyFragment)
                 viewModel.onNavigatedToHistory()
+                maybeShowForceStartSubmitThenHistory()
             }
         }
 
@@ -159,12 +158,21 @@ class JapaFragment :  BaseFragment() {
     }
 
     private fun resetScreenTimeout() {
-        screenTimeoutHandler?.removeCallbacks(screenTimeoutRunnable!!)
-        screenTimeoutHandler?.postDelayed(screenTimeoutRunnable!!, 120000) // 2 minutes
+        try {
+            screenTimeoutHandler?.removeCallbacks(screenTimeoutRunnable!!)
+            // Keep japa interactive for 5 minutes while idle
+            screenTimeoutHandler?.postDelayed(screenTimeoutRunnable!!, 5 * 60 * 1000L)
+        } catch (e: Exception) {
+            com.shreeramarchakaru.gysrayarmattapp.utils.LogUtils.logException(e)
+        }
     }
 
     private fun cancelScreenTimeout() {
-        screenTimeoutHandler?.removeCallbacks(screenTimeoutRunnable!!)
+        try {
+            screenTimeoutHandler?.removeCallbacks(screenTimeoutRunnable!!)
+        } catch (e: Exception) {
+            com.shreeramarchakaru.gysrayarmattapp.utils.LogUtils.logException(e)
+        }
     }
 
     private fun showCompletionDialog() {
@@ -179,6 +187,25 @@ class JapaFragment :  BaseFragment() {
         )
         dialog.show(parentFragmentManager, "CompletionDialog")
         viewModel.onCompletionDialogShown()
+    }
+
+    private fun maybeShowForceStartSubmitThenHistory() {
+        val ctx = requireContext()
+        if (com.shreeramarchakaru.gysrayarmattapp.data.forcejapa.ForceStartJapaStore.isActive(ctx)) {
+            val count = viewModel.currentCount.value ?: 0
+            com.shreeramarchakaru.gysrayarmattapp.dialog.ForceStartJapaSubmitDialog
+                .newInstance(count)
+                .setOnDone {
+                    try {
+                        findNavController().navigate(R.id.historyFragment)
+                    } catch (e: Exception) {
+                        com.shreeramarchakaru.gysrayarmattapp.utils.LogUtils.logException(e)
+                    }
+                }
+                .show(parentFragmentManager, com.shreeramarchakaru.gysrayarmattapp.dialog.ForceStartJapaSubmitDialog.TAG)
+        } else {
+            findNavController().navigate(R.id.historyFragment)
+        }
     }
 
     private fun showQuickCountDialog() {

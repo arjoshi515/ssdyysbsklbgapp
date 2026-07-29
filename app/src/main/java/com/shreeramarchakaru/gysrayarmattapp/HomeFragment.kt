@@ -1,5 +1,7 @@
 package com.shreeramarchakaru.gysrayarmattapp
 
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -14,6 +16,10 @@ import androidx.viewpager2.widget.CompositePageTransformer
 import androidx.viewpager2.widget.MarginPageTransformer
 import androidx.viewpager2.widget.ViewPager2
 import com.bumptech.glide.Glide
+import com.google.android.material.tabs.TabLayoutMediator
+import com.google.gson.Gson
+import com.shreeramarchakaru.gysrayarmattapp.BuildConfig
+import com.shreeramarchakaru.gysrayarmattapp.R
 import com.shreeramarchakaru.gysrayarmattapp.constants.HeaderTypes
 import com.shreeramarchakaru.gysrayarmattapp.data.firebase.FeedRepository
 import com.shreeramarchakaru.gysrayarmattapp.data.firebase.HomeConfigRepository
@@ -22,20 +28,20 @@ import com.shreeramarchakaru.gysrayarmattapp.data.models.firebase.FeedItem
 import com.shreeramarchakaru.gysrayarmattapp.data.models.firebase.HomeBannerItem
 import com.shreeramarchakaru.gysrayarmattapp.data.models.firebase.HomeMenuItem
 import com.shreeramarchakaru.gysrayarmattapp.databinding.FragmentHomeBinding
+import com.shreeramarchakaru.gysrayarmattapp.dialog.AppUpdateDialog
 import com.shreeramarchakaru.gysrayarmattapp.ui.feeds.FeedDetailsFragment
 import com.shreeramarchakaru.gysrayarmattapp.ui.home.adapter.BannerSliderAdapter
 import com.shreeramarchakaru.gysrayarmattapp.ui.home.adapter.FeedsAdapter
 import com.shreeramarchakaru.gysrayarmattapp.ui.home.adapter.HomeMenuAdapter
 import com.shreeramarchakaru.gysrayarmattapp.utils.LogUtils
-import com.google.android.material.tabs.TabLayoutMediator
-import com.google.gson.Gson
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import kotlin.math.abs
 
-class HomeFragment : BaseFragment() {
+class HomeFragment : BaseFragment(), AppUpdateDialog.IUpdateCallback {
 
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = _binding!!
@@ -154,6 +160,8 @@ class HomeFragment : BaseFragment() {
                 }
 
                 maybeShowPopup()
+                // Prefer update dialog after content; home banner still ok underneath
+                maybeShowAppUpdate()
             } catch (e: Exception) {
                 LogUtils.logException(e)
             }
@@ -176,46 +184,145 @@ class HomeFragment : BaseFragment() {
 
     private fun showHomePopup(data: com.shreeramarchakaru.gysrayarmattapp.data.models.firebase.PopupBannerData) {
         if (!isAdded) return
-        val dialogView = layoutInflater.inflate(R.layout.popoup_home_banner, null)
-        val dialog = android.app.Dialog(requireContext(), android.R.style.Theme_Translucent_NoTitleBar_Fullscreen)
-        dialog.setContentView(dialogView)
-        dialog.setCancelable(true)
-        dialog.setCanceledOnTouchOutside(true)
-
-        val metrics = resources.displayMetrics
-        val card = dialogView.findViewById<android.view.View>(R.id.cardBanner)
-        val cardLp = card.layoutParams as android.widget.FrameLayout.LayoutParams
-        cardLp.width = (metrics.widthPixels * 0.70f).toInt()
-        cardLp.height = (metrics.heightPixels * 0.60f).toInt()
-        cardLp.gravity = android.view.Gravity.BOTTOM or android.view.Gravity.END
-        card.layoutParams = cardLp
-
-        val iv = dialogView.findViewById<android.widget.ImageView>(R.id.ivBanner)
-        val close = dialogView.findViewById<android.view.View>(R.id.ivClose)
-        Glide.with(this).load(data.imageurl).into(iv)
-        close.setOnClickListener { dialog.dismiss() }
-        dialogView.setOnClickListener { dialog.dismiss() }
-        card.setOnClickListener { /* keep open when tapping card chrome */ }
-        iv.setOnClickListener {
-            val json = JSONObject().apply {
+        try {
+            val payload = JSONObject().apply {
+                put("deeplinkurl", data.deeplinkurl)
                 put("linkurl", data.deeplinkurl)
                 put("linktype", data.linktype)
+                put("imageurl", data.imageurl)
+                put("interval", data.interval)
             }
-            DeeplinkHandler.handle(mActivity, json)
-            dialog.dismiss()
+            val dialog = com.shreeramarchakaru.gysrayarmattapp.dialog.HomeBannerDialog.newInstance()
+            dialog.arguments = Bundle().apply {
+                putString("imageUrl", data.imageurl)
+                putString("data", payload.toString())
+                putString("screen_name", "HomePopup")
+            }
+            dialog.show(childFragmentManager, "HomeBannerDialog")
+        } catch (e: Exception) {
+            LogUtils.logException(e)
         }
-        dialog.show()
-        dialog.window?.setLayout(
-            android.view.ViewGroup.LayoutParams.MATCH_PARENT,
-            android.view.ViewGroup.LayoutParams.MATCH_PARENT
-        )
-        dialog.window?.setBackgroundDrawable(
-            android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT)
-        )
-        val seconds = data.interval.toLongOrNull() ?: 30L
-        if (seconds > 0) {
-            dialogView.postDelayed({ if (dialog.isShowing) dialog.dismiss() }, seconds * 1000)
+    }
+
+    private fun maybeShowAppUpdate() {
+        if (AppUpdateDialog.networkPopupDisplayed) return
+        if (childFragmentManager.findFragmentByTag(TAG_APP_UPDATE) != null) return
+        viewLifecycleOwner.lifecycleScope.launch {
+            try {
+                val snap = withContext(Dispatchers.IO) {
+                    com.shreeramarchakaru.gysrayarmattapp.data.firebase.Rtdb.instance
+                        .reference.child("app_config").get().await()
+                }
+                if (!isAdded || !snap.exists()) {
+                    LogUtils.logE("AppUpdate", "app_config missing or fragment detached")
+                    return@launch
+                }
+
+
+                val minCode = readConfigLong(snap, "min_version_code") ?: run {
+                    LogUtils.logE("AppUpdate", "min_version_code missing")
+                    return@launch
+                }
+                val current = BuildConfig.VERSION_CODE.toLong()
+                val force = readConfigForce(snap)
+                // Show when installed build is behind required min version
+                if (current >= minCode) {
+                    LogUtils.logE(
+                        "AppUpdate",
+                        "skip dialog: current=$current >= min=$minCode (set min_version_code higher in Admin → Force update)"
+                    )
+                    return@launch
+                }
+
+                if (!force) {
+                    LogUtils.logE("AppUpdate", "Force update Not reqired")
+                    return@launch
+                }
+                LogUtils.logE("AppUpdate", "showing dialog current=$current min=$minCode force=$force")
+                val json = JSONObject().apply {
+                    put(
+                        "title",
+                        snap.child("title").getValue(String::class.java)
+                            ?.takeIf { it.isNotBlank() }
+                            ?: getString(R.string.new_version_available)
+                    )
+                    put(
+                        "description",
+                        snap.child("description").getValue(String::class.java)
+                            ?.takeIf { it.isNotBlank() }
+                            ?: getString(R.string.acuiafyaycutawtuppwtu)
+                    )
+                    put(
+                        "buttontext",
+                        snap.child("buttontext").getValue(String::class.java)
+                            ?.takeIf { it.isNotBlank() }
+                            ?: getString(R.string.update_now)
+                    )
+                    put(
+                        "skipbuttontext",
+                        snap.child("skipbuttontext").getValue(String::class.java)
+                            ?.takeIf { it.isNotBlank() }
+                            ?: getString(R.string.update_later)
+                    )
+                }
+                val bundle = Bundle().apply {
+                    putString("showskip", if (force) "false" else "true")
+                    putString("jsonObject", json.toString())
+                }
+                withContext(Dispatchers.Main) {
+                    if (!isAdded) return@withContext
+                    val dialog = AppUpdateDialog.newInstance(bundle)
+                    dialog.setIUpdateCallback(this@HomeFragment)
+                    dialog.show(childFragmentManager, TAG_APP_UPDATE)
+                }
+            } catch (e: Exception) {
+                LogUtils.logException(e)
+            }
         }
+    }
+
+    private fun readConfigLong(
+        snap: com.google.firebase.database.DataSnapshot,
+        key: String
+    ): Long? {
+        val value = snap.child(key).value ?: return null
+        return when (value) {
+            is Number -> value.toLong()
+            is String -> value.trim().toLongOrNull()
+            else -> null
+        }
+    }
+    private fun readConfigBoolean(
+        snap: com.google.firebase.database.DataSnapshot,
+        key: String
+    ): Boolean? {
+        val value = snap.child(key).value ?: return null
+        return when (value) {
+            is Boolean -> value
+            is Number -> value.toInt() == 1
+            is String -> when (value.trim().lowercase()) {
+                "true", "1", "yes" -> true
+                "false", "0", "no" -> false
+                else -> null
+            }
+            else -> null
+        }
+    }
+    private fun readConfigForce(snap: com.google.firebase.database.DataSnapshot): Boolean {
+        val value = snap.child("force_update").value ?: return false
+        return when (value) {
+            is Boolean -> value
+            is Number -> value.toInt() != 0
+            is String -> {
+                val s = value.trim()
+                s.equals("T", true) || s.equals("true", true) || s == "1"
+            }
+            else -> false
+        }
+    }
+
+    companion object {
+        private const val TAG_APP_UPDATE = "AppUpdateDialog"
     }
 
     private fun startAutoScroll() {
@@ -256,5 +363,27 @@ class HomeFragment : BaseFragment() {
         bannerMediator = null
         super.onDestroyView()
         _binding = null
+    }
+
+    override fun onUserAction(show_skip: String, mId: Int) {
+        if (mId == R.id.tvUpdateCancel || mId == R.id.ivClose) {
+            if (!show_skip.equals("true", ignoreCase = true)) {
+                activity?.finish()
+            }
+        } else if (mId == R.id.tvUpdateOk) {
+            launchExternalBrowser("market://details?id=" + activity?.packageName)
+            if (!show_skip.equals("true", ignoreCase = true)) {
+                activity?.finish()
+            }
+        }
+    }
+    fun launchExternalBrowser(link: String?) {
+        try {
+            val browserIntent = Intent(Intent.ACTION_VIEW, Uri.parse(link))
+
+            startActivity(browserIntent)
+        } catch (e: java.lang.Exception) {
+            LogUtils.logException(e)
+        }
     }
 }

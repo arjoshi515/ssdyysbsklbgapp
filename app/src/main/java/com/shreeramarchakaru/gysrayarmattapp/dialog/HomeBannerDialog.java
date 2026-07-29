@@ -108,22 +108,28 @@ public class HomeBannerDialog extends DialogFragment {
         ivBanner.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                JSONObject object = null;
                 try {
-                    object = new JSONObject(data);
-
-                    LogUtils.INSTANCE.logE("Banner","Popup Banner "+ object);
-
-                if (TextUtils.isEmpty(object.optString("deeplinkurl"))) {
-                    DeeplinkHandler.INSTANCE.handle(mActivity, object);
+                    JSONObject object = new JSONObject(data != null ? data : "{}");
+                    LogUtils.INSTANCE.logE("Banner", "Popup Banner " + object);
+                    String link = object.optString("linkurl");
+                    if (TextUtils.isEmpty(link)) {
+                        link = object.optString("deeplinkurl");
+                        if (!TextUtils.isEmpty(link)) {
+                            object.put("linkurl", link);
+                        }
+                    }
+                    if (!TextUtils.isEmpty(object.optString("linkurl"))) {
+                        DeeplinkHandler.INSTANCE.handle(mActivity, object);
+                    }
                     HomeBannerDialog.this.dismissAllowingStateLoss();
-                }
-
                 } catch (JSONException e) {
                     LogUtils.INSTANCE.logException(e);
                 }
             }
         });
+        homeBannerView.findViewById(R.id.flPopupRoot).setOnClickListener(v ->
+                HomeBannerDialog.this.dismissAllowingStateLoss());
+        homeBannerView.findViewById(R.id.cardBanner).setOnClickListener(v -> { /* consume */ });
         RequestOptions requestOptions = new RequestOptions();
         requestOptions = requestOptions.transforms(new FitCenter(), new RoundedCorners(12));
 
