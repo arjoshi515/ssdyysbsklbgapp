@@ -54,7 +54,7 @@
         <!-- Sankalp -->
         <string name="sankalp">Sankalp</string>
         <string name="sankalp_title">Sankalp</string>
-        <string name="sankalp_done">Sankalp Competed - Start Japa</string>
+
         <string name="sankalp_text">मैं आज से अपने जप का संकल्प लेता/लेती हूँ।\n\nभगवान की कृपा से मैं इस जप को पूर्ण करूंगा/करूंगी।\n\nयह जप मेरे मन की शुद्धता और आध्यात्मिक उन्नति के लिए है।\n\nॐ शांति शांति शांति:</string>
         <string name="target_label">Target: %1$s times</string>
 
@@ -365,4 +365,32 @@
     <string name="force_japa_success_message">Thank you for submitting Japa through GYS!</string>
     <string name="update_now">Update</string>
     <string name="update_later">Later</string>
+
+
+    <string name="title_add_japa">Create Japa Target</string>
+    <string name="hint_mantra">Mantra / Chaint Text</string>
+    <string name="default_target_count">1008</string>
+    <string name="action_save">Save Japa</string>
+    <string name="cd_gayatri_banner">Gayatri Mantra Banner</string>
+    <string name="status_in_progress">In Progress</string>
+    <string name="msg_japa_completed">Japa Completed!</string>
+    <string name="action_complete_japa">Complete Japa</string>
+    <string name="action_view_history">View History</string>
+    <string name="label_slash_target_format">/ %1$d</string>
+    <string name="label_progress_fraction">%1$d / %2$d</string>
+    <string name="label_tap_increment_format">Tap to add %1$d</string>
+
+    <string name="status_completed">Completed</string>
+    <string name="status_not_started">Not Started</string>
+    <string name="hint_tap_to_continue">Tap to continue</string>
+    <string name="hint_tap_to_start">Tap to start</string>
+    <string name="hint_completed">View Details</string>
+    <string name="label_count_format">%1$d</string>
+    <string name="label_total_count_format">Total: %1$s</string>
+
+    <string name="sankalp_done">Accept &amp; Begin Japa</string>
+    <string name="label_target_count_format">Target: %1$d times</string>
+
+    <string name="title_change_increment">Change Counter Increment</string>
+    <string name="default_increment_value">10</string>
 </resources>

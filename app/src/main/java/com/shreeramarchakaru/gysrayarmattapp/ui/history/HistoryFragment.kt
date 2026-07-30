@@ -15,7 +15,8 @@ import com.shreeramarchakaru.gysrayarmattapp.utils.common.BaseFragment
 
 class HistoryFragment : BaseFragment() {
 
-    private lateinit var binding: FragmentHistoryBinding
+    private var _binding: FragmentHistoryBinding? = null
+    private val binding get() = _binding!!
     private lateinit var viewModel: HistoryViewModel
     private lateinit var historyAdapter: HistoryAdapter
 
@@ -24,7 +25,7 @@ class HistoryFragment : BaseFragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        binding = DataBindingUtil.inflate(
+        _binding = DataBindingUtil.inflate(
             inflater,
             R.layout.fragment_history,
             container,
@@ -33,7 +34,7 @@ class HistoryFragment : BaseFragment() {
 
         viewModel = ViewModelProvider(this)[HistoryViewModel::class.java]
         binding.viewModel = viewModel
-        binding.lifecycleOwner = this
+        binding.lifecycleOwner = viewLifecycleOwner
 
         setupRecyclerView()
         setupSwipeRefresh()
@@ -85,14 +86,13 @@ class HistoryFragment : BaseFragment() {
         }
 
         binding.btnStartJapa.setOnClickListener {
-            // Navigate to japa selection
             findNavController().navigate(R.id.japaSelectionFragment)
         }
     }
 
     private fun toggleFilterVisibility() {
-        val isVisible = binding.llFilterSection.visibility == View.VISIBLE
-        binding.llFilterSection.visibility = if (isVisible) View.GONE else View.VISIBLE
+        val isVisible = binding.svFilterSection.visibility == View.VISIBLE
+        binding.svFilterSection.visibility = if (isVisible) View.GONE else View.VISIBLE
     }
 
     private fun showRemarksDialog(japa: Japa) {
@@ -100,5 +100,10 @@ class HistoryFragment : BaseFragment() {
             viewModel.addRemarks(japaId, remarks)
         }
         dialog.show(parentFragmentManager, "RemarksDialog")
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 }

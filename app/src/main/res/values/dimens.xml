@@ -13,7 +13,7 @@
 
     <!-- Margins & Padding -->
     <dimen name="margin_tiny">4dp</dimen>
-    <dimen name="margin_small">12dp</dimen>
+
     <dimen name="margin_10dp">10dp</dimen>
 
     <dimen name="padding_tiny">4dp</dimen>
@@ -56,9 +56,6 @@
     <dimen name="dot_padding">4dp</dimen>
     <dimen name="text_size_section_title">18sp</dimen>
 
-    <!-- Margins & Paddings -->
-    <dimen name="margin_medium">16dp</dimen>
-    <dimen name="margin_extra_large">32dp</dimen>
     <dimen name="padding_medium">16dp</dimen>
 
     <!-- UI Elements -->
@@ -86,6 +83,7 @@
 
     <!-- Margins & Padding -->
     <dimen name="margin_tiny2">2dp</dimen>
+    <dimen name="margin_small">8dp</dimen>
     <dimen name="margin_small8">8dp</dimen>
 
     <!-- Typography -->
@@ -100,5 +98,32 @@
     <dimen name="close_btn_size">28dp</dimen>
     <dimen name="update_icon_badge_size">64dp</dimen>
     <dimen name="update_icon_badge_radius">32dp</dimen>
+    <!-- Spacing & Margins -->
+    <dimen name="margin_extra_large24">24dp</dimen>
 
+    <!-- Component Sizes -->
+    <dimen name="splash_logo_height">320dp</dimen>
+    <!-- Typography -->
+    <dimen name="text_size_splash_title">28sp</dimen>
+
+    <dimen name="hero_card_height">180dp</dimen>
+    <dimen name="text_size_header_title">22sp</dimen>
+
+
+    <dimen name="margin_extra_large">24dp</dimen>
+
+    <!-- Component Sizes -->
+    <dimen name="progress_thickness">8dp</dimen>
+    <dimen name="counter_card_radius">120dp</dimen>
+    <dimen name="icon_btn_size">48dp</dimen>
+    <dimen name="icon_btn_radius">24dp</dimen>
+    <dimen name="text_size_counter">48sp</dimen>
+
+    <dimen name="margin_medium">16dp</dimen>
+
+
+    <dimen name="fab_mini_size">40dp</dimen>
+    <dimen name="empty_state_icon_size">96dp</dimen>
+
+    <dimen name="progress_thickness_small">6dp</dimen>
 </resources>

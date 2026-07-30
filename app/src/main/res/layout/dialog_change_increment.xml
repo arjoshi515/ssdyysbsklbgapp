@@ -1,39 +1,79 @@
-<layout xmlns:android="http://schemas.android.com/apk/res/android">
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="@dimen/padding_medium">
 
+        <!-- Dialog Title Header -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/title_change_increment"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_size_large_title"
+            android:textStyle="bold" />
+
+        <!-- Instruction Subtitle -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_tiny"
             android:text="@string/increment_instruction"
-            android:textSize="14sp" />
+            android:textColor="@color/text_secondary"
+            android:textSize="@dimen/text_size_medium" />
 
+        <!-- Input Field -->
         <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilIncrement"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:hint="@string/increment_value">
+            android:layout_marginTop="@dimen/margin_medium"
+            android:hint="@string/increment_value"
+            app:boxCornerRadiusBottomEnd="@dimen/input_corner_radius"
+            app:boxCornerRadiusBottomStart="@dimen/input_corner_radius"
+            app:boxCornerRadiusTopEnd="@dimen/input_corner_radius"
+            app:boxCornerRadiusTopStart="@dimen/input_corner_radius"
+            app:startIconDrawable="@android:drawable/ic_menu_manage"
+            app:startIconTint="@color/text_secondary">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etIncrement"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:inputType="number"
-                android:text="10" />
+                android:text="@string/default_increment_value"
+                android:textColor="@color/text_primary"
+                android:textSize="@dimen/text_size_medium" />
 
         </com.google.android.material.textfield.TextInputLayout>
 
+        <!-- Recommendation Hint -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="@dimen/margin_small"
             android:text="@string/increment_recommendation"
-            android:textColor="?android:attr/textColorSecondary"
-            android:textSize="12sp" />
+            android:textColor="@color/text_hint"
+            android:textSize="@dimen/text_size_small" />
+
+        <!-- Save Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSaveIncrement"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/button_height"
+            android:layout_marginTop="@dimen/margin_extra_large"
+            android:text="@string/action_save"
+            android:textColor="@color/white"
+            android:textSize="@dimen/text_size_button"
+            android:textStyle="bold"
+            app:backgroundTint="@color/primary_accent"
+            app:cornerRadius="@dimen/button_corner_radius" />
 
     </LinearLayout>
 </layout>

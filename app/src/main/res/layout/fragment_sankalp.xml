@@ -1,5 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <data>
         <variable
@@ -15,88 +17,100 @@
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:padding="16dp">
+            android:padding="@dimen/padding_medium">
 
+            <!-- Title Header -->
             <TextView
                 android:id="@+id/tvSankalpTitle"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_small"
                 android:gravity="center"
                 android:text="@string/sankalp"
-                android:textColor="@color/primary_color"
-                android:textSize="24sp"
+                android:textColor="@color/primary_accent"
+                android:textSize="@dimen/text_size_header_title"
                 android:textStyle="bold"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
+            <!-- Japa Summary Card -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardJapaInfo"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                app:cardCornerRadius="12dp"
-                app:cardElevation="6dp"
+                android:layout_marginTop="@dimen/margin_extra_large"
+                app:cardBackgroundColor="@color/card_background"
+                app:cardCornerRadius="@dimen/card_corner_radius"
+                app:cardElevation="@dimen/card_elevation_low"
+                app:strokeWidth="0dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/tvSankalpTitle">
 
-                <androidx.constraintlayout.widget.ConstraintLayout
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:padding="16dp">
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:padding="@dimen/padding_large">
 
+                    <!-- Japa Name -->
                     <TextView
                         android:id="@+id/tvJapaName"
-                        android:layout_width="0dp"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:gravity="center"
                         android:text="@{viewModel.japa.name}"
-                        android:textColor="@color/primary_color"
-                        android:textSize="20sp"
+                        android:textColor="@color/text_primary"
+                        android:textSize="@dimen/text_size_section_title"
                         android:textStyle="bold"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
+                        tools:text="Gayatri Japa" />
 
+                    <!-- Mantra Text -->
                     <TextView
                         android:id="@+id/tvMantra"
-                        android:layout_width="0dp"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
+                        android:layout_marginTop="@dimen/margin_small"
                         android:gravity="center"
+                        android:lineSpacingExtra="@dimen/line_spacing_extra"
                         android:text="@{viewModel.japa.mantra}"
-                        android:textColor="?attr/colorOnSurface"
-                        android:textSize="16sp"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/tvJapaName" />
+                        android:textColor="@color/text_secondary"
+                        android:textSize="@dimen/text_size_medium"
+                        tools:text="Om Bhur Bhuva Swaha..." />
 
+                    <!-- Target Count Badge -->
                     <TextView
                         android:id="@+id/tvTargetCount"
-                        android:layout_width="0dp"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
+                        android:layout_marginTop="@dimen/margin_medium"
+                        android:background="@drawable/bg_badge_primary"
                         android:gravity="center"
-                        android:text="@{`Target: ` + viewModel.japa.targetCount + ` times`}"
-                        android:textColor="@color/secondary_color"
-                        android:textSize="14sp"
+                        android:paddingHorizontal="@dimen/padding_medium"
+                        android:paddingVertical="@dimen/padding_tiny"
+                        android:text="@{@string/label_target_count_format(viewModel.japa.targetCount)}"
+                        android:textColor="@color/primary_accent"
+                        android:textSize="@dimen/text_size_small"
                         android:textStyle="bold"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/tvMantra" />
+                        tools:text="Target: 1008 times" />
 
-                </androidx.constraintlayout.widget.ConstraintLayout>
+                </LinearLayout>
 
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- Sankalp Statement Card -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardSankalp"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                app:cardCornerRadius="12dp"
-                app:cardElevation="6dp"
+                android:layout_marginTop="@dimen/margin_medium"
+                app:cardBackgroundColor="@color/bg_highlight_card"
+                app:cardCornerRadius="@dimen/card_corner_radius"
+                app:cardElevation="@dimen/card_elevation_low"
+                app:strokeColor="@color/primary_accent_light"
+                app:strokeWidth="1dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/cardJapaInfo">
@@ -105,22 +119,29 @@
                     android:id="@+id/tvSankalpText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:lineSpacingExtra="4dp"
-                    android:padding="20dp"
+                    android:gravity="center_horizontal"
+                    android:lineSpacingExtra="@dimen/line_spacing_extra"
+                    android:padding="@dimen/padding_large"
                     android:text="@{viewModel.sankalpText}"
-                    android:textColor="?attr/colorOnSurface"
-                    android:textSize="16sp" />
+                    android:textColor="@color/text_primary"
+                    android:textSize="@dimen/text_size_small"
+                    tools:text="Mama aatmanah shuddhyartham, shri gayatri devata prityartham..." />
 
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- Confirm Sankalp Button -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSankalpDone"
                 android:layout_width="0dp"
-                android:layout_height="56dp"
-                android:layout_marginTop="32dp"
-                android:layout_marginBottom="16dp"
+                android:layout_height="@dimen/button_height"
+                android:layout_marginTop="@dimen/margin_extra_large"
+                android:layout_marginBottom="@dimen/margin_medium"
                 android:text="@string/sankalp_done"
-                android:textSize="16sp"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_size_medium"
+                android:textStyle="bold"
+                app:backgroundTint="@color/primary_accent"
+                app:cornerRadius="@dimen/button_corner_radius"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -129,4 +150,5 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
 
     </ScrollView>
+
 </layout>

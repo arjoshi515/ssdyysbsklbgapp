@@ -1,14 +1,15 @@
 <resources>
-    <!-- Base application theme -->
-    <!-- DayNight: leave surface/background/onSurface to the parent so system dark mode works.
-         Brand colors stay fixed; screens should prefer ?attr / ?android:attr over hardcoded day colors. -->
-    <style name="Theme.GayatriJapa" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+
+    <!-- Base Application Theme (Light Only) -->
+    <style name="Theme.GayatriJapa" parent="Theme.MaterialComponents.Light.NoActionBar">
         <item name="colorPrimary">@color/primary_color</item>
         <item name="colorPrimaryVariant">@color/primary_variant</item>
         <item name="colorOnPrimary">@color/white</item>
+
         <item name="colorSecondary">@color/secondary_color</item>
         <item name="colorSecondaryVariant">@color/secondary_variant</item>
         <item name="colorOnSecondary">@color/white</item>
+
         <item name="colorError">@color/error_color</item>
         <item name="colorOnError">@color/white</item>
     </style>
@@ -22,11 +23,13 @@
         <item name="android:windowBackground">@drawable/splash_background</item>
         <item name="android:statusBarColor">@color/primary_color</item>
     </style>
+
     <style name="BottomNavigationStyle" parent="Widget.MaterialComponents.BottomNavigationView">
         <item name="itemIconTint">@color/bottom_nav_color_selector</item>
         <item name="itemTextColor">@color/bottom_nav_color_selector</item>
-        <item name="backgroundTint">?attr/colorSurface</item>
+        <item name="backgroundTint">@android:color/white</item>
     </style>
+
     <style name="FadeScrollViewStyle">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">match_parent</item>
@@ -43,4 +46,5 @@
     <style name="ShapeAppearance.App.Circle" parent="ShapeAppearance.Material3.Corner.Full">
         <item name="cornerSize">50%</item>
     </style>
+
 </resources>

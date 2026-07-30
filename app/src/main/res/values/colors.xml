@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Day theme colors -->
-    <color name="primary_color">#FF6B35</color>
+    <color name="primary_color">#F44336</color>
+<!--    <color name="primary_color">#FF6B35</color>-->
     <color name="primary_variant">#E55A2B</color>
     <color name="secondary_color">#FFA726</color>
     <color name="secondary_variant">#FF8F00</color>
@@ -33,8 +34,19 @@
 
     <color name="bg_screen">#F5F7FA</color>
     <color name="card_background">#FFFFFF</color>
-    <color name="primary_accent">#2E7D32</color>
+    <color name="primary_accent">#F44336</color>
+<!--    <color name="primary_accent">#2E7D32</color>-->
     <color name="text_secondary">#757575</color>
     <color name="badge_color">#E53935</color>
+
+<!--    <color name="primary_accent_light">#FF6F60</color>
+    <color name="secondary_accent">#C62828</color>-->
+
+    <color name="bg_highlight_card">#FAFAFA</color>
+    <color name="bg_badge">#FDDBDF</color>
+    <!--<color name="bg_badge">#E8F5E9</color>-->
+    <color name="primary_accent_light">#FFCDD2</color>
+<!--    <color name="primary_accent_light">#C8E6C9</color>-->
+    <color name="status_completed">#388E3C</color>
 
 </resources>
