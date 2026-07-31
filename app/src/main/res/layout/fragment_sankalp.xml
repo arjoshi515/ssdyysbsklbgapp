@@ -29,6 +29,7 @@
                 android:text="@string/sankalp"
                 android:textColor="@color/primary_accent"
                 android:textSize="@dimen/text_size_header_title"
+                android:visibility="gone"
                 android:textStyle="bold"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -39,7 +40,6 @@
                 android:id="@+id/cardJapaInfo"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/margin_extra_large"
                 app:cardBackgroundColor="@color/card_background"
                 app:cardCornerRadius="@dimen/card_corner_radius"
                 app:cardElevation="@dimen/card_elevation_low"
@@ -124,7 +124,7 @@
                     android:padding="@dimen/padding_large"
                     android:text="@{viewModel.sankalpText}"
                     android:textColor="@color/text_primary"
-                    android:textSize="@dimen/text_size_small"
+                    android:textSize="@dimen/text_size_medium"
                     tools:text="Mama aatmanah shuddhyartham, shri gayatri devata prityartham..." />
 
             </com.google.android.material.card.MaterialCardView>

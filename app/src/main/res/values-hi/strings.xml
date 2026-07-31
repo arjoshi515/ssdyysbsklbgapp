@@ -56,7 +56,6 @@
     <!-- Sankalp -->
     <string name="sankalp">संकल्प</string>
     <string name="sankalp_title">संकल्प</string>
-    <string name="sankalp_done">संकल्प पूर्ण - जप प्रारंभ करें</string>
     <string name="sankalp_text">मैं आज से अपने जप का संकल्प लेता/लेती हूँ।\n\nभगवान की कृपा से मैं इस जप को पूर्ण करूंगा/करूंगी।\n\nयह जप मेरे मन की शुद्धता और आध्यात्मिक उन्नति के लिए है।\n\nॐ शांति शांति शांति:</string>
     <string name="target_label">लक्ष्य: %1$s बार</string>
 
@@ -305,7 +304,15 @@
     <string name="manage_feeds">फ़ीड्स</string>
     <string name="manage_popup">पॉप-अप बैनर</string>
     <string name="manage_push">पुश कतार</string>
-
+    <string name="manage_force_update">अनिवार्य अपडेट</string>
+    <string name="min_version_code">न्यूनतम संस्करण कोड (उदाहरण: 2)</string>
+    <string name="force_update_tf">अनिवार्य अपडेट (T/F)</string>
+    <string name="force_update_description">अपडेट संदेश</string>
+    <string name="update_button_text">अपडेट बटन का पाठ</string>
+    <string name="skip_button_text">छोड़ें बटन का पाठ</string>
+    <string name="force_update_current_version">यह ऐप बिल्ड: versionCode %1$d (%2$s)। अपडेट डायलॉग केवल तभी दिखेगा जब min_version_code इससे अधिक होगा।</string>
+    <string name="force_update_min_bumped">min_version_code को %1$d तक बढ़ा दिया गया है, इसलिए यह बिल्ड अपडेट डायलॉग दिखाएगा।</string>
+    <string name="invalid_min_version">कृपया मान्य न्यूनतम संस्करण कोड दर्ज करें।</string>
     <string name="save_changes">सहेजें</string>
     <string name="assign_role">भूमिका सौंपें</string>
     <string name="create_user">उपयोगकर्ता बनाएँ</string>
@@ -351,4 +358,42 @@
     <string name="new_version_available">नया संस्करण उपलब्ध है</string>
 
     <string name="skip_text">छोड़ें &gt;</string>
+
+    <string name="cd_close">बंद करें</string>
+    <string name="start_japa_phone_title">जप प्रारंभ करें</string>
+    <string name="start_japa_phone_hint">जारी रखने के लिए मोबाइल नंबर दर्ज करें। सबमिट करने तक यह डायलॉग खुला रहेगा।</string>
+    <string name="continue_label">जारी रखें</string>
+    <string name="submit">सबमिट करें</string>
+    <string name="force_japa_submit_title">जप सबमिशन की पुष्टि करें</string>
+    <string name="japa_count_label">जप की संख्या: %1$d</string>
+    <string name="force_japa_success_message">GYS के माध्यम से जप सबमिट करने के लिए धन्यवाद!</string>
+    <string name="update_now">अभी अपडेट करें</string>
+    <string name="update_later">बाद में</string>
+
+    <string name="title_add_japa">जप लक्ष्य बनाएं</string>
+    <string name="hint_mantra">मंत्र / जप पाठ</string>
+    <string name="default_target_count">1008</string>
+    <string name="action_save">जप सहेजें</string>
+    <string name="cd_gayatri_banner">गायत्री मंत्र बैनर</string>
+    <string name="status_in_progress">प्रगति में</string>
+    <string name="msg_japa_completed">जप पूर्ण हुआ!</string>
+    <string name="action_complete_japa">जप पूर्ण करें</string>
+    <string name="action_view_history">इतिहास देखें</string>
+    <string name="label_slash_target_format">/ %1$d</string>
+    <string name="label_progress_fraction">%1$d / %2$d</string>
+    <string name="label_tap_increment_format">%1$d जोड़ने के लिए टैप करें</string>
+
+    <string name="status_completed">पूर्ण</string>
+    <string name="status_not_started">शुरू नहीं हुआ</string>
+    <string name="hint_tap_to_continue">जारी रखने के लिए टैप करें</string>
+    <string name="hint_tap_to_start">शुरू करने के लिए टैप करें</string>
+    <string name="hint_completed">विवरण देखें</string>
+    <string name="label_count_format">%1$d</string>
+    <string name="label_total_count_format">कुल: %1$s</string>
+
+    <string name="sankalp_done">स्वीकार करें और जप प्रारंभ करें</string>
+    <string name="label_target_count_format">लक्ष्य: %1$d बार</string>
+
+    <string name="title_change_increment">काउंटर वृद्धि बदलें</string>
+    <string name="default_increment_value">10</string>
 </resources>

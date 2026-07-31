@@ -57,7 +57,6 @@
     <!-- Sankalp -->
     <string name="sankalp">ಸಂಕಲ್ಪ</string>
     <string name="sankalp_title">ಸಂಕಲ್ಪ</string>
-    <string name="sankalp_done">ಸಂಕಲ್ಪ ಪೂರ್ಣಗೊಂಡಿದೆ - ಜಪ ಪ್ರಾರಂಭಿಸಿ</string>
     <string name="target_label">ಗುರಿ: %1$s ಬಾರಿ</string>
     <string name="sankalp_text">ನಾನು ಇಂದಿನಿಂದ ನನ್ನ ಜಪದ ಸಂಕಲ್ಪವನ್ನು ಮಾಡುತ್ತೇನೆ.\n\nಭಗವಂತನ ಕೃಪೆಯಿಂದ ಈ ಜಪವನ್ನು ಸಂಪೂರ್ಣಗೊಳಿಸುತ್ತೇನೆ.\n\nಈ ಜಪವು ನನ್ನ ಮನಸ್ಸಿನ ಶುದ್ಧತೆ ಮತ್ತು ಆಧ್ಯಾತ್ಮಿಕ ಉನ್ನತಿಗಾಗಿ ಸಮರ್ಪಿತವಾಗಿದೆ.\n\nಓಂ ಶಾಂತಿ ಶಾಂತಿ ಶಾಂತಿಃ</string>
     <!-- History -->
@@ -306,7 +305,15 @@
     <string name="manage_feeds">ಫೀಡ್‌ಗಳು</string>
     <string name="manage_popup">ಪಾಪ್‌ಅಪ್ ಬ್ಯಾನರ್</string>
     <string name="manage_push">ಪುಶ್ ಸರದಿ</string>
-
+    <string name="manage_force_update">ಕಡ್ಡಾಯ ನವೀಕರಣ</string>
+    <string name="min_version_code">ಕನಿಷ್ಠ ಆವೃತ್ತಿ ಕೋಡ್ (ಉದಾ: 2)</string>
+    <string name="force_update_tf">ಕಡ್ಡಾಯ ನವೀಕರಣ (T/F)</string>
+    <string name="force_update_description">ನವೀಕರಣ ಸಂದೇಶ</string>
+    <string name="update_button_text">ನವೀಕರಿಸಿ ಬಟನ್ ಪಠ್ಯ</string>
+    <string name="skip_button_text">ಬಿಟ್ಟುಬಿಡಿ ಬಟನ್ ಪಠ್ಯ</string>
+    <string name="force_update_current_version">ಈ ಆಪ್ ಬಿಲ್ಡ್: versionCode %1$d (%2$s). min_version_code ಇದಕ್ಕಿಂತ ಹೆಚ್ಚಿದ್ದಾಗ ಮಾತ್ರ ನವೀಕರಣ ಸಂವಾದವು ತೋರಿಸಲಾಗುತ್ತದೆ.</string>
+    <string name="force_update_min_bumped">min_version_code ಅನ್ನು %1$d ಗೆ ಹೆಚ್ಚಿಸಲಾಗಿದೆ, ಆದ್ದರಿಂದ ಈ ಬಿಲ್ಡ್‌ನಲ್ಲಿ ನವೀಕರಣ ಸಂವಾದವು ತೋರಿಸಲಾಗುತ್ತದೆ.</string>
+    <string name="invalid_min_version">ದಯವಿಟ್ಟು ಮಾನ್ಯವಾದ ಕನಿಷ್ಠ ಆವೃತ್ತಿ ಕೋಡ್ ಅನ್ನು ನಮೂದಿಸಿ.</string>
     <string name="save_changes">ಉಳಿಸಿ</string>
     <string name="assign_role">ಪಾತ್ರವನ್ನು ನಿಯೋಜಿಸಿ</string>
     <string name="create_user">ಬಳಕೆದಾರರನ್ನು ರಚಿಸಿ</string>
@@ -352,4 +359,42 @@
     <string name="new_version_available">ಹೊಸ ಆವೃತ್ತಿ ಲಭ್ಯವಿದೆ</string>
 
     <string name="skip_text">ಬಿಟ್ಟುಬಿಡಿ &gt;</string>
+
+    <string name="cd_close">ಮುಚ್ಚಿ</string>
+    <string name="start_japa_phone_title">ಜಪ ಪ್ರಾರಂಭಿಸಿ</string>
+    <string name="start_japa_phone_hint">ಮುಂದುವರಿಸಲು ಮೊಬೈಲ್ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ. ನೀವು ಸಲ್ಲಿಸುವವರೆಗೆ ಈ ಸಂವಾದವು ತೆರೆದಿರುತ್ತದೆ.</string>
+    <string name="continue_label">ಮುಂದುವರಿಸಿ</string>
+    <string name="submit">ಸಲ್ಲಿಸಿ</string>
+    <string name="force_japa_submit_title">ಜಪ ಸಲ್ಲಿಕೆಯನ್ನು ದೃಢೀಕರಿಸಿ</string>
+    <string name="japa_count_label">ಜಪ ಸಂಖ್ಯೆ: %1$d</string>
+    <string name="force_japa_success_message">GYS ಮೂಲಕ ಜಪವನ್ನು ಸಲ್ಲಿಸಿದ್ದಕ್ಕಾಗಿ ಧನ್ಯವಾದಗಳು!</string>
+    <string name="update_now">ಈಗ ನವೀಕರಿಸಿ</string>
+    <string name="update_later">ನಂತರ</string>
+
+    <string name="title_add_japa">ಜಪ ಗುರಿ ರಚಿಸಿ</string>
+    <string name="hint_mantra">ಮಂತ್ರ / ಜಪ ಪಠ್ಯ</string>
+    <string name="default_target_count">1008</string>
+    <string name="action_save">ಜಪ ಉಳಿಸಿ</string>
+    <string name="cd_gayatri_banner">ಗಾಯತ್ರಿ ಮಂತ್ರ ಬ್ಯಾನರ್</string>
+    <string name="status_in_progress">ಪ್ರಗತಿಯಲ್ಲಿದೆ</string>
+    <string name="msg_japa_completed">ಜಪ ಪೂರ್ಣಗೊಂಡಿದೆ!</string>
+    <string name="action_complete_japa">ಜಪ ಪೂರ್ಣಗೊಳಿಸಿ</string>
+    <string name="action_view_history">ಇತಿಹಾಸವನ್ನು ನೋಡಿ</string>
+    <string name="label_slash_target_format">/ %1$d</string>
+    <string name="label_progress_fraction">%1$d / %2$d</string>
+    <string name="label_tap_increment_format">%1$d ಸೇರಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ</string>
+
+    <string name="status_completed">ಪೂರ್ಣಗೊಂಡಿದೆ</string>
+    <string name="status_not_started">ಪ್ರಾರಂಭವಾಗಿಲ್ಲ</string>
+    <string name="hint_tap_to_continue">ಮುಂದುವರಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ</string>
+    <string name="hint_tap_to_start">ಪ್ರಾರಂಭಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ</string>
+    <string name="hint_completed">ವಿವರಗಳನ್ನು ನೋಡಿ</string>
+    <string name="label_count_format">%1$d</string>
+    <string name="label_total_count_format">ಒಟ್ಟು: %1$s</string>
+
+    <string name="sankalp_done">ಸ್ವೀಕರಿಸಿ ಮತ್ತು ಜಪ ಪ್ರಾರಂಭಿಸಿ</string>
+    <string name="label_target_count_format">ಗುರಿ: %1$d ಬಾರಿ</string>
+
+    <string name="title_change_increment">ಕೌಂಟರ್ ಹೆಚ್ಚಳವನ್ನು ಬದಲಿಸಿ</string>
+    <string name="default_increment_value">10</string>
 </resources>
