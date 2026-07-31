@@ -36,4 +36,7 @@ object Constants {
 
     const val FORCE_START_SEARCH_JSON = "forcestartjapa_search"
 
+    /** Last popup `banner_id` for which the banner-triggered japa flow was started. */
+    const val POPUP_BANNER_ID_CONSUMED = "popup_banner_id_consumed"
+
 }

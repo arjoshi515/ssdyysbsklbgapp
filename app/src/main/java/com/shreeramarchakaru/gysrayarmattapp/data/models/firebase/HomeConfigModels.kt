@@ -84,7 +84,9 @@ data class PopupBannerData(
     val imageurl: String = "",
     val interval: String = "30",
     val deeplinkurl: String = "",
-    val linktype: String = "1"
+    val linktype: String = "1",
+    /** When set, popup is shown once per device until this id changes. */
+    val banner_id: String = ""
 )
 
 data class PopupBannerResponse(
@@ -101,4 +103,14 @@ data class AppUpdateConfig(
     val description: String = "",
     val buttonText: String = "",
     val skipButtonText: String = ""
+)
+
+/**
+ * Top-level RTDB content page (same placement style as `app_config`),
+ * e.g. `about_us`, `privacy_policy`. Opened via `ALL##REDIRECT##Details##{key}`.
+ */
+data class StaticPageContent(
+    val imgurl: String = "",
+    val desc: String = "",
+    val title: String = ""
 )

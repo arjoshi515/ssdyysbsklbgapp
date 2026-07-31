@@ -8,6 +8,7 @@ import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.shreeramarchakaru.gysrayarmattapp.R
 import com.shreeramarchakaru.gysrayarmattapp.databinding.FragmentJapaSelectionBinding
+import com.shreeramarchakaru.gysrayarmattapp.ui.japa.JapaHostFragment
 import com.shreeramarchakaru.gysrayarmattapp.ui.selection.adapter.JapaAdapter
 import com.shreeramarchakaru.gysrayarmattapp.utils.common.BaseFragment
 
@@ -37,7 +38,22 @@ class JapaSelectionFragment : BaseFragment() {
         observeViewModel()
         setupClickListeners()
 
+        if (savedInstanceState == null) {
+            if (findJapaHost()?.consumeAutoStartBannerGayatri() == true) {
+                viewModel.startNewGayatriForBanner()
+            }
+        }
+
         return binding.root
+    }
+
+    private fun findJapaHost(): JapaHostFragment? {
+        var parent = parentFragment
+        while (parent != null) {
+            if (parent is JapaHostFragment) return parent
+            parent = parent.parentFragment
+        }
+        return null
     }
 
     private fun setupRecyclerView() {
@@ -76,6 +92,14 @@ class JapaSelectionFragment : BaseFragment() {
 
         viewModel.gayatriJapaStatus.observe(viewLifecycleOwner) { japa ->
             japa?.let { handleGayatriJapaNavigation(it) }
+        }
+
+        viewModel.navigateToSankalpJapaId.observe(viewLifecycleOwner) { japaId ->
+            if (japaId != null && japaId > 0L) {
+                viewModel.onNavigatedToSankalp()
+                val action = JapaSelectionFragmentDirections.actionSelectionToSankalp(japaId)
+                findNavController().navigate(action)
+            }
         }
     }
 

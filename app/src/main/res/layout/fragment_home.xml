@@ -53,7 +53,7 @@
                 <com.google.android.material.tabs.TabLayout
                     android:id="@+id/tabBannerDots"
                     android:layout_width="wrap_content"
-                    android:layout_height="@dimen/dot_indicator_height"
+                    android:layout_height="@dimen/spacing_medium"
                     android:layout_gravity="bottom|center_horizontal"
                     android:layout_marginBottom="@dimen/margin_small"
                     android:background="@android:color/transparent"

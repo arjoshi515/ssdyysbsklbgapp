@@ -174,6 +174,13 @@ class HomeFragment : BaseFragment(), AppUpdateDialog.IUpdateCallback {
             val data = popup.data
             if (!data.showhomepopup.equals("T", ignoreCase = true)) return
             if (data.imageurl.isBlank()) return
+            val bannerId = data.banner_id.trim()
+            if (bannerId.isNotBlank()) {
+                val consumed = com.shreeramarchakaru.gysrayarmattapp.common.SharedPref
+                    .getInstance(requireContext())
+                    .getFromStore(com.shreeramarchakaru.gysrayarmattapp.constants.Constants.POPUP_BANNER_ID_CONSUMED)
+                if (bannerId == consumed) return
+            }
             withContext(Dispatchers.Main) {
                 showHomePopup(data)
             }
@@ -191,6 +198,8 @@ class HomeFragment : BaseFragment(), AppUpdateDialog.IUpdateCallback {
                 put("linktype", data.linktype)
                 put("imageurl", data.imageurl)
                 put("interval", data.interval)
+                put("banner_id", data.banner_id)
+                put("from_banner", true)
             }
             val dialog = com.shreeramarchakaru.gysrayarmattapp.dialog.HomeBannerDialog.newInstance()
             dialog.arguments = Bundle().apply {

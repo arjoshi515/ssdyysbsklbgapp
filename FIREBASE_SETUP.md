@@ -64,10 +64,13 @@ Inbox path is `notifications/{firebaseAuthUid}`. Push jobs land in `push_queue` 
 |------|---------|
 | `home_common` | Hero, banners, quick menu, side menu (role-filtered via item `roles`) |
 | `feeds/{roleid}` | Feed list |
-| `popup_banner/{roleid}` | Home popup |
+| `popup_banner/{roleid}` | Home popup (`showhomepopup`, `imageurl`, `deeplinkurl`, `linktype`, `interval`, `banner_id`) |
 | `notifications/{uid}/List/{id}` | Inbox |
 | `users/{uid}` | Profile + `role` + `roleid` + `fcmToken` |
 | `push_queue/{autoId}` | Super Admin queued FCM jobs (`status: pending`) |
+| `app_config` | Force-update dialog |
+| `about_us` / `privacy_policy` (top-level) | Static HTML content pages via `ALL##REDIRECT##Details##{key}` |
+| `upcomming_events` (top-level) | List content via `ALL##REDIRECT##EvENTS##upcomming_events` (feed-style) |
 
 ## Roles (in-app Admin menu)
 
@@ -94,6 +97,19 @@ Optional RTDB node `app_config`:
 ```
 
 Shown on Home when `VERSION_CODE < min_version_code`. Update opens Play Store package page.
+
+## Static content pages
+Top-level RTDB nodes (same placement style as `app_config`), e.g. `about_us`, `privacy_policy`:
+
+```json
+{
+  "imgurl": "https://...",
+  "desc": "<p>HTML body</p>",
+  "title": "Toolbar title"
+}
+```
+
+Opened by in-app link `ALL##REDIRECT##Details##about_us` (page token case-insensitive; key is the RTDB node name). Empty `imgurl` hides the image. Missing node / load failure → toast and back.
 
 ## Storage (profile photos)
 Enable **Build → Storage** if not already. Profile uploads go to `users/{uid}/profile.jpg`.  

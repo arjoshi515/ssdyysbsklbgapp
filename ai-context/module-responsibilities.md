@@ -3,7 +3,7 @@
 ## ui/
 
 **Purpose:** Shipping feature screens — Activities, Fragments, DialogFragments, Adapters, ViewModels.  
-**Owners:** `auth`, `splash`, `selection` (+ `sankalp`, `adapter/JapaAdapter`), `japa`, `history` (+ `adapter/HistoryAdapter`), `settings`, `MainActivity`, `ui.BaseActivity`.  
+**Owners:** `auth`, `splash`, `selection` (+ `sankalp`, `adapter/JapaAdapter`), `japa`, `history` (+ `adapter/HistoryAdapter`), `settings`, `feeds`, `content` (`ContentDetailsFragment`, `ContentListFragment`), `MainActivity`, `ui.BaseActivity`.  
 **Do:** Keep UI thin; observe LiveData; navigate via NavController / Safe Args / matching bottom-nav IDs. Prefer `ui.BaseActivity` + `utils.common.BaseFragment` for new screens. Follow `.cursor/rules/*.mdc`.  
 **Don't:** Call DAO directly; hardcode user-facing strings/colors; treat `japaFragment` as a bottom tab; extend root BaseActivity for new features.
 

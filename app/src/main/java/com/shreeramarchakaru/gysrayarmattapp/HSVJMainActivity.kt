@@ -235,12 +235,23 @@ class HSVJMainActivity : BaseActivity(), BaseFragment.OnFragmentInteractionListe
         switchFragment(com.shreeramarchakaru.gysrayarmattapp.ui.admin.AdminHubFragment())
     }
 
-    fun openStartJapaFlow() {
+    fun openStartJapaFlow(fromBanner: Boolean = false, bannerId: String = "") {
         if (supportFragmentManager.findFragmentByTag(com.shreeramarchakaru.gysrayarmattapp.dialog.StartJapaPhoneDialog.TAG) != null) {
             return
         }
-        com.shreeramarchakaru.gysrayarmattapp.dialog.StartJapaPhoneDialog.newInstance()
-            .setOnContinue { openJapaHome() }
+        com.shreeramarchakaru.gysrayarmattapp.dialog.StartJapaPhoneDialog.newInstance(fromBanner = fromBanner)
+            .setOnContinue {
+                if (fromBanner) {
+                    val id = bannerId.trim()
+                    if (id.isNotBlank()) {
+                        com.shreeramarchakaru.gysrayarmattapp.common.SharedPref.getInstance(this)
+                            .addToStore(Constants.POPUP_BANNER_ID_CONSUMED, id)
+                    }
+                    openJapaHomeForBannerGayatri()
+                } else {
+                    openJapaHome()
+                }
+            }
             .show(supportFragmentManager, com.shreeramarchakaru.gysrayarmattapp.dialog.StartJapaPhoneDialog.TAG)
     }
 
@@ -261,6 +272,13 @@ class HSVJMainActivity : BaseActivity(), BaseFragment.OnFragmentInteractionListe
 
     fun openJapaHome() {
         switchFragment(JapaHostFragment())
+    }
+
+    /**
+     * Banner force-start: open Japa selection, then auto-start a new Gayatri japa → Sankalp.
+     */
+    fun openJapaHomeForBannerGayatri() {
+        switchFragment(JapaHostFragment.newInstanceForBannerGayatri())
     }
 
     fun openJapaTracker() {
@@ -454,5 +472,10 @@ class HSVJMainActivity : BaseActivity(), BaseFragment.OnFragmentInteractionListe
             @Suppress("DEPRECATION")
             super.onBackPressed()
         }
+    }
+
+    companion object {
+        /** Seeded Gayatri japa id used as template for the banner STARTJAPA → new japa path. */
+        const val BANNER_FLOW_JAPA_ID = 1L
     }
 }

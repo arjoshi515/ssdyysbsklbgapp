@@ -52,6 +52,16 @@ class JapaHostFragment : com.shreeramarchakaru.gysrayarmattapp.BaseFragment() {
         mListener?.onFragmentInteraction(HeaderTypes.TITLECNT, getString(R.string.japa), "")
     }
 
+    /**
+     * One-shot: true once for banner flow so selection can auto-start a new Gayatri → Sankalp.
+     */
+    fun consumeAutoStartBannerGayatri(): Boolean {
+        val args = arguments ?: return false
+        if (!args.getBoolean(ARG_AUTO_START_BANNER_GAYATRI, false)) return false
+        args.putBoolean(ARG_AUTO_START_BANNER_GAYATRI, false)
+        return true
+    }
+
     override fun onResume() {
         super.onResume()
         val navHost =
@@ -71,5 +81,17 @@ class JapaHostFragment : com.shreeramarchakaru.gysrayarmattapp.BaseFragment() {
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
+    }
+
+    companion object {
+        const val ARG_AUTO_START_BANNER_GAYATRI = "auto_start_banner_gayatri"
+
+        fun newInstanceForBannerGayatri(): JapaHostFragment {
+            return JapaHostFragment().apply {
+                arguments = Bundle().apply {
+                    putBoolean(ARG_AUTO_START_BANNER_GAYATRI, true)
+                }
+            }
+        }
     }
 }

@@ -2,14 +2,17 @@
 
 ## Current project state
 
-Firebase-oriented Android shell on `HSVJMainActivity`. **Data:** Realtime Database SDK — `home_common` (sections 1–3 + side menu), separate `feeds/{roleid}`, `notifications/{userid}`, `popup_banner/{roleid}`. **Push:** FCM via `AppFirebaseMessagingService` (sample data keys + inbox upsert + token → `users/{userid}/fcmToken`). Offline fallback: `assets/offline_home_config.json`. Auth roles may still use Firestore. Replace placeholder `google-services.json` with a real project file.
+Firebase-oriented Android shell on `HSVJMainActivity`. **Data:** Realtime Database SDK — `home_common` (sections 1–3 + side menu), separate `feeds/{roleid}`, `notifications/{userid}`, `popup_banner/{roleid}`, top-level static pages (`about_us`, `privacy_policy`) via `ALL##REDIRECT##Details##{key}`, `app_config`. **Push:** FCM via `AppFirebaseMessagingService` (sample data keys + inbox upsert + token → `users/{userid}/fcmToken`). Offline fallback: `assets/offline_home_config.json`. Auth roles may still use Firestore. Replace placeholder `google-services.json` with a real project file.
 
 ## Recent changes (last 10)
 
-1. **2026-07-28** — Home overlay vs non-Home spacing, drawer language/version/GYS, DayNight theme attrs, string localization sync. Risk: Medium.
-2. **2026-07-27 01:30** — Home overlay toolbar, banner peek+dots, feed full page, login→Home, Settings-as-Profile. Risk: Medium.
-3. **2026-07-26 23:35** — Firebase shell, home config, japa flow updates, deep links. Risk: High.
-4. **2026-07-26 23:05** — Migrate rules to `.cursor/rules/*.mdc`. Risk: Medium.
+1. **2026-07-31** — Banner flow: phone → Japa selection → new Gayatri → Sankalp. Risk: Low.
+2. **2026-07-31** — Details list pages (`upcomming_events` + `FeedsAdapter`). Risk: Low.
+3. **2026-07-31** — Banner STARTJAPA → phone → Sankalp; once-per-`banner_id`; ForceStart only from banner. Risk: Medium.
+4. **2026-07-28** — Home overlay vs non-Home spacing, drawer language/version/GYS, DayNight theme attrs, string localization sync. Risk: Medium.
+5. **2026-07-27 01:30** — Home overlay toolbar, banner peek+dots, feed full page, login→Home, Settings-as-Profile. Risk: Medium.
+6. **2026-07-26 23:35** — Firebase shell, home config, japa flow updates, deep links. Risk: High.
+7. **2026-07-26 23:05** — Migrate rules to `.cursor/rules/*.mdc`. Risk: Medium.
 
 ## Known risks
 

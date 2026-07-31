@@ -97,7 +97,8 @@ class AdminPopupFragment : BaseFragment() {
                                 imageurl = etUrl.text.toString().trim(),
                                 interval = etInterval.text.toString().trim(),
                                 deeplinkurl = etLink.text.toString().trim(),
-                                linktype = etType.text.toString().trim()
+                                linktype = etType.text.toString().trim(),
+                                banner_id = existing.banner_id
                             )
                         )
                         Toast.makeText(requireContext(), R.string.admin_saved, Toast.LENGTH_SHORT).show()
