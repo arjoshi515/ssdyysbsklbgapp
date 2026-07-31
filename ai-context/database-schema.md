@@ -83,16 +83,10 @@ Also: `.fallbackToDestructiveMigration()` enabled (dev risk).
 | `Constants.MORE` | `more` | more |
 | `Constants.ACTION` | `action` | action |
 | `Constants.SCANNER` | `scanner` | scanner |
-| `Constants.PROFILE_NAME` | `profile_name` | Drawer/profile display name (login + Firebase sync) |
-| `Constants.PROFILE_MOBILE` | `profile_mobile` | Drawer/profile mobile (login + Firebase sync) |
-| `Constants.PROMOTECONTENT` | `promocontent` | deep-link URI extra |
-| `Constants.ACTIONURL` | `action_url` | action URL |
-| `Constants.MORE` | `more` | more menu |
-| `Constants.ACTION` | `action` | action |
-| `Constants.SCANNER` | `scanner` | scanner |
-| `Constants.PROFILE_NAME` | `profile_name` | Drawer/profile display name (login + Firebase sync) |
-| `Constants.PROFILE_MOBILE` | `profile_mobile` | Drawer/profile mobile (login + Firebase sync) |
-| *(ad hoc)* | `Authorization` | cleared in root `BaseActivity.clear()` |
+| `Constants.PROFILE_PHOTO_PATH` | `profile_photo_path` | local profile image path |
+| `Constants.FORCE_START_JAPA` | `forcestartjapa` | banner ForceStart session active |
+| `Constants.FORCE_START_PHONE` / `_NAME` / `_RECORD_JSON` / `_SEARCH_JSON` | force-start payload | banner completion submit |
+| `Constants.POPUP_BANNER_ID_CONSUMED` | `popup_banner_id_consumed` | last `banner_id` for which popup flow started |
 
 ### LanguageManager plain SharedPreferences
 
@@ -108,6 +102,26 @@ Do not add a third language store.
 - `JapaViewModel`: `currentSession`, `sessionId`, completion-dialog once flag
 - `HistoryViewModel.observeForever` on japas LiveData
 - No DI graph / no global notifiers
+
+## Firebase Realtime Database (top-level content pages)
+
+Same placement style as `app_config` (top-level nodes, not nested under `home_common`).
+
+| Node | Fields | Used by |
+|------|--------|---------|
+| `about_us` | `imgurl`, `desc` (HTML), `title` | `StaticPageRepository` / `ContentDetailsFragment` |
+| `privacy_policy` | same | same |
+| `upcomming_events` | `feedname`, `count`, `list[]` (FeedItem-shaped) | `ALL##REDIRECT##EvENTS##upcomming_events` → `ContentListFragment` |
+
+Deeplink: `ALL##REDIRECT##Details##{nodeName}`. Additional page keys need matching RTDB nodes + `database.rules.json` read rules.
+
+### `popup_banner/{roleid}/data`
+
+| Field | Notes |
+|-------|--------|
+| `showhomepopup` | `T`/`F` |
+| `imageurl`, `deeplinkurl`, `linktype`, `interval` | existing |
+| `banner_id` | once-per-device until value changes; consumed id in `POPUP_BANNER_ID_CONSUMED` |
 
 ## Deprecated
 

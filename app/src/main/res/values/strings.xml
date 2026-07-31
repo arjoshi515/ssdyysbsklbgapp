@@ -277,6 +277,8 @@
 
     <string name="menu">Quick Access</string>
     <string name="feeds">Feeds &amp; Updates</string>
+    <string name="content_details">Details</string>
+    <string name="content_load_failed">Unable to load content</string>
     <string name="action_see_all">See All</string>
 
     <string name="cd_back">Navigate back</string>

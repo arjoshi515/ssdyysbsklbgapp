@@ -1,18 +1,23 @@
 {
+  "about_us": {
+    "desc": "<p>Sahabat MOBO!</p><p>Berikut panduan lengkap <strong>Cek Status Paket Data</strong> di i-Simpel</p>",
+    "imgurl": "https://drive.google.com/uc?export=view&id=1PNz6mwvI_LPgEHjCqv0T4x7eeLavLIaA",
+    "title": "About Us"
+  },
   "app_config": {
     "buttontext": "Update",
     "description": "A new version of the app is available on the Play Store.",
-    "force_update": "T",
-    "min_version_code": 1,
-    "skipbuttontext": "Later",
+    "force_update": "F",
+    "min_version_code": 2,
+    "skipbuttontext": "skip",
     "title": "New Version Available"
   },
   "feeds": {
     "732": {
       "count": 2,
       "feedname": "Feeds & Updates",
-      "list": [
-        {
+      "list": {
+        "0": {
           "dsec": "Banner Inaguration",
           "id": 100,
           "imgurl": "https://drive.google.com/uc?export=view&id=1PNz6mwvI_LPgEHjCqv0T4x7eeLavLIaA",
@@ -22,7 +27,7 @@
           "summery": "<p>Sahabat MOBO!</p><p>Berikut panduan lengkap <strong>Cek Status Paket Data</strong> di i-Simpel</p>",
           "title": "Inaguration"
         },
-        {
+        "1": {
           "dsec": "Update on japa",
           "id": 101,
           "imgurl": "https://drive.google.com/uc?export=view&id=1p8afCPtORMld2izwKXVyeo6b9ma_rO6B",
@@ -32,7 +37,7 @@
           "summery": "<p>Update on Japa!</p><p>please try to attend<strong>Gayatri Japa</strong> on 23 August</p>",
           "title": "Update on japa"
         }
-      ],
+      },
       "status_code": "0",
       "status_desc": "Success"
     }
@@ -40,8 +45,8 @@
   "home_common": {
     "banners": {
       "banner": "Banner",
-      "list": [
-        {
+      "list": {
+        "0": {
           "activationdate": "10/3/2024 12:00:00 AM",
           "bannerid": "100",
           "filename": "tets national",
@@ -50,7 +55,7 @@
           "order": "1",
           "url": ""
         },
-        {
+        "1": {
           "activationdate": "10/3/2024 12:00:00 AM",
           "bannerid": "102",
           "filename": "test banner 001",
@@ -59,61 +64,65 @@
           "order": "1",
           "url": ""
         },
-        {
+        "2": {
           "activationdate": "10/3/2024 12:00:00 AM",
           "bannerid": "103",
           "filename": "test Banner 9988",
-          "imageurl": "https://drive.google.com/uc?export=view&id=1p8afCPtORMld2izwKXVyeo6b9ma_rO6B",
+          "imageurl": "https://drive.google.com/uc?export=view&id=1g-y_UEdiPP9r_D_cmzSrVv1QAMBXnWvD",
           "interval": "2",
           "order": "3",
           "url": ""
         }
-      ],
+      },
       "status_code": "0",
       "status_desc": "success"
     },
     "quickmenu": {
-      "list": [
-        {
+      "list": {
+        "0": {
           "code": "M0001",
-          "imageurl": "https://lh3.googleusercontent.com/d/1THh72xJ90RIVpC7d-0WaKMAs0f2aKqij",
+          "imageurl": "https://drive.google.com/uc?export=view&id=1NcKXAl-sZnqc_X2s0nYBXkuovX7hPAQI",
           "linktype": "1",
           "linkurl": "ALL##REDIRECT##JAPA",
           "name": "JAPA",
-          "order": "1"
+          "order": "1",
+          "roles": ""
         },
-        {
+        "1": {
           "code": "M0002",
-          "imageurl": "https://lh3.googleusercontent.com/d/1THh72xJ90RIVpC7d-0WaKMAs0f2aKqij",
+          "imageurl": "https://drive.google.com/uc?export=view&id=1iemZyIc9XYyCTdzpCW6S48vDglxNisL4",
           "linktype": "3",
           "linkurl": "https://script.google.com/macros/s/AKfycbxl4Ff1jNaAHycnpF1HLd318XVXHJakfKNkmjSZ5KC33ucVc21N8KkftF1LTvRaUFsm/exec",
           "name": "Register",
-          "order": "2"
+          "order": "2",
+          "roles": ""
         },
-        {
+        "2": {
           "code": "M0003",
-          "imageurl": "https://lh3.googleusercontent.com/d/1THh72xJ90RIVpC7d-0WaKMAs0f2aKqij",
+          "imageurl": "https://drive.google.com/uc?export=view&id=16Kpe1zBcCVEkL__qIhX9unw9QV4RaD9s",
           "linktype": "2",
           "linkurl": "https://script.google.com/macros/s/AKfycbxl4Ff1jNaAHycnpF1HLd318XVXHJakfKNkmjSZ5KC33ucVc21N8KkftF1LTvRaUFsm/exec",
           "name": "Register",
-          "order": "3"
+          "order": "3",
+          "roles": ""
         },
-        {
+        "3": {
           "code": "M0004",
-          "imageurl": "https://lh3.googleusercontent.com/d/1THh72xJ90RIVpC7d-0WaKMAs0f2aKqij",
+          "imageurl": "https://drive.google.com/uc?export=view&id=1x0MIbnEF5jUHdattabZHrQYd1h6fcqAg",
           "linktype": "4",
           "linkurl": "https://drive.google.com/file/d/1NeUGwiJM9tzFJS4Umuckd-HKHyNrV8sC/view?usp=sharing",
-          "name": "PDF",
-          "order": "4"
+          "name": "Bajane",
+          "order": "4",
+          "roles": ""
         }
-      ],
+      },
       "quickmenu": "Quick Access",
       "status_code": "0",
       "status_desc": "success"
     },
     "sidemenu": {
-      "sidemenu": [
-        {
+      "sidemenu": {
+        "0": {
           "code": "SM0001",
           "imageurl": "https://lh3.googleusercontent.com/d/1THh72xJ90RIVpC7d-0WaKMAs0f2aKqij",
           "linktype": "1",
@@ -121,7 +130,7 @@
           "name": "JAPA",
           "order": "1"
         },
-        {
+        "1": {
           "code": "SM0002",
           "imageurl": "https://lh3.googleusercontent.com/d/1THh72xJ90RIVpC7d-0WaKMAs0f2aKqij",
           "linktype": "1",
@@ -129,7 +138,7 @@
           "name": "JAPA TRACKER",
           "order": "2"
         },
-        {
+        "2": {
           "code": "ADMIN",
           "imageurl": "https://lh3.googleusercontent.com/d/1THh72xJ90RIVpC7d-0WaKMAs0f2aKqij",
           "linktype": "1",
@@ -138,23 +147,33 @@
           "order": "98",
           "roles": "admin,superadmin"
         },
-        {
+        "3": {
           "code": "SM0003",
           "imageurl": "https://lh3.googleusercontent.com/d/1THh72xJ90RIVpC7d-0WaKMAs0f2aKqij",
-          "linktype": "3",
+          "linktype": "2",
           "linkurl": "https://script.google.com/macros/s/AKfycbxl4Ff1jNaAHycnpF1HLd318XVXHJakfKNkmjSZ5KC33ucVc21N8KkftF1LTvRaUFsm/exec",
           "name": "Share app",
           "order": "3"
         },
-        {
-          "code": "SM0004",
+        "4": {
+          "code": "SM0005",
           "imageurl": "https://lh3.googleusercontent.com/d/1THh72xJ90RIVpC7d-0WaKMAs0f2aKqij",
-          "linktype": "2",
-          "linkurl": "https://script.google.com/macros/s/AKfycbxl4Ff1jNaAHycnpF1HLd318XVXHJakfKNkmjSZ5KC33ucVc21N8KkftF1LTvRaUFsm/exec",
-          "name": "Social Media",
-          "order": "4"
+          "linktype": "1",
+          "linkurl": "ALL##REDIRECT##Details##about_us",
+          "name": "About Us",
+          "order": "4",
+          "roles": ""
+        },
+        "5": {
+          "code": "SM0006",
+          "imageurl": "https://lh3.googleusercontent.com/d/1THh72xJ90RIVpC7d-0WaKMAs0f2aKqij",
+          "linktype": "1",
+          "linkurl": "ALL##REDIRECT##EvENTS##upcomming_events",
+          "name": "Upcoming Events",
+          "order": "5",
+          "roles": ""
         }
-      ],
+      },
       "status_code": "0",
       "status_desc": "success"
     },
@@ -196,7 +215,8 @@
   "popup_banner": {
     "732": {
       "data": {
-        "deeplinkurl": "ALL##REDIRECT##JAPA",
+        "banner_id": "111",
+        "deeplinkurl": "ALL##REDIRECT##STARTJAPA",
         "imageurl": "https://lh3.googleusercontent.com/d/1cxkyh9-NZ01DZQgQh0fl-BaknMhyy_sF",
         "interval": "30",
         "linktype": "1",
@@ -206,13 +226,38 @@
       "status_desc": "success"
     }
   },
-  "app_config": {
-    "min_version_code": 2,
-    "force_update": "T",
-    "title": "New Version Available",
-    "description": "A new version of the app is available. Please update to continue.",
-    "buttontext": "Update",
-    "skipbuttontext": "Later"
+  "upcomming_events": {
+    "count": 2,
+    "feedname": "Upcoming Events",
+    "list": {
+      "0": {
+        "dsec": "Short description",
+        "id": 1,
+        "imgurl": "https://drive.google.com/uc?export=view&id=1PNz6mwvI_LPgEHjCqv0T4x7eeLavLIaA",
+        "linktype": "1",
+        "linkurl": "ALL##REDIRECT##FEEDDETAILS",
+        "roles": "",
+        "summery": "<p>HTML summary</p>",
+        "title": "Event 1"
+      },
+      "1": {
+        "dsec": "Short description",
+        "id": 2,
+        "imgurl": "https://drive.google.com/uc?export=view&id=1p8afCPtORMld2izwKXVyeo6b9ma_rO6B",
+        "linktype": "1",
+        "linkurl": "ALL##REDIRECT##FEEDDETAILS",
+        "roles": "",
+        "summery": "<p>HTML summary for event 2</p>",
+        "title": "Event 2"
+      }
+    },
+    "status_code": "0",
+    "status_desc": "Success"
+  },
+  "privacy_policy": {
+    "desc": "<p>Privacy policy content</p>",
+    "imgurl": "",
+    "title": "Privacy Policy"
   },
   "users": {
     "IUWC56PeZ4gBTvspXgp8cHknFck1": {

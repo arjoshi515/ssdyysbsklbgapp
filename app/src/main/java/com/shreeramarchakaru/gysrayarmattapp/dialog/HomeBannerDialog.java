@@ -10,7 +10,6 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
-import android.view.WindowManager;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.widget.AppCompatImageView;
@@ -30,6 +29,10 @@ import com.shreeramarchakaru.gysrayarmattapp.utils.LogUtils;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+/**
+ * Home popup banner. Not dismissible via outside tap or close — only banner image click
+ * proceeds (typically STARTJAPA).
+ */
 public class HomeBannerDialog extends DialogFragment {
 
     private BaseActivity mActivity;
@@ -104,6 +107,11 @@ public class HomeBannerDialog extends DialogFragment {
 
         }
 
+        View ivClose = homeBannerView.findViewById(R.id.ivClose);
+        if (ivClose != null) {
+            ivClose.setVisibility(View.GONE);
+        }
+
         ivBanner = homeBannerView.findViewById(R.id.ivBanner);
         ivBanner.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -118,6 +126,9 @@ public class HomeBannerDialog extends DialogFragment {
                             object.put("linkurl", link);
                         }
                     }
+                    if (!object.has("from_banner")) {
+                        object.put("from_banner", true);
+                    }
                     if (!TextUtils.isEmpty(object.optString("linkurl"))) {
                         DeeplinkHandler.INSTANCE.handle(mActivity, object);
                     }
@@ -127,8 +138,8 @@ public class HomeBannerDialog extends DialogFragment {
                 }
             }
         });
-        homeBannerView.findViewById(R.id.flPopupRoot).setOnClickListener(v ->
-                HomeBannerDialog.this.dismissAllowingStateLoss());
+        // Consume outside / dimmed area taps — do not dismiss
+        homeBannerView.findViewById(R.id.flPopupRoot).setOnClickListener(v -> { /* no-op */ });
         homeBannerView.findViewById(R.id.cardBanner).setOnClickListener(v -> { /* consume */ });
         RequestOptions requestOptions = new RequestOptions();
         requestOptions = requestOptions.transforms(new FitCenter(), new RoundedCorners(12));
@@ -139,12 +150,6 @@ public class HomeBannerDialog extends DialogFragment {
             } catch (Exception e) {
                 LogUtils.INSTANCE.logException(e);
             }
-        homeBannerView.findViewById(R.id.ivClose).setOnClickListener(view12 -> {
-                    HomeBannerDialog.this.dismissAllowingStateLoss();
-
-                }
-        );
-
 
         return homeBannerView;
 

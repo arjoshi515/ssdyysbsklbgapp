@@ -38,9 +38,10 @@ MainActivity
 
 LanguageSelectionDialogFragment → LanguageManager → restart MainActivity
 
-NotificationRenderer → DeepLinking (unregistered) → extras
-HSVJMainActivity (unregistered) → DeeplinkHandler
-Shipping MainActivity → (no DeeplinkHandler call)
+HSVJMainActivity (shell) → DeeplinkHandler
+  └── DETAILS → ContentDetailsFragment → StaticPageRepository.loadPage → RTDB `{pageKey}`
+  └── EVENTS → ContentListFragment → StaticPageRepository.loadListPage → RTDB `{pageKey}`
+
 
 common.SharedPref ← EncryptedSharedPreferences
 utils.LanguageManager ← plain SharedPreferences

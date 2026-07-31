@@ -18,17 +18,24 @@ import com.shreeramarchakaru.gysrayarmattapp.utils.LogUtils
 import org.json.JSONObject
 
 /**
- * Non-dismissible until phone is submitted. Searches ApiClient then continues to Japa.
+ * Non-dismissible until phone is submitted. Searches ApiClient then continues.
+ * [ForceStartJapaStore] is set only when opened from the home popup banner flow.
  */
 class StartJapaPhoneDialog : DialogFragment() {
 
     private var _binding: DialogStartJapaPhoneBinding? = null
     private val binding get() = _binding!!
     private var onContinue: (() -> Unit)? = null
+    private var fromBanner: Boolean = false
 
     fun setOnContinue(block: () -> Unit): StartJapaPhoneDialog {
         onContinue = block
         return this
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        fromBanner = arguments?.getBoolean(ARG_FROM_BANNER, false) == true
     }
 
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
@@ -86,12 +93,14 @@ class StartJapaPhoneDialog : DialogFragment() {
                         val match = records.firstOrNull {
                             it.phone.filter { c -> c.isDigit() }.endsWith(digits.takeLast(10))
                         } ?: records.firstOrNull()
-                        ForceStartJapaStore.save(
-                            requireContext(),
-                            phone = phone,
-                            record = match,
-                            rawSearchJson = data?.toString().orEmpty()
-                        )
+                        if (fromBanner) {
+                            ForceStartJapaStore.save(
+                                requireContext(),
+                                phone = phone,
+                                record = match,
+                                rawSearchJson = data?.toString().orEmpty()
+                            )
+                        }
                         SharedPref.getInstance(requireContext())
                             .addToStore(Constants.PROFILE_MOBILE, phone)
                         dismissAllowingStateLoss()
@@ -114,6 +123,12 @@ class StartJapaPhoneDialog : DialogFragment() {
 
     companion object {
         const val TAG = "StartJapaPhoneDialog"
-        fun newInstance() = StartJapaPhoneDialog()
+        private const val ARG_FROM_BANNER = "from_banner"
+
+        fun newInstance(fromBanner: Boolean = false) = StartJapaPhoneDialog().apply {
+            arguments = Bundle().apply {
+                putBoolean(ARG_FROM_BANNER, fromBanner)
+            }
+        }
     }
 }

@@ -22,6 +22,9 @@ class JapaSelectionViewModel(application: Application) : AndroidViewModel(applic
     private val _gayatriJapaStatus = MutableLiveData<Japa?>()
     val gayatriJapaStatus: LiveData<Japa?> = _gayatriJapaStatus
 
+    private val _navigateToSankalpJapaId = MutableLiveData<Long?>()
+    val navigateToSankalpJapaId: LiveData<Long?> = _navigateToSankalpJapaId
+
     init {
         val database = JapaDatabase.getDatabase(application)
         repository = JapaRepository(database.japaDao())
@@ -52,6 +55,32 @@ class JapaSelectionViewModel(application: Application) : AndroidViewModel(applic
             val gayatriJapa = repository.getJapaById(1L)
             _gayatriJapaStatus.value = gayatriJapa
         }
+    }
+
+    /**
+     * Banner flow: create a new Gayatri japa from the seeded template (id=1)
+     * so we never resume an existing in-progress/completed japa.
+     */
+    fun startNewGayatriForBanner() {
+        viewModelScope.launch {
+            val template = repository.getJapaById(1L) ?: return@launch
+            val newId = repository.addJapa(
+                template.copy(
+                    id = 0,
+                    currentCount = 0,
+                    isStarted = false,
+                    isCompleted = false,
+                    completedAt = null,
+                    createdAt = System.currentTimeMillis(),
+                    updatedAt = System.currentTimeMillis()
+                )
+            )
+            _navigateToSankalpJapaId.value = newId
+        }
+    }
+
+    fun onNavigatedToSankalp() {
+        _navigateToSankalpJapaId.value = null
     }
 
     fun restartJapa(japaId: Long) {

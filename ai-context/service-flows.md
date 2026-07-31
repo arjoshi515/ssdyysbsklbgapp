@@ -65,7 +65,13 @@ SettingsFragment (plain `Fragment`) / SettingsViewModel: user, increment, Langua
 ## Deep link / push
 
 Intended: FCM/JSON → NotificationRenderer → DeepLinking → extras → DeeplinkHandler.  
-Actual: no FCM service / no `POST_NOTIFICATIONS`; DeepLinking not in Manifest; NotificationRenderer has no in-repo caller; shipping MainActivity never calls DeeplinkHandler; only TYPE_EXTERNAL works when handler is invoked (HSVJMainActivity path, unregistered).
+HSVJMainActivity side menu / banners / inbox also call `DeeplinkHandler.handle`.
+
+In-app: `ALL##REDIRECT##<PAGE>` — known pages include JAPA, HOME, ADMIN, INBOX, etc.  
+**Details:** `ALL##REDIRECT##Details##{pageKey}` → `ContentDetailsFragment` → single `imgurl`/`desc`/`title` (e.g. `about_us`). Missing → toast + `popBackStack`.  
+**Events list:** `ALL##REDIRECT##EvENTS##{pageKey}` → `ContentListFragment` → `StaticPageRepository.loadListPage` → RecyclerView + `FeedsAdapter` (e.g. `upcomming_events`); image click → `FeedDetailsFragment`. Missing/empty → empty list. Toolbar: `feedname`, else first item title.
+
+**Home popup banner (`popup_banner/{roleid}`):** shown when `showhomepopup=T`, image present, and `banner_id` ≠ SharedPref `POPUP_BANNER_ID_CONSUMED`. Non-dismissible (no X / outside tap). Click → `STARTJAPA` with `from_banner=true` → phone dialog → on success: store `banner_id`, `ForceStartJapaStore.save`, open `JapaHostFragment` (selection) → auto-create **new** Gayatri from template id=1 → Sankalp. Completion name/mobile dialog only if ForceStart active (banner path). Non-banner `STARTJAPA` does not set ForceStart.
 
 ## Navigation actions (graph)
 

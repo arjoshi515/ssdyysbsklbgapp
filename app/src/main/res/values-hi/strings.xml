@@ -266,6 +266,8 @@
 
     <string name="menu">त्वरित पहुँच</string>
     <string name="feeds">समाचार एवं अपडेट</string>
+    <string name="content_details">विवरण</string>
+    <string name="content_load_failed">सामग्री लोड नहीं हो सकी</string>
     <string name="action_see_all">सभी देखें</string>
 
     <string name="cd_back">वापस जाएँ</string>

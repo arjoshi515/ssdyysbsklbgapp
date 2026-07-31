@@ -9,6 +9,7 @@ import com.shreeramarchakaru.gysrayarmattapp.R
 import com.shreeramarchakaru.gysrayarmattapp.data.database.JapaDatabase
 import com.shreeramarchakaru.gysrayarmattapp.data.models.Japa
 import com.shreeramarchakaru.gysrayarmattapp.data.repository.JapaRepository
+import com.shreeramarchakaru.gysrayarmattapp.utils.Utils
 import kotlinx.coroutines.launch
 
 class SankalpViewModel(application: Application) : AndroidViewModel(application) {
@@ -29,7 +30,8 @@ class SankalpViewModel(application: Application) : AndroidViewModel(application)
         repository = JapaRepository(database.japaDao())
 
         // Set default Sankalp text
-        _sankalpText.value = application.getString(R.string.sankalpa_mantra)
+        var text  = Utils.fromHtml(application.getString(R.string.sankalpa_mantra))?.toString().orEmpty()
+        _sankalpText.value = text
     }
 
     fun loadJapa(japaId: Long) {

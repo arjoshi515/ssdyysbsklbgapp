@@ -1,5 +1,82 @@
 # Change Log
 
+## 2026-07-31 — Banner flow: selection → new Gayatri → Sankalp
+
+### Files
+- `HSVJMainActivity.openJapaHomeForBannerGayatri`
+- `JapaHostFragment.newInstanceForBannerGayatri` / `consumeAutoStartBannerGayatri`
+- `JapaSelectionViewModel.startNewGayatriForBanner`
+- `JapaSelectionFragment` auto-nav to Sankalp
+
+### Summary
+Why: after banner phone entry, land on Japa selection then auto-start a **new** Gayatri (not resume existing) and open Sankalp.
+
+### Impacted modules
+- UI shell / japa selection
+- Banner ForceStart path
+
+### Risk
+Low — banner-only; manual Gayatri button unchanged.
+
+## 2026-07-31 — Details list pages (`upcomming_events`)
+
+### Files
+- `StaticPageRepository.loadListPage`
+- `ContentListFragment`, `fragment_content_list` (reuses `FeedsAdapter`)
+- `DeeplinkHandler` (`DETAILS` single page, `EVENTS` list)
+- `database.rules.json`, `rtdb_seed.json` (`upcomming_events`)
+
+### Summary
+Why: `ALL##REDIRECT##Details##about_us` is single-page HTML; list content uses `ALL##REDIRECT##EvENTS##upcomming_events`.
+
+### Impacted modules
+- UI content / deeplink
+- data/firebase
+- RTDB rules / seed
+
+### Risk
+Low — whitelist branch only; Home feeds unchanged.
+
+## 2026-07-31 — Banner STARTJAPA → phone → Sankalp (once per banner_id)
+
+### Files
+- `PopupBannerData.banner_id`, `Constants.POPUP_BANNER_ID_CONSUMED`
+- `HomeFragment`, `HomeBannerDialog` (non-dismissible)
+- `StartJapaPhoneDialog` (ForceStart only when `from_banner`)
+- `DeeplinkHandler` / `HSVJMainActivity.openStartJapaFlow` / `JapaHostFragment.newInstanceForSankalp`
+- `rtdb_seed.json` popup sample; Admin popup preserves `banner_id` on save
+
+### Summary
+Why: home popup drives STARTJAPA with phone entry, opens Sankalp (Gayatri id=1), shows name/mobile submit only for banner-started ForceStart; suppress popup per `banner_id` after flow starts.
+
+### Impacted modules
+- UI shell / home popup / japa host
+- ForceStart prefs
+- RTDB popup payload
+
+### Risk
+Medium — deeplink + nav skip selection; non-banner STARTJAPA no longer sets ForceStart.
+
+## 2026-07-31 — Dynamic Details content pages (RTDB)
+
+### Files
+- `StaticPageContent`, `StaticPageRepository`
+- `ContentDetailsFragment`, `fragment_content_details`
+- `DeeplinkHandler` (`DETAILS` + page key)
+- `database.rules.json`, `rtdb_seed.json` (`about_us`, `privacy_policy`)
+- strings (en/hi/kn); `FIREBASE_SETUP.md`
+
+### Summary
+Why: open static HTML+image pages from top-level RTDB nodes via `ALL##REDIRECT##Details##{key}` without affecting feed details.
+
+### Impacted modules
+- UI (shell deep links + content page)
+- data/firebase + models
+- RTDB rules / seed
+
+### Risk
+Medium — new RTDB nodes and deeplink route; feed path unchanged.
+
 ## 2026-07-28 — Toolbar spacing, drawer footer, DayNight attrs, localization
 
 ### Files

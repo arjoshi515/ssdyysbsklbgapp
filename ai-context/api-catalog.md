@@ -53,6 +53,15 @@ Note: `JapaFragment` hardcodes timeout `120000` and does not call `getScreenTime
 
 None. When added, document: method, path, caller, request/response models under a future `data/remote/` (or similar).
 
+### Firebase RTDB — Static content pages
+
+| Operation | Repository method | Path | Return |
+|-----------|-------------------|------|--------|
+| Load page by key | `StaticPageRepository.loadPage(pageKey)` | top-level `{pageKey}` (e.g. `about_us`) | `StaticPageContent?` (`imgurl`, `desc`, `title`) |
+| Load list page by key | `StaticPageRepository.loadListPage(pageKey)` | top-level `{pageKey}` (e.g. `upcomming_events`) | `FeedListResponse` (empty on miss) |
+
+Caller: `ContentDetailsFragment` via `ALL##REDIRECT##Details##{pageKey}`; `ContentListFragment` via `ALL##REDIRECT##EvENTS##{pageKey}`.
+
 ## Deprecated
 
 - None formally marked. Old package `com.shreeramarchakaru.gayatrijapa` removed from tree (git history only).

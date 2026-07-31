@@ -273,6 +273,8 @@
     <!-- Menu -->
     <string name="menu">ತ್ವರಿತ ಪ್ರವೇಶ</string>
     <string name="feeds">ಸುದ್ದಿಗಳು ಮತ್ತು ನವೀಕರಣಗಳು</string>
+    <string name="content_details">ವಿವರಗಳು</string>
+    <string name="content_load_failed">ವಿಷಯವನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ</string>
     <string name="action_see_all">ಎಲ್ಲವನ್ನೂ ನೋಡಿ</string>
 
     <string name="language_settings">ಭಾಷಾ ಸೆಟ್ಟಿಂಗ್‌ಗಳು</string>
