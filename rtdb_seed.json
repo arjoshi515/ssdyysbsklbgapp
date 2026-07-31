@@ -18,24 +18,24 @@
       "feedname": "Feeds & Updates",
       "list": {
         "0": {
-          "dsec": "Banner Inaguration",
+          "dsec": "Banner Inauguration",
           "id": 100,
           "imgurl": "https://drive.google.com/uc?export=view&id=1PNz6mwvI_LPgEHjCqv0T4x7eeLavLIaA",
           "linktype": "1",
           "linkurl": "ALL##REDIRECT##FEEDDETAILS",
           "roles": "",
-          "summery": "<p>Sahabat MOBO!</p><p>Berikut panduan lengkap <strong>Cek Status Paket Data</strong> di i-Simpel</p>",
-          "title": "Inaguration"
+          "summery": "By the blessings of Hari Vayu and under the guidance of Paramapooja Sri Sri 1008 Satyatma Tirtha Shripadagalavaru, the banner was inaugurated by Pd. Girishacharya, Sanjivachary, and all members of the Raghavendra Swamy Trust and Gayatri yuva sangha members..",
+          "title": "Banner Inauguration"
         },
         "1": {
-          "dsec": "Update on japa",
+          "dsec": "Gayatri Japa Update",
           "id": 101,
           "imgurl": "https://drive.google.com/uc?export=view&id=1p8afCPtORMld2izwKXVyeo6b9ma_rO6B",
           "linktype": "1",
           "linkurl": "ALL##REDIRECT##FEEDDETAILS",
           "roles": "",
           "summery": "<p>Update on Japa!</p><p>please try to attend<strong>Gayatri Japa</strong> on 23 August</p>",
-          "title": "Update on japa"
+          "title": "Gayatri Japa Update"
         }
       },
       "status_code": "0",
@@ -59,18 +59,9 @@
           "activationdate": "10/3/2024 12:00:00 AM",
           "bannerid": "102",
           "filename": "test banner 001",
-          "imageurl": "https://drive.google.com/uc?export=view&id=1PNz6mwvI_LPgEHjCqv0T4x7eeLavLIaA",
-          "interval": "2",
-          "order": "1",
-          "url": ""
-        },
-        "2": {
-          "activationdate": "10/3/2024 12:00:00 AM",
-          "bannerid": "103",
-          "filename": "test Banner 9988",
           "imageurl": "https://drive.google.com/uc?export=view&id=1g-y_UEdiPP9r_D_cmzSrVv1QAMBXnWvD",
           "interval": "2",
-          "order": "3",
+          "order": "1",
           "url": ""
         }
       },
@@ -179,7 +170,7 @@
     },
     "top_bg": {
       "activationdate": "7/28/2026 9:11:22 AM",
-      "imageurl": "https://drive.google.com/uc?export=view&id=1Shgy06YnJPmvRS5eRdOGLefzcIG6leIq",
+      "imageurl": "https://drive.google.com/uc?export=view&id=15y4XaNYAoJ7YLS71k8n7FGBQNcMMc_yH\n",
       "status_code": "0",
       "status_desc": "success",
       "top_bg": "Banner"

@@ -14,23 +14,34 @@
         android:id="@+id/main"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@drawable/japa_background">
+        android:background="@drawable/splash_screen">
 
         <!-- Central Hero Logo -->
         <ImageView
             android:id="@+id/ivLogo"
             android:layout_width="0dp"
-            android:layout_height="@dimen/splash_logo_height"
-            android:contentDescription="@string/app_name"
-            android:scaleType="centerInside"
-            android:src="@drawable/gayatri"
-            app:layout_constraintBottom_toTopOf="@+id/tvAppName"
+            android:layout_height="0dp"
+            android:scaleType="centerCrop"
+            android:src="@drawable/splash_screen"
+            android:visibility="visible"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_chainStyle="packed" />
+            app:layout_constraintTop_toTopOf="parent" />
 
         <!-- App Name Header -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="श्री राम श्री"
+            android:textColor="@color/white"
+            android:textSize="15dp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
         <TextView
             android:id="@+id/tvAppName"
             android:layout_width="wrap_content"
@@ -41,10 +52,11 @@
             android:textColor="@color/primary_variant"
             android:textSize="@dimen/text_size_splash_title"
             android:textStyle="bold"
+            android:visibility="gone"
             app:layout_constraintBottom_toTopOf="@+id/progressBar"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/ivLogo" />
+            app:layout_constraintTop_toTopOf="parent" />
 
         <!-- Progress Indicator -->
         <com.google.android.material.progressindicator.CircularProgressIndicator

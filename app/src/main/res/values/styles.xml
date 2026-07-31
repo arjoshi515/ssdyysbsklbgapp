@@ -12,16 +12,24 @@
 
         <item name="colorError">@color/error_color</item>
         <item name="colorOnError">@color/white</item>
+
+        <!-- Status Bar Configuration -->
+        <item name="android:statusBarColor">@color/sunflower_yellow</item>
+        <!-- Dark icons for light sunflower yellow background -->
+        <item name="android:windowLightStatusBar">true</item>
     </style>
 
     <style name="Theme.GayatriJapa.NoActionBar">
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
+        <item name="android:statusBarColor">@color/sunflower_yellow</item>
+        <item name="android:windowLightStatusBar">true</item>
     </style>
 
     <style name="Theme.GayatriJapa.Splash" parent="Theme.GayatriJapa.NoActionBar">
-        <item name="android:windowBackground">@drawable/splash_background</item>
-        <item name="android:statusBarColor">@color/primary_color</item>
+        <item name="android:windowBackground">@drawable/splash_screen</item>
+        <item name="android:statusBarColor">@color/sunflower_yellow</item>
+        <item name="android:windowLightStatusBar">true</item>
     </style>
 
     <style name="BottomNavigationStyle" parent="Widget.MaterialComponents.BottomNavigationView">
