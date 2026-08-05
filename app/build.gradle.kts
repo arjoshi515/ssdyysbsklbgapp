@@ -108,6 +108,7 @@ dependencies {
     implementation("androidx.security:security-crypto:1.1.0")
     implementation("androidx.multidex:multidex:2.0.1")
     implementation("androidx.viewpager2:viewpager2:1.1.0")
+    implementation(libs.facebook.shimmer)
 
     // Firebase (removed unused Firestore + Storage)
     implementation(platform(libs.firebase.bom))

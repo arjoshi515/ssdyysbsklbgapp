@@ -6,6 +6,7 @@
 |------|-------------------|
 | Plugins | `kotlin-kapt`, `kotlin-parcelize`, `androidx.navigation.safeargs.kotlin` |
 | AndroidX UI | core-ktx, appcompat, material, activity, constraintlayout, swiperefreshlayout |
+| Shimmer | `com.facebook.shimmer:shimmer` (home full-screen loading) |
 | Navigation | navigation-fragment-ktx, navigation-ui-ktx + Safe Args |
 | Lifecycle | viewmodel-ktx, livedata-ktx (direct versions in `app/build.gradle.kts`) |
 | Room | room-runtime, room-ktx, room-compiler (kapt) |

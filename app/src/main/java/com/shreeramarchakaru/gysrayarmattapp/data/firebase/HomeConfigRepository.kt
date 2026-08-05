@@ -53,9 +53,48 @@ class HomeConfigRepository(
             LogUtils.logException(e)
         }
         if (!forceRefresh) {
-            readCache()?.forRole(resolvedRole)?.let { return@withContext it }
+            readCache()?.forRole(resolvedRole)?.let {
+                return@withContext it.withOfflineDefaults()
+            }
         }
-        (readCache() ?: loadFromAssets()).forRole(resolvedRole)
+        (readCache() ?: loadFromAssets()).forRole(resolvedRole).withOfflineDefaults()
+    }
+
+    /** Guarantees JAPA + Bajane menus and About Us side item on cache/asset fallback. */
+    private fun HomeConfig.withOfflineDefaults(): HomeConfig {
+        var menus = menus.ensureJapaFirst()
+        if (menus.none { it.name.equals("Bajane", true) || it.code.equals("M0004", true) }) {
+            menus = menus + defaultBajaneMenuItem()
+        }
+        var side = sideMenu
+        if (side.none {
+                it.linkurl.contains("about_us", ignoreCase = true) ||
+                    it.name.contains("About", ignoreCase = true)
+            }
+        ) {
+            side = side + SideMenuItem(
+                name = "About Us",
+                code = "SM0005",
+                linkurl = "ALL##REDIRECT##Details##about_us",
+                order = "4",
+                linktype = "1"
+            )
+        }
+        if (side.none {
+                it.name.equals("JAPA", true) || it.linkurl.contains("JAPA", true)
+            }
+        ) {
+            side = listOf(
+                SideMenuItem(
+                    name = "JAPA",
+                    code = "SM0001",
+                    linkurl = "ALL##REDIRECT##JAPA",
+                    order = "1",
+                    linktype = "1"
+                )
+            ) + side
+        }
+        return copy(menus = menus, sideMenu = side)
     }
 
     private fun HomeConfig.forRole(
@@ -143,17 +182,26 @@ class HomeConfigRepository(
         }
     }
 
+    private fun defaultJapaMenuItem(): HomeMenuItem = HomeMenuItem(
+        name = "JAPA",
+        code = "M0001",
+        linkurl = "ALL##REDIRECT##JAPA",
+        order = "1",
+        linktype = "1"
+    )
+
+    private fun defaultBajaneMenuItem(): HomeMenuItem = HomeMenuItem(
+        name = "Bajane",
+        code = "M0004",
+        imageurl = "https://drive.google.com/uc?export=view&id=1x0MIbnEF5jUHdattabZHrQYd1h6fcqAg",
+        linkurl = "https://drive.google.com/file/d/1NeUGwiJM9tzFJS4Umuckd-HKHyNrV8sC/view?usp=sharing",
+        order = "2",
+        linktype = "4"
+    )
+
     private fun List<HomeMenuItem>.ensureJapaFirst(): List<HomeMenuItem> {
         if (isEmpty()) {
-            return listOf(
-                HomeMenuItem(
-                    name = "JAPA",
-                    code = "M0001",
-                    linkurl = "ALL##REDIRECT##JAPA",
-                    order = "1",
-                    linktype = "1"
-                )
-            )
+            return listOf(defaultJapaMenuItem(), defaultBajaneMenuItem())
         }
         val japa = firstOrNull {
             it.name.equals("JAPA", true) || it.linkurl.contains("JAPA", true)

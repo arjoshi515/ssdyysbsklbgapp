@@ -4,10 +4,13 @@ import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
+import androidx.lifecycle.lifecycleScope
 import com.shreeramarchakaru.gysrayarmattapp.constants.Constants
+import com.shreeramarchakaru.gysrayarmattapp.data.firebase.NotificationInboxRepository
 import com.shreeramarchakaru.gysrayarmattapp.ui.content.ContentDetailsFragment
 import com.shreeramarchakaru.gysrayarmattapp.ui.content.ContentListFragment
 import com.shreeramarchakaru.gysrayarmattapp.utils.LogUtils
+import kotlinx.coroutines.launch
 import org.json.JSONObject
 
 /**
@@ -42,10 +45,26 @@ object DeeplinkHandler {
     }
 
     fun handle(activity: BaseActivity, item: JSONObject) {
-        val linkUrl = item.optString("linkurl").ifEmpty { item.optString("url") }
+        markInboxReadFromPush(activity, item)
+        val linkUrl = item.optString("linkurl").ifEmpty {
+            item.optString("deeplinkurl").ifEmpty { item.optString("url") }
+        }
         val linkType = item.optString("linktype", TYPE_IN_APP)
         val title = item.optString("title", item.optString("name"))
         route(activity, linkUrl, linkType, title, item)
+    }
+
+    /** Tray tap / deep link with notifyid → mark inbox row status=2. */
+    private fun markInboxReadFromPush(activity: BaseActivity, item: JSONObject) {
+        val id = item.optString("notifyid").ifBlank { item.optString("id") }
+        if (id.isBlank()) return
+        activity.lifecycleScope.launch {
+            try {
+                NotificationInboxRepository(activity).markRead(id, status = "2")
+            } catch (e: Exception) {
+                LogUtils.logException(e)
+            }
+        }
     }
 
     private fun route(

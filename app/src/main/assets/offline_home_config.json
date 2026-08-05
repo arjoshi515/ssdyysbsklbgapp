@@ -52,27 +52,11 @@
         "linktype": "1"
       },
       {
-        "name": "Register",
-        "code": "M0002",
-        "imageurl": "https://lh3.googleusercontent.com/d/1THh72xJ90RIVpC7d-0WaKMAs0f2aKqij",
-        "linkurl": "https://script.google.com/macros/s/AKfycbxl4Ff1jNaAHycnpF1HLd318XVXHJakfKNkmjSZ5KC33ucVc21N8KkftF1LTvRaUFsm/exec",
-        "order": "2",
-        "linktype": "3"
-      },
-      {
-        "name": "Register",
-        "code": "M0003",
-        "imageurl": "https://lh3.googleusercontent.com/d/1THh72xJ90RIVpC7d-0WaKMAs0f2aKqij",
-        "linkurl": "https://script.google.com/macros/s/AKfycbxl4Ff1jNaAHycnpF1HLd318XVXHJakfKNkmjSZ5KC33ucVc21N8KkftF1LTvRaUFsm/exec",
-        "order": "3",
-        "linktype": "2"
-      },
-      {
-        "name": "PDF",
+        "name": "Bajane",
         "code": "M0004",
-        "imageurl": "https://lh3.googleusercontent.com/d/1THh72xJ90RIVpC7d-0WaKMAs0f2aKqij",
-        "linkurl": "https://www.google.com/",
-        "order": "4",
+        "imageurl": "https://drive.google.com/uc?export=view&id=1x0MIbnEF5jUHdattabZHrQYd1h6fcqAg",
+        "linkurl": "https://drive.google.com/file/d/1NeUGwiJM9tzFJS4Umuckd-HKHyNrV8sC/view?usp=sharing",
+        "order": "2",
         "linktype": "4"
       }
     ],
@@ -90,28 +74,12 @@
         "linktype": "1"
       },
       {
-        "name": "JAPA TRACKER",
-        "code": "SM0002",
+        "name": "About Us",
+        "code": "SM0005",
         "imageurl": "https://lh3.googleusercontent.com/d/1THh72xJ90RIVpC7d-0WaKMAs0f2aKqij",
-        "linkurl": "ALL##REDIRECT##JAPATRACKER",
+        "linkurl": "ALL##REDIRECT##Details##about_us",
         "order": "2",
         "linktype": "1"
-      },
-      {
-        "name": "Register",
-        "code": "SM0003",
-        "imageurl": "https://lh3.googleusercontent.com/d/1THh72xJ90RIVpC7d-0WaKMAs0f2aKqij",
-        "linkurl": "https://script.google.com/macros/s/AKfycbxl4Ff1jNaAHycnpF1HLd318XVXHJakfKNkmjSZ5KC33ucVc21N8KkftF1LTvRaUFsm/exec",
-        "order": "3",
-        "linktype": "3"
-      },
-      {
-        "name": "Register",
-        "code": "SM0004",
-        "imageurl": "https://lh3.googleusercontent.com/d/1THh72xJ90RIVpC7d-0WaKMAs0f2aKqij",
-        "linkurl": "https://script.google.com/macros/s/AKfycbxl4Ff1jNaAHycnpF1HLd318XVXHJakfKNkmjSZ5KC33ucVc21N8KkftF1LTvRaUFsm/exec",
-        "order": "4",
-        "linktype": "2"
       }
     ],
     "status_code": "0",

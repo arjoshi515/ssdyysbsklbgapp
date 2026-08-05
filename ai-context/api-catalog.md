@@ -53,6 +53,25 @@ Note: `JapaFragment` hardcodes timeout `120000` and does not call `getScreenTime
 
 None. When added, document: method, path, caller, request/response models under a future `data/remote/` (or similar).
 
+### Firebase RTDB — Home config
+
+| Operation | Repository method | Path / source | Return |
+|-----------|-------------------|---------------|--------|
+| Load home | `HomeConfigRepository.loadHomeConfig` | `home_common` → cache → `assets/offline_home_config.json` | `HomeConfig` |
+| Offline defaults | `withOfflineDefaults` (fallback path only) | ensures JAPA + Bajane menus, About Us side item | `HomeConfig` |
+
+### Firebase RTDB / FCM — Push inbox
+
+| Operation | Repository method | Path / source | Return |
+|-----------|-------------------|---------------|--------|
+| Inbox list | `NotificationInboxRepository.loadInbox` | `notifications/{userid}` (logical req: userid, roleid) | `InboxListResponse` |
+| Mark read | `NotificationInboxRepository.markRead` | `List/{id}/status` = `"2"` | `MarkReadResponse` |
+| Upsert from push | `upsertFromPush` | same List path; keeps status if already `"2"` | Unit |
+| Token sync | `FcmTokenStore.syncToRealtimeDb` | `users/{userid}/fcmToken` | Unit |
+| Enqueue (admin) | `AdminContentRepository.enqueuePush` | `push_queue` + inbox row | Unit |
+
+Docs: `docs/PUSH_NOTIFICATIONS.md`.
+
 ### Firebase RTDB — Static content pages
 
 | Operation | Repository method | Path | Return |

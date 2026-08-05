@@ -1,135 +1,148 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/toolbar"
     android:layout_width="match_parent"
-    android:layout_height="56dp"
-    android:background="@android:color/transparent"
-    android:paddingHorizontal="@dimen/padding_small">
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
 
-    <!-- Navigation Back Button -->
-    <ImageView
-        android:id="@+id/ivBack"
-        android:layout_width="@dimen/topbar_icon_touch_size"
-        android:layout_height="@dimen/topbar_icon_touch_size"
-        android:background="?attr/selectableItemBackgroundBorderless"
-        android:contentDescription="@string/cd_back"
-        android:padding="@dimen/padding_small"
-        android:src="@drawable/ic_arrow_back"
-        android:visibility="gone"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:tint="@color/white"
-        tools:visibility="visible" />
+    <!-- Filled to status-bar height at runtime (Android 15+/16 edge-to-edge). -->
+    <View
+        android:id="@+id/statusBarInset"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:background="@color/sunflower_yellow" />
 
-    <!-- Navigation Menu Button -->
-    <ImageView
-        android:id="@+id/ivMenu"
-        android:layout_width="@dimen/topbar_icon_touch_size"
-        android:layout_height="@dimen/topbar_icon_touch_size"
-        android:background="?attr/selectableItemBackgroundBorderless"
-        android:contentDescription="@string/cd_menu"
-        android:padding="@dimen/padding_small"
-        android:src="@drawable/ic_menu_gray"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:tint="@color/primary_accent" />
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/toolbar_content_height"
+        android:background="@android:color/transparent"
+        android:paddingHorizontal="@dimen/padding_small">
 
-    <!-- Notification Icon Container -->
-    <FrameLayout
-        android:id="@+id/flNotificationContainer"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toEndOf="@id/ivMenu"
-        app:layout_constraintTop_toTopOf="parent">
-
+        <!-- Navigation Back Button -->
         <ImageView
-            android:id="@+id/ivNotification"
+            android:id="@+id/ivBack"
             android:layout_width="@dimen/topbar_icon_touch_size"
             android:layout_height="@dimen/topbar_icon_touch_size"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="@string/cd_notifications"
+            android:contentDescription="@string/cd_back"
             android:padding="@dimen/padding_small"
-            android:src="@android:drawable/ic_popup_reminder"
-            app:tint="@color/primary_accent" />
-
-        <!-- Notification Badge Dot/Count -->
-        <TextView
-            android:id="@+id/tvNotificationCount"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="top|end"
-            android:layout_marginTop="@dimen/margin_tiny"
-            android:layout_marginEnd="@dimen/margin_tiny"
-            android:background="@drawable/bg_notification_badge"
-            android:gravity="center"
-            android:minWidth="@dimen/badge_min_size"
-            android:minHeight="@dimen/badge_min_size"
-            android:paddingHorizontal="@dimen/padding_tiny"
-            android:textColor="@color/white"
-            android:textSize="@dimen/text_size_badge"
-            android:textStyle="bold"
+            android:src="@drawable/ic_arrow_back"
             android:visibility="gone"
-            tools:text="3"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/white"
             tools:visibility="visible" />
 
-    </FrameLayout>
+        <!-- Navigation Menu Button -->
+        <ImageView
+            android:id="@+id/ivMenu"
+            android:layout_width="@dimen/topbar_icon_touch_size"
+            android:layout_height="@dimen/topbar_icon_touch_size"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/cd_menu"
+            android:padding="@dimen/padding_small"
+            android:src="@drawable/ic_menu_gray"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/primary_accent" />
 
-    <!-- Toolbar Title Text -->
-    <TextView
-        android:id="@+id/tvTitle"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:ellipsize="end"
-        android:gravity="center"
-        android:maxLines="1"
-        android:textColor="@color/white"
-        android:textSize="@dimen/text_size_toolbar_title"
-        android:textStyle="bold"
-        android:visibility="gone"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@id/ivHistory"
-        app:layout_constraintStart_toEndOf="@id/ivBack"
-        app:layout_constraintTop_toTopOf="parent"
-        tools:text="Dashboard"
-        tools:visibility="visible" />
+        <!-- Notification Icon Container -->
+        <FrameLayout
+            android:id="@+id/flNotificationContainer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toEndOf="@id/ivMenu"
+            app:layout_constraintTop_toTopOf="parent">
 
-    <!-- History Action Icon -->
-    <ImageView
-        android:id="@+id/ivHistory"
-        android:layout_width="@dimen/topbar_icon_touch_size"
-        android:layout_height="@dimen/topbar_icon_touch_size"
-        android:background="?attr/selectableItemBackgroundBorderless"
-        android:contentDescription="@string/cd_history"
-        android:padding="@dimen/padding_small"
-        android:src="@drawable/ic_history"
-        android:visibility="gone"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@id/ivProfile"
-        app:layout_constraintTop_toTopOf="parent"
-        app:tint="@color/white"
-        tools:visibility="visible" />
+            <ImageView
+                android:id="@+id/ivNotification"
+                android:layout_width="@dimen/topbar_icon_touch_size"
+                android:layout_height="@dimen/topbar_icon_touch_size"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cd_notifications"
+                android:padding="@dimen/padding_small"
+                android:src="@android:drawable/ic_popup_reminder"
+                app:tint="@color/primary_accent" />
 
-    <!-- Profile Action Avatar -->
-    <com.google.android.material.imageview.ShapeableImageView
-        android:id="@+id/ivProfile"
-        android:layout_width="@dimen/topbar_icon_touch_size"
-        android:layout_height="@dimen/topbar_icon_touch_size"
-        android:background="?attr/selectableItemBackgroundBorderless"
-        android:contentDescription="@string/cd_profile"
-        android:padding="@dimen/padding_tiny"
-        android:scaleType="centerCrop"
-        android:src="@drawable/ic_pr_user"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:shapeAppearanceOverlay="@style/ShapeAppearance.App.Circle"
-        app:tint="@color/primary_accent" />
+            <!-- Notification Badge Dot/Count -->
+            <TextView
+                android:id="@+id/tvNotificationCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|end"
+                android:layout_marginTop="@dimen/margin_tiny"
+                android:layout_marginEnd="@dimen/margin_tiny"
+                android:background="@drawable/bg_notification_badge"
+                android:gravity="center"
+                android:minWidth="@dimen/badge_min_size"
+                android:minHeight="@dimen/badge_min_size"
+                android:paddingHorizontal="@dimen/padding_tiny"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_size_badge"
+                android:textStyle="bold"
+                android:visibility="gone"
+                tools:text="3"
+                tools:visibility="visible" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+        </FrameLayout>
 
+        <!-- Toolbar Title Text -->
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:maxLines="1"
+            android:textColor="@color/white"
+            android:textSize="@dimen/text_size_toolbar_title"
+            android:textStyle="bold"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/ivHistory"
+            app:layout_constraintStart_toEndOf="@id/ivBack"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Dashboard"
+            tools:visibility="visible" />
+
+        <!-- History Action Icon -->
+        <ImageView
+            android:id="@+id/ivHistory"
+            android:layout_width="@dimen/topbar_icon_touch_size"
+            android:layout_height="@dimen/topbar_icon_touch_size"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/cd_history"
+            android:padding="@dimen/padding_small"
+            android:src="@drawable/ic_history"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/ivProfile"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/white"
+            tools:visibility="visible" />
+
+        <!-- Profile Action Avatar -->
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/ivProfile"
+            android:layout_width="@dimen/topbar_icon_touch_size"
+            android:layout_height="@dimen/topbar_icon_touch_size"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/cd_profile"
+            android:padding="@dimen/padding_tiny"
+            android:scaleType="centerCrop"
+            android:src="@drawable/ic_pr_user"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:shapeAppearanceOverlay="@style/ShapeAppearance.App.Circle"
+            app:tint="@color/primary_accent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</LinearLayout>

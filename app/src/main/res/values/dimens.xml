@@ -5,6 +5,10 @@
     <dimen name="spacing_large">16dp</dimen>
     <dimen name="hero_banner_height">200dp</dimen>
     <dimen name="banner_slider_height">160dp</dimen>
+    <dimen name="shimmer_title_width_sm">80dp</dimen>
+    <dimen name="shimmer_title_width_md">120dp</dimen>
+    <dimen name="shimmer_menu_block_height">72dp</dimen>
+    <dimen name="toolbar_content_height">56dp</dimen>
     <dimen name="menu_icon_size">48dp</dimen>
     <dimen name="feed_thumb_size">72dp</dimen>
     <dimen name="feed_image_height">180dp</dimen>

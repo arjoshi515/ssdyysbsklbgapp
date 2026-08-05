@@ -143,6 +143,8 @@ service firebase.storage {
 }
 ```
 
+Full push + inbox + mark-read contracts, send steps, and RTDB layout: **[docs/PUSH_NOTIFICATIONS.md](docs/PUSH_NOTIFICATIONS.md)**.
+
 ## After you finish
 1. Publish updated `database.rules.json` (role-based writes).
 2. Rebuild/run. Login with email/password → drawer shows **Admin** for admin/superadmin.

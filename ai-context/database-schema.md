@@ -87,6 +87,21 @@ Also: `.fallbackToDestructiveMigration()` enabled (dev risk).
 | `Constants.FORCE_START_JAPA` | `forcestartjapa` | banner ForceStart session active |
 | `Constants.FORCE_START_PHONE` / `_NAME` / `_RECORD_JSON` / `_SEARCH_JSON` | force-start payload | banner completion submit |
 | `Constants.POPUP_BANNER_ID_CONSUMED` | `popup_banner_id_consumed` | last `banner_id` for which popup flow started |
+| `home_config_cache` (repo const) | JSON home_common snapshot | `HomeConfigRepository` RTDB/asset cache |
+
+### Firebase RTDB — notifications inbox
+
+Path: `notifications/{userid}/List/{id}`
+
+| Field | Notes |
+|-------|--------|
+| `id` | Same as `notifyid` from FCM |
+| `title`, `text` | Display |
+| `status` | `"1"` unread, `"2"` read |
+| `transdate` | Display timestamp string |
+| `deeplinkurl`, `linktype` | Navigation on tap |
+
+Also: `users/{userid}/fcmToken`; admin jobs `push_queue/{autoId}` (`status: pending`). See `docs/PUSH_NOTIFICATIONS.md`.
 
 ### LanguageManager plain SharedPreferences
 

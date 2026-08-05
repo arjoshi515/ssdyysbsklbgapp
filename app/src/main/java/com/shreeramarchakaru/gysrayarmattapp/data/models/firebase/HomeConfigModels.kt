@@ -79,6 +79,12 @@ data class InboxListResponse(
     val status_desc: String = "Success"
 )
 
+/** Mark-read response — `{ "status_code":"0", "status_desc":"Success." }` */
+data class MarkReadResponse(
+    val status_code: String = "0",
+    val status_desc: String = "Success."
+)
+
 data class PopupBannerData(
     val showhomepopup: String = "F",
     val imageurl: String = "",

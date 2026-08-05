@@ -1,5 +1,42 @@
 # Change Log
 
+## 2026-08-05 00:37 — Push/inbox docs + mark-read contract
+
+### Files
+- `docs/PUSH_NOTIFICATIONS.md` (new)
+- `NotificationInboxRepository` / `MarkReadResponse`
+- `DeeplinkHandler` (tray tap → mark read)
+- `FIREBASE_SETUP.md`, ai-context api/schema/summary
+
+### Summary
+Why: document FCM + inbox contracts; align mark-read response; mark read on tray tap; preserve read status on FCM redelivery.
+
+### Impacted modules
+- data/firebase inbox, DeeplinkHandler, docs
+
+### Risk
+Low — additive contract/docs; mark-read already existed on inbox tap.
+
+## 2026-08-04 23:59 — Android 16 insets, home shimmer, offline defaults
+
+### Files
+- `HSVJMainActivity` (edge-to-edge + status/nav insets; About Us side-menu ensure)
+- `layout_topbar.xml`, `activity_hsvj_main.xml`
+- `HomeFragment` / `fragment_home.xml` / `layout_home_shimmer.xml`
+- `offline_home_config.json`, `HomeConfigRepository.withOfflineDefaults`
+- `libs.versions.toml` / `app/build.gradle.kts` (Facebook Shimmer)
+
+### Summary
+Why: targetSdk 36 draws under system bars (toolbar overlap); home had empty chrome while RTDB loaded; offline asset lacked Bajane + About Us.
+
+### Impacted modules
+- UI shell (`HSVJMainActivity`, `HomeFragment`)
+- data/firebase home config + assets
+- Gradle deps
+
+### Risk
+Medium — edge-to-edge + toolbar height change; offline menu shape; new shimmer dependency.
+
 ## 2026-07-31 — Banner flow: selection → new Gayatri → Sankalp
 
 ### Files

@@ -49,6 +49,8 @@ No DI framework: every ViewModel builds `JapaDatabase.getDatabase(app)` + `JapaR
 
 ## Decisions Log
 
+- **2026-08-04** — `HSVJMainActivity` uses `enableEdgeToEdge` + status-bar spacer view on topbar (home yellow / non-home primary) and nav-bar padding on fragment container for Android 15+/16.
+- **2026-08-04** — Home loading uses Facebook Shimmer full-screen overlay until config+feeds bind; offline fallback guarantees JAPA + Bajane + About Us.
 - **2026-07-26** — Migrated enforced rules from `.cursorrules` → `.cursor/rules/*.mdc` (narrative docs stay in `ai-context/`).
 - **2026-07-26** — Full context regeneration from live source per `ai_context_auto_update` schemas (supersedes incremental review notes for narrative accuracy; prior decision bullets retained below).
 - **2026-07-26** — Package migrated from `com.shreeramarchakaru.gayatrijapa` to `com.example.app`; MVVM + Room + Navigation remain source of truth.

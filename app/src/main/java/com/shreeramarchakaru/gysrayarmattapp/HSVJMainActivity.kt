@@ -4,9 +4,15 @@ import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import android.view.View
+import android.view.ViewGroup
 import android.widget.Toast
+import androidx.activity.enableEdgeToEdge
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updateLayoutParams
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -48,14 +54,22 @@ class HSVJMainActivity : BaseActivity(), BaseFragment.OnFragmentInteractionListe
     private lateinit var authRepository: AuthRepository
     private lateinit var configRepository: HomeConfigRepository
     private lateinit var sharedPref: SharedPref
+    private var navBarInset = 0
+    private var statusBarInset = 0
+    private val drawerHeaderBaseMargin by lazy {
+        resources.getDimensionPixelSize(R.dimen.margin_extra_large)
+    }
 
     private val notificationPermissionLauncher =
         PermissionHelper.registerPostNotificationsLauncher(this)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         binding = ActivityHsvjMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars = true
+        applySystemBarInsets()
 
         authRepository = AuthRepository.getInstance(this)
         configRepository = HomeConfigRepository(this)
@@ -158,6 +172,42 @@ class HSVJMainActivity : BaseActivity(), BaseFragment.OnFragmentInteractionListe
         }
     }
 
+    private fun applySystemBarInsets() {
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { _, insets ->
+            val statusBars = insets.getInsets(WindowInsetsCompat.Type.statusBars())
+            val navBars = insets.getInsets(WindowInsetsCompat.Type.navigationBars())
+            statusBarInset = statusBars.top
+            navBarInset = navBars.bottom
+
+            binding.topbar.statusBarInset.updateLayoutParams {
+                height = statusBarInset
+            }
+            binding.fragmentContainer.setPadding(0, 0, 0, navBarInset)
+            binding.drawerHeaderCard.updateLayoutParams<ViewGroup.MarginLayoutParams> {
+                topMargin = drawerHeaderBaseMargin + statusBarInset
+            }
+            insets
+        }
+    }
+
+    private fun defaultAboutUsSideItem(): SideMenuItem = SideMenuItem(
+        name = "About Us",
+        code = "SM0005",
+        linkurl = "ALL##REDIRECT##Details##about_us",
+        order = "4",
+        linktype = "1"
+    )
+
+    private fun ensureAboutUsSideItem(items: MutableList<SideMenuItem>) {
+        val hasAboutUs = items.any {
+            it.linkurl.contains("about_us", ignoreCase = true) ||
+                it.name.contains("About", ignoreCase = true)
+        }
+        if (!hasAboutUs) {
+            items.add(defaultAboutUsSideItem())
+        }
+    }
+
     private fun loadSideMenu() {
         lifecycleScope.launch {
             val user = authRepository.getCurrentAppUser()
@@ -173,6 +223,9 @@ class HSVJMainActivity : BaseActivity(), BaseFragment.OnFragmentInteractionListe
                         linktype = "1"
                     )
                 )
+                items.add(defaultAboutUsSideItem())
+            } else if (user.role != UserRole.ADMIN) {
+                ensureAboutUsSideItem(items)
             }
             if (user.role == UserRole.ADMIN) {
                 items = items.filter { item ->
@@ -310,9 +363,12 @@ class HSVJMainActivity : BaseActivity(), BaseFragment.OnFragmentInteractionListe
 
     private fun applyHeader(aType: HeaderTypes, aTitle: String?) {
         val topbar = binding.topbar
+        val primary = ContextCompat.getColor(this, R.color.primary_color)
+        val statusYellow = ContextCompat.getColor(this, R.color.sunflower_yellow)
         when (aType) {
             HeaderTypes.ALLIMAGES, HeaderTypes.ONLYIMAGE -> {
                 setHomeOverlayMode(true)
+                topbar.statusBarInset.setBackgroundColor(statusYellow)
                 topbar.toolbar.setBackgroundColor(Color.TRANSPARENT)
                 topbar.ivBack.visibility = View.GONE
                 topbar.ivMenu.visibility = View.VISIBLE
@@ -324,9 +380,8 @@ class HSVJMainActivity : BaseActivity(), BaseFragment.OnFragmentInteractionListe
             }
             HeaderTypes.TITLECNT -> {
                 setHomeOverlayMode(false)
-                topbar.toolbar.setBackgroundColor(
-                    ContextCompat.getColor(this, R.color.primary_color)
-                )
+                topbar.statusBarInset.setBackgroundColor(primary)
+                topbar.toolbar.setBackgroundColor(primary)
                 topbar.ivBack.visibility = View.VISIBLE
                 topbar.ivMenu.visibility = View.GONE
                 topbar.ivNotification.visibility = View.GONE
@@ -337,9 +392,8 @@ class HSVJMainActivity : BaseActivity(), BaseFragment.OnFragmentInteractionListe
             }
             HeaderTypes.ARROWTITLE, HeaderTypes.ONLYTITLE, HeaderTypes.REDARROW -> {
                 setHomeOverlayMode(false)
-                topbar.toolbar.setBackgroundColor(
-                    ContextCompat.getColor(this, R.color.primary_color)
-                )
+                topbar.statusBarInset.setBackgroundColor(primary)
+                topbar.toolbar.setBackgroundColor(primary)
                 topbar.ivBack.visibility = View.VISIBLE
                 topbar.ivMenu.visibility = View.GONE
                 topbar.ivNotification.visibility = View.GONE
@@ -350,9 +404,8 @@ class HSVJMainActivity : BaseActivity(), BaseFragment.OnFragmentInteractionListe
             }
             else -> {
                 setHomeOverlayMode(false)
-                topbar.toolbar.setBackgroundColor(
-                    ContextCompat.getColor(this, R.color.primary_color)
-                )
+                topbar.statusBarInset.setBackgroundColor(primary)
+                topbar.toolbar.setBackgroundColor(primary)
                 topbar.tvTitle.visibility = View.VISIBLE
                 topbar.tvTitle.text = aTitle ?: getString(R.string.app_name)
             }
@@ -360,8 +413,8 @@ class HSVJMainActivity : BaseActivity(), BaseFragment.OnFragmentInteractionListe
     }
 
     /**
-     * Home: fragment under transparent toolbar (full bleed).
-     * Other pages: fragment directly below 56dp toolbar — no extra padding.
+     * Home: fragment under transparent toolbar (full bleed under status+toolbar chrome).
+     * Other pages: fragment directly below topbar (status inset + 56dp content).
      */
     private fun setHomeOverlayMode(overlay: Boolean) {
         val params = binding.fragmentContainer.layoutParams as ConstraintLayout.LayoutParams
@@ -373,7 +426,7 @@ class HSVJMainActivity : BaseActivity(), BaseFragment.OnFragmentInteractionListe
             params.topToBottom = R.id.topbar
         }
         binding.fragmentContainer.layoutParams = params
-        binding.fragmentContainer.setPadding(0, 0, 0, 0)
+        binding.fragmentContainer.setPadding(0, 0, 0, navBarInset)
         binding.topbar.root.bringToFront()
     }
 

@@ -142,6 +142,7 @@ class HomeFragment : BaseFragment(), AppUpdateDialog.IUpdateCallback {
 
     private fun loadContent() {
         viewLifecycleOwner.lifecycleScope.launch {
+            showHomeLoading(true)
             try {
                 val config = configRepository.loadHomeConfig()
                 if (config.heroImageUrl.isNotBlank()) {
@@ -164,7 +165,22 @@ class HomeFragment : BaseFragment(), AppUpdateDialog.IUpdateCallback {
                 maybeShowAppUpdate()
             } catch (e: Exception) {
                 LogUtils.logException(e)
+            } finally {
+                showHomeLoading(false)
             }
+        }
+    }
+
+    private fun showHomeLoading(loading: Boolean) {
+        if (_binding == null) return
+        if (loading) {
+            binding.shimmerHome.visibility = View.VISIBLE
+            binding.shimmerHome.startShimmer()
+            binding.homeContent.visibility = View.INVISIBLE
+        } else {
+            binding.shimmerHome.stopShimmer()
+            binding.shimmerHome.visibility = View.GONE
+            binding.homeContent.visibility = View.VISIBLE
         }
     }
 

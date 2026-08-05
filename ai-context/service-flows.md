@@ -62,9 +62,18 @@ SettingsFragment (plain `Fragment`) / SettingsViewModel: user, increment, Langua
 
 `LanguageSelectionDialogFragment` always starts `MainActivity` after selection (even from Login).
 
+## Home shell load (HSVJMainActivity)
+
+Splash → `HSVJMainActivity` (edge-to-edge: status-bar spacer on topbar, nav-bar padding on fragment).  
+`HomeFragment` shows full-screen shimmer → `HomeConfigRepository.loadHomeConfig` + `FeedRepository.loadFeeds` → bind hero/banners/menu/feeds → hide shimmer.  
+Offline / RTDB miss: cache or `assets/offline_home_config.json`, then `withOfflineDefaults()` ensures JAPA + Bajane quick menu and About Us side item. Side menu also ensures About Us for non-admin roles.
+
 ## Deep link / push
 
-Intended: FCM/JSON → NotificationRenderer → DeepLinking → extras → DeeplinkHandler.  
+FCM data → `AppFirebaseMessagingService` → upsert `notifications/{userid}/List/{notifyid}` (status `1`) + `NotificationRenderer` tray.  
+Tray tap → `DeepLinking` → `HSVJMainActivity` (`pushdata`) → `DeeplinkHandler` (mark read `status=2` + route).  
+Inbox UI: toolbar bell → `PushInboxFragment` → `loadInbox` / tap → `markRead` → deeplink.  
+Full contracts: `docs/PUSH_NOTIFICATIONS.md`.  
 HSVJMainActivity side menu / banners / inbox also call `DeeplinkHandler.handle`.
 
 In-app: `ALL##REDIRECT##<PAGE>` — known pages include JAPA, HOME, ADMIN, INBOX, etc.  
