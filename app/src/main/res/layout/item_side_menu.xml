@@ -11,7 +11,8 @@
         android:layout_width="@dimen/side_menu_icon"
         android:layout_height="@dimen/side_menu_icon"
         android:contentDescription="@string/menu"
-        android:src="@drawable/ic_japa_mani" />
+        android:src="@drawable/ic_japa_mani"
+        android:backgroundTint="@color/primary_color"/>
 
     <TextView
         android:id="@+id/tvName"

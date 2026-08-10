@@ -70,11 +70,13 @@ Menu: `res/menu/bottom_navigation_menu.xml`. Also `main_menu.xml` / duplicate `f
 | Component | Exported | Theme | Role |
 |-----------|----------|-------|------|
 | `.HSVJApplication` | — | — | Application |
-| `.ui.splash.SplashActivity` | true | `.Splash` | LAUNCHER |
+| `.ui.splash.SplashActivity` | true | `.Splash` | LAUNCHER (forwards FCM tap extras) |
 | `.ui.auth.LoginActivity` | false | `.NoActionBar` | Login |
-| `.ui.MainActivity` | false | `Theme.GayatriJapa` | Main + bottom nav |
+| `.HSVJMainActivity` | false | `.NoActionBar` | Firebase shell + deeplink host |
+| `.DeepLinking` | true | `.NoActionBar` | Push trampoline + `gayatri://app` |
+| `.firebase.AppFirebaseMessagingService` | false | — | FCM receive |
+| `.ui.MainActivity` | false | `Theme.GayatriJapa` | Legacy japa host |
 
-Permissions: INTERNET, ACCESS_NETWORK_STATE, WAKE_LOCK.
+Permissions: INTERNET, ACCESS_NETWORK_STATE, WAKE_LOCK, POST_NOTIFICATIONS.
 
-**Not in Manifest:** `DeepLinking`, `HSVJMainActivity`.  
-**Auth helper bug:** root `BaseActivity.launchLoginActivity()` clears `Authorization` then starts **MainActivity**.
+Push tap paths: `NotificationRenderer` → `DeepLinking` → Main; or system tray → Splash → Main (`pushdata`).

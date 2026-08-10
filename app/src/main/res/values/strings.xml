@@ -161,71 +161,59 @@
     <string name="streak_message">%1$s days streak! Amazing dedication!</string>
     <string name="first_japa_complete">Your first japa is complete! Congratulations!</string>
 
-    <string name="sankalpa_mantra">
-        <![CDATA[
-        <b>ಸಂಕಲ್ಪ :</b>
 
-        ಶ್ರೀಗುರುಭೋ ನಮಃ ಪರಮ ಗುರುಭೋ ನಮಃ ಶ್ರೀಮದಾನಂದತೀರ್ಥ ಭಗವತ್ಪಾದಾಚಾರ್ಯ ಗುರುಭೋನಮಃ
+    <string name="sankalpa_mantra"><![CDATA[
+<b>ಸಂಕಲ್ಪ :</b><br><br>
 
-        <b>ಅಥ ಆಚಮನಮ್ :</b>
+ಶ್ರೀಗುರುಭ್ಯೋ ನಮಃ ಪರಮಗುರುಭ್ಯೋ ನಮಃ ಶ್ರೀಮದಾನಂದತೀರ್ಥ ಭಗವತ್ಪಾದಾಚಾರ್ಯ ಗುರುಭ್ಯೋ ನಮಃ
+<br><br>
 
-        1) ಓಂ ಕೇಶವಾಯ ಸ್ವಾಹಾ
+<b>ಅಥ ಆಚಮನಮ್ :</b><br><br>
 
-        2) ಓಂ ನಾರಾಯಣಾಯ ಸ್ವಾಹಾ,
+1. ಓಂ ಕೇಶವಾಯ ಸ್ವಾಹಾ<br>
+2. ಓಂ ನಾರಾಯಣಾಯ ಸ್ವಾಹಾ<br>
+3. ಓಂ ಮಾಧವಾಯ ಸ್ವಾಹಾ<br>
+4. ಓಂ ಗೋವಿಂದಾಯ ನಮಃ<br>
+5. ಓಂ ವಿಷ್ಣವೇ ನಮಃ<br>
+6. ಓಂ ಮಧೂಸೂದನಾಯ ನಮಃ<br>
+7. ಓಂ ತ್ರಿವಿಕ್ರಮಾಯ ನಮಃ<br>
+8. ಓಂ ವಾಮನಾಯ ನಮಃ<br>
+9. ಓಂ ಶ್ರೀಧರಾಯ ನಮಃ<br>
+10. ಓಂ ಹೃಷೀಕೇಶಾಯ ನಮಃ<br>
+11. ಓಂ ಪದ್ಮನಾಭಾಯ ನಮಃ<br>
+12. ಓಂ ದಾಮೋದರಾಯ ನಮಃ<br>
+13. ಓಂ ಸಂಕರ್ಷಣಾಯ ನಮಃ<br>
+14. ಓಂ ವಾಸುದೇವಾಯ ನಮಃ<br>
+15. ಓಂ ಪ್ರದ್ಯುಮ್ನಾಯ ನಮಃ<br>
+16. ಓಂ ಅನಿರುದ್ಧಾಯ ನಮಃ<br>
+17. ಓಂ ಪುರುಷೋತ್ತಮಾಯ ನಮಃ<br>
+18. ಓಂ ಅಧೋಕ್ಷಜಾಯ ನಮಃ<br>
+19. ಓಂ ನಾರಸಿಂಹಾಯ ನಮಃ<br>
+20. ಓಂ ಅಚ್ಯುತಾಯ ನಮಃ<br>
+21. ಓಂ ಜನಾರ್ದನಾಯ ನಮಃ<br>
+22. ಓಂ ಉಪೇಂದ್ರಾಯ ನಮಃ<br>
+23. ಓಂ ಹರಯೇ ನಮಃ<br>
+24. ಓಂ ಶ್ರೀ ಕೃಷ್ಣಾಯ ನಮಃ
+<br><br>
 
-        3) ಓಂ ಮಾಧವಾಯ ಸ್ವಾಹಾ
+<b>ಪ್ರಾಣಾಯಾಮಃ :</b><br><br>
 
-        4) ಓಂ ಗೋವಿಂದಾಯ ನಮಃ,
+ಪ್ರಣವಸ್ಯ ಪರಬ್ರಹ್ಮ ಋಷಿಃ ।<br>
+ಪರಮಾತ್ಮಾ ದೇವತಾ ।<br>
+ದೈವೀ ಗಾಯತ್ರೀ ಛಂದಃ ।<br>
+ಪ್ರಾಣಾಯಾಮೇ ವಿನಿಯೋಗಃ ॥<br><br>
 
-        5) ಓಂ ವಿಷ್ಣವೇ ನಮಃ
+ಓಂ ಭೂಃ । ಓಂ ಭುವಃ । ಓಂ ಸ್ವಃ । ಓಂ ಮಹಃ । ಓಂ ಜನಃ । ಓಂ ತಪಃ । ಓಂ ಸತ್ಯಮ್ ।<br>
+ಓಂ ತತ್ಸವಿತುರ್ವರೇಣ್ಯಂ ಭರ್ಗೋ ದೇವಸ್ಯ ಧೀಮಹಿ ।<br>
+ಧಿಯೋ ಯೋ ನಃ ಪ್ರಚೋದಯಾತ್ ॥<br>
+ಓಂ ಆಪೋಜ್ಯೋತೀ ರಸೋ\'ಮೃತಂ ಬ್ರಹ್ಮ ಭೂರ್ಭುವಸ್ಸುವರೋಮ್॥
+<br><br>
 
-        6) ಓಂ ಮಧೂಸೂದನಾಯ ನಮಃ,
+<b>ಅಥ ಸಂಕಲ್ಪಃ :</b><br><br>
 
-        7) ಓಂ ತ್ರಿವಿಕ್ರಮಾಯ ನಮಃ
+ಶ್ರೀಗೋವಿಂದ ಗೋವಿಂದ ಶ್ರೀಮದ್ಭಗವತೋ ಮಹಾಪುರುಷಸ್ಯ ಶ್ರೀವಿಷ್ಣೋರಾಜ್ಞಯಾ ಪ್ರವರ್ತಮಾನಸ್ಯ ಆದ್ಯಬ್ರಹ್ಮಣಃ ದ್ವಿತೀಯಪರಾರ್ಧೇ ಶ್ರೀಶ್ವೇತವರಾಹಕಲ್ಪೇ ವೈವಸ್ವತಮನ್ವಂತರೇ ಕಲಿಯುಗೇ ಪ್ರಥಮಚರಣೇ ಭರತವರ್ಷೇ ಭರತಖಂಡೇ ಜಂಬೂದ್ವೀಪೇ ದಂಡಕಾರಣ್ಯ ದೇಶೇ ಗೋದಾವರ್ಯಾಃ ದಕ್ಷಿಣೇ ತೀರೇ ಶಾಲಿವಾಹನಶಕೇ ಬೌದ್ಧಾವತಾರೇ ರಾಮಕ್ಷೇತ್ರೇ ಅಸ್ಮಿನ್ ವರ್ತಮಾನೇ ಚಾಂದ್ರಮಾನೇನ .... ನಾಮಸಂವತ್ಸರೇ .... ಆಯನೇ .... ಋತೌ .... ಮಾಸೇ .... ಪಕ್ಷೇ .... ತಿಥೌ .... ವಾಸರೇ .... ನಕ್ಷತ್ರೇ ಶುಭಯೋಗೇ ಶುಭಕರಣೇ ಏವಂಗುಣ ವಿಶೇಷಣ ವಿಶಿಷ್ಟಾಯಾಂ ಶುಭತಿಥೌ ಮಮ ಆತ್ಮನಃ ಸಕಲ ಶ್ರುತಿ-ಸ್ಮೃತಿ-ಪುರಾಣೋಕ್ತ ಫಲಪ್ರಾಪ್ತ್ಯರ್ಥಂ ಅಸ್ಮಾಕಂ ಸರ್ವೇಷಾಂ ಸಹಕುಟುಂಬಾನಾಂ ಕ್ಷೇಮ-ಸ್ಥೈರ್ಯ-ವಿಜಯ-ಆಯುಃ-ಆರೋಗ್ಯ-ಐಶ್ವರ್ಯಾಭಿವೃದ್ಧಿ-ಅರ್ಥಂ ವಿಶೇಷತಃ ಜ್ಞಾನ-ಭಕ್ತಿ-ವೈರಾಗ್ಯಾದಿ ಸಿದ್ಧ್ಯರ್ಥಂ ಭಾರತೀರಮಣ ಮುಖ್ಯಪ್ರಾಣಾಂತರ್ಗತ ಶ್ರೀಸೀತಾಪತಿ ಶ್ರೀಮನ್ಮೂಲರಾಮಚಂದ್ರ ಪ್ರೇರಣಯಾ ಶ್ರೀಸೀತಾಪತಿ ಶ್ರೀಮನ್ಮೂಲರಾಮಚಂದ್ರ ಪ್ರೀತ್ಯರ್ಥಂ .......... ಕರಿಷ್ಯೇ ।
+]]></string>
 
-        8) ಓಂ ವಾಮನಾಯ ನಮಃ,
-
-        9) ಓಂ ಶ್ರೀಧರಾಯ ನಮಃ
-
-        10) ಓಂ ಹೃಷೀಕೇಶಾಯ ನಮಃ
-
-        11) ಓಂ ಪದ್ಮನಾಭಾಯ ನಮಃ
-
-        12) ಓಂ ದಾಮೋದರಾಯ ನಮಃ
-
-        13) ಓಂ ಸಂಕರ್ಷಣಾಯ ನಮಃ
-
-        14) ಓಂ ವಾಸುದೇವಾಯ ನಮಃ
-
-        15) ಓಂ ಪ್ರದ್ಯುಮ್ನಾಯ ನಮಃ
-
-        16) ಓಂ ಅನಿರುದ್ಧಾಯ ನಮಃ
-
-        17) ಓಂ ಪುರುಷೋತ್ತಮಾಯ ನಮಃ
-
-        18) ಓಂ ಅಧೋಕ್ಷಜಾಯ ನಮಃ
-
-        19) ಓಂ ನಾರಸಿಂಹಾಯ ನಮಃ
-
-        20) ಓಂ ಅಚ್ಯುತಾಯ ನಮಃ
-
-        21) ಓಂ ಜನಾರ್ದನಾಯ ನಮಃ
-
-        22) ಓಂ ಉಪೇಂದ್ರಾಯ ನಮಃ
-
-        23) ಓಂ ಹರಯೇ ನಮಃ
-
-        24) ಓಂ ಶ್ರೀ ಕೃಷ್ಣಾಯ ನಮಃ
-
-        <b>ಪ್ರಾಣಾಯಾಮ :-</b>
-
-        ಪ್ರಣವಸ್ಯ ಪರಬ್ರಹ್ಮ ಋಷಿಃ | ಪರಮಾತ್ಮಾ ದೇವತಾ | ದೈವೀ ಗಾಯಿತ್ರೀ ಛಂಧಃ | ಪ್ರಾಣಾಯಾಮೇ ವಿನಿಯೋಗಃ ॥ ಓಂ ಭೂಃ । ಓಂ ಭುವಃ । ಓಂ ಸ್ವಃ | ಓಂ ಮಹಃ । ಓಂ ಜನಃ | ಓಂ ತಪಃ। ಓಂ ಸತ್ಯಂ | ಓಂ ತತ್ಸವಿತುರ್ವರೇಣ್ಯಂ ಭರ್ಗೋ ದೇವಸ್ಯ ಧೀಮಹಿ | ಧೀಯೋ ಯೋ ನಃ ಪ್ರಚೋದಯಾತ್ || ಓಂ ಆಪೋಜ್ಯೋತಿ ರಸೋsಮೃತಂ ಬ್ರಹ್ಮ ಭುರ್ಭುವಸ್ವರೋಮ್ ॥
-
-        <b>ಅಥ ಸಂಕಲ್ಪ :-</b>
-
-        ಶ್ರೀಗೋವಿಂದಗೋವಿಂದ ಶ್ರೀಮದ್ಭಗವತೋ ಮಹಾಪುರುಷಸ್ಯ ಶ್ರೀವಿಷ್ಟೋರಾಜ್ಞಯಾ ಪ್ರವರ್ತಮಾನಸ್ಯ ಆದ್ಯಬ್ರಹ್ಮಣಃ ದ್ವಿತೀಯಪರಾರ್ಧೆ ಶ್ರೀಶ್ವೇತವರಾಹಕಲೇ ವೈವಸ್ವತಮನ್ವಂತರೇ ಕಲಿಯುಗೇ ಪ್ರಥಮಚರಣೇ ಭರತವರ್ಷೇ ಭರತಖಂಡೇ ಜಂಬೂದ್ವೀಪೇ ದಂಡಕಾರಣ್ಯ ದೇಶೇ ಗೋದಾವರ್ಯಾಃ ದಕ್ಷಿಣೇ ತೀರೇ ಶಾಲಿವಾಹನಶಕೇ ಬೌದ್ಧಾವತಾರೇ ರಾಮಕ್ಷೇತ್ರೇ ಅಸ್ಮಿನ್ ವರ್ತಮಾನೇ ಚಾಂದ್ರಮಾನೇ.... ನಾಮಸಂವತ್ಸರೇ....ಆಯನೇ ....ಋತೌ ....ಮಾಸೇ ....ಪಕ್ಷೇ....ತಿಥ್‌....ವಾಸರೇ...ನಕ್ಷತೇ ಶುಭಯೋಗೇ ಶುಭಕರಣೇ ಏವಂಗುಣ ವಿಶೇಷಣ ವಿಶಿಷ್ಟಾಯಾಂ ಶುಭತಿಥ್ ಮಮ ಆತ್ಮನಃ ಸಕಲಶ್ರುತಿ-ಸ್ಮೃತಿಪುರಾಣೋಕ್ತ ಫಲಪ್ರಾಪ್ತರ್ಥಂ ಅಸ್ಮಾಕಂ ಸರ್ವೇಷಾಂ ಸಹಕುಟುಂಬಾನಾಂ ಕ್ಷೇಮ-ಸ್ಥೆರ್ಯ-ವಿಜಯ ಆಯುಃ-ಆರೋಗ್ಯ-ಐಶ್ವರ್ಯಾಭಿವೃದ್ಧರ್ಥಂ ವಿಶೇಷತಃ ಜ್ಞಾನ-ಭಕ್ತಿ-ವೈರಾಗ್ಯಾದಿ ಸಿದ್ಧರ್ಥಂ ಭಾರತೀರಮಣ ಮುಖ್ಯಪ್ರಾಣಾಂತರ್ಗತ ಶ್ರೀಸೀತಾಪತಿ ಶ್ರೀಮನ್ಮೂಲರಾಮಚಂದ್ರ ಪ್ರೇರಣಯಾ ಶ್ರೀಸೀತಾಪತಿ ಶ್ರೀಮನ್ಮೂಲರಾಮಚಂದ್ರ ಪ್ರೀತ್ಯರ್ಥಂ .......... ಕರಿಷ್ಟೇ |
-        ]]>
-    </string>
 <!--    <string name="sankalpa_mantra"><![CDATA[
     <b>Sankalpa:</b>
 
@@ -353,7 +341,7 @@
 
     <string name="language_settings">Language Settings</string>
     <string name="app_version_format">Version %1$s</string>
-    <string name="developer_name">by GYS</string>
+    <string name="developer_name">Designed &amp; Developed by GYS</string>
     <string name="add_japa">Add Japa</string>
     <string name="completed_with_check">Completed ✓</string>
     <string name="tap_to_restart_or_view_history">Tap to restart or view history</string>
@@ -377,6 +365,7 @@
     <string name="manage_quick_menu">Third section (Quick menu)</string>
     <string name="manage_side_menu">Side menu</string>
     <string name="manage_feeds">Feeds</string>
+    <string name="manage_events">Upcoming events</string>
     <string name="manage_popup">Popup banner</string>
     <string name="manage_push">Push queue</string>
     <string name="manage_force_update">Force update</string>
@@ -396,7 +385,28 @@
     <string name="role_superadmin">Super Admin</string>
     <string name="push_title">Title</string>
     <string name="push_message">Message</string>
-    <string name="push_queued">Saved to push_queue + inbox. Send from Firebase Console Messaging.</string>
+    <string name="push_notifytype">notifytype (e.g. update)</string>
+    <string name="push_notifyid">notifyid (blank = auto)</string>
+    <string name="push_imagepath">imagepath (URL)</string>
+    <string name="push_code">code (e.g. adminconfig)</string>
+    <string name="push_type">type (image or text)</string>
+    <string name="push_enqueue">Enqueue push</string>
+    <string name="push_required_fields">Title and message are required</string>
+    <string name="push_select_user">Target user (Firebase Auth UID)</string>
+    <string name="push_select_user_hint">Select a user…</string>
+    <string name="push_select_user_required">Please select a target user</string>
+    <string name="push_no_users">No users found under RTDB users/. Create users in Admin → Manage users first.</string>
+    <string name="push_when">When to send</string>
+    <string name="push_send_now">Send now</string>
+    <string name="push_schedule_later">Schedule for later</string>
+    <string name="push_pick_datetime">Pick date &amp; time</string>
+    <string name="push_schedule_not_set">No date/time selected</string>
+    <string name="push_schedule_at">Scheduled: %1$s</string>
+    <string name="push_schedule_required">Pick a future date and time</string>
+    <string name="push_schedule_future">Please choose a future date and time</string>
+    <string name="push_queued">Saved to push_queue (+ inbox if target user set). Copy fields to Firebase Console Messaging, or drain push_queue with a Cloud Function.</string>
+    <string name="push_queued_now">Queued as pending (+ inbox). Send via Console or Cloud Function.</string>
+    <string name="push_queued_scheduled">Scheduled for %1$s (status=scheduled). A Cloud Function should send at that time.</string>
     <string name="admin_saved">Saved</string>
     <string name="admin_only">Admin access required</string>
     <string name="add_item">Add item</string>
@@ -423,18 +433,18 @@
     <string name="skip_text">Skip ></string>
     <string name="cd_close">Close</string>
     <string name="start_japa_phone_title">Start Japa</string>
-    <string name="start_japa_phone_hint">Enter mobile number to continue. This dialog stays open until you submit.</string>
+    <string name="start_japa_phone_hint"><![CDATA[Please enter your mobile number to start Japa. Once submitted, your Japa activity will be tracked automatically, and your total Japa count will be updated.<br><br> This popup will remain open until you submit your number.. <br><br> ಜಪವನ್ನು ಪ್ರಾರಂಭಿಸಲು ದಯವಿಟ್ಟು ನಿಮ್ಮ ಮೊಬೈಲ್ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ. ನೀವು ಸಂಖ್ಯೆಯನ್ನು ಸಲ್ಲಿಸಿದ ನಂತರ, ನಿಮ್ಮ ಜಪದ ಚಟುವಟಿಕೆಯನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ದಾಖಲಿಸಲಾಗುತ್ತದೆ ಮತ್ತು ನಿಮ್ಮ ಒಟ್ಟು ಜಪದ ಸಂಖ್ಯೆಯನ್ನು ನವೀಕರಿಸಲಾಗುತ್ತದೆ. <br><br> ಈ ಪಾಪ್‌ಅಪ್‌ನ್ನು ನೀವು ನಿಮ್ಮ ಸಂಖ್ಯೆಯನ್ನು ಸಲ್ಲಿಸುವವರೆಗೆ ಮುಚ್ಚಲಾಗುವುದಿಲ್ಲ.]]></string>
     <string name="continue_label">Continue</string>
     <string name="submit">Submit</string>
     <string name="force_japa_submit_title">Confirm Japa submission</string>
     <string name="japa_count_label">Japa count: %1$d</string>
-    <string name="force_japa_success_message">Thank you for submitting Japa through GYS!</string>
+    <string name="force_japa_success_message">Thank you for submitting Japa through GYS APP!</string>
     <string name="update_now">Update</string>
     <string name="update_later">Later</string>
 
 
     <string name="title_add_japa">Create Japa Target</string>
-    <string name="hint_mantra">Mantra / Chaint Text</string>
+    <string name="hint_mantra">Mantra Chanting Text</string>
     <string name="default_target_count">1008</string>
     <string name="action_save">Save Japa</string>
     <string name="cd_gayatri_banner">Gayatri Mantra Banner</string>
@@ -459,4 +469,7 @@
 
     <string name="title_change_increment">Change Counter Increment</string>
     <string name="default_increment_value">10</string>
+
+        <string name="inbox_empty_title">No Notifications Yet</string>
+        <string name="inbox_empty_subtitle">When you receive announcements or updates, they will appear here.</string>
 </resources>

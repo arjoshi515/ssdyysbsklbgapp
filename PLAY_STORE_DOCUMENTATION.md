@@ -5,6 +5,8 @@
 **Orientation:** Portrait only  
 **Last updated:** July 2026
 
+**End-user journey & how-to guide:** [docs/USER_GUIDE.md](docs/USER_GUIDE.md)
+
 ---
 
 ## 1. App summary (how it works)

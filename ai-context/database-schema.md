@@ -101,7 +101,7 @@ Path: `notifications/{userid}/List/{id}`
 | `transdate` | Display timestamp string |
 | `deeplinkurl`, `linktype` | Navigation on tap |
 
-Also: `users/{userid}/fcmToken`; admin jobs `push_queue/{autoId}` (`status: pending`). See `docs/PUSH_NOTIFICATIONS.md`.
+Also: `users/{userid}/fcmToken`; Super Admin jobs `push_queue/{autoId}` (`notifytype`, `notifyid`, `imagepath`, `linkurl`, `linktype`, `code`, `type`, `title`, `message`, `targetUserId`, `fcmToken`, `status: pending|scheduled`, `scheduledAt`, `scheduledAtMillis`). Target UIDs = RTDB `users/` keys from Auth. See `docs/PUSH_NOTIFICATIONS.md`.
 
 ### LanguageManager plain SharedPreferences
 
@@ -126,7 +126,7 @@ Same placement style as `app_config` (top-level nodes, not nested under `home_co
 |------|--------|---------|
 | `about_us` | `imgurl`, `desc` (HTML), `title` | `StaticPageRepository` / `ContentDetailsFragment` |
 | `privacy_policy` | same | same |
-| `upcomming_events` | `feedname`, `count`, `list[]` (FeedItem-shaped) | `ALL##REDIRECT##EvENTS##upcomming_events` → `ContentListFragment` |
+| `upcomming_events` | `feedname`, `count`, `list[]` (FeedItem-shaped) | Read: `EvENTS` deeplink; write: Admin/Super Admin CMS (`saveEvents`). Rules: admin + superadmin write. |
 
 Deeplink: `ALL##REDIRECT##Details##{nodeName}`. Additional page keys need matching RTDB nodes + `database.rules.json` read rules.
 

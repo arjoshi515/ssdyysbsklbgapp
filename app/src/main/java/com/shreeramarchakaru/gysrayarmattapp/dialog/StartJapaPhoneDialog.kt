@@ -15,6 +15,7 @@ import com.shreeramarchakaru.gysrayarmattapp.data.forcejapa.ForceStartJapaStore
 import com.shreeramarchakaru.gysrayarmattapp.databinding.DialogStartJapaPhoneBinding
 import com.shreeramarchakaru.gysrayarmattapp.ui.japatracker.ApiClient
 import com.shreeramarchakaru.gysrayarmattapp.utils.LogUtils
+import com.shreeramarchakaru.gysrayarmattapp.utils.Utils
 import org.json.JSONObject
 
 /**
@@ -57,6 +58,7 @@ class StartJapaPhoneDialog : DialogFragment() {
         if (prefPhone.isNotBlank()) {
             binding.etPhone.setText(prefPhone)
         }
+        binding.tvNote.setText(Utils.fromHtml(getString(R.string.start_japa_phone_hint)))
         binding.btnContinue.setOnClickListener { submit() }
         return binding.root
     }
@@ -78,21 +80,26 @@ class StartJapaPhoneDialog : DialogFragment() {
         }
         binding.progress.visibility = View.VISIBLE
         binding.btnContinue.isEnabled = false
-        ApiClient.search(phone, object : ApiClient.Callback {
+
+        ApiClient.searchByPhone(phone, object : ApiClient.Callback {
+
             override fun onResult(success: Boolean, data: JSONObject?, error: String?) {
+
                 if (!isAdded) return
+
                 requireActivity().runOnUiThread {
+
                     try {
+
                         binding.progress.visibility = View.GONE
                         binding.btnContinue.isEnabled = true
-                        val records = if (success && data != null) {
-                            ApiClient.parseRecords(data)
+
+                        val match = if (success && data != null) {
+                            ApiClient.parseRecord(data)
                         } else {
-                            emptyList()
+                            null
                         }
-                        val match = records.firstOrNull {
-                            it.phone.filter { c -> c.isDigit() }.endsWith(digits.takeLast(10))
-                        } ?: records.firstOrNull()
+
                         if (fromBanner) {
                             ForceStartJapaStore.save(
                                 requireContext(),
@@ -101,18 +108,33 @@ class StartJapaPhoneDialog : DialogFragment() {
                                 rawSearchJson = data?.toString().orEmpty()
                             )
                         }
+
                         SharedPref.getInstance(requireContext())
                             .addToStore(Constants.PROFILE_MOBILE, phone)
+
                         dismissAllowingStateLoss()
+
                         onContinue?.invoke()
+
                     } catch (e: Exception) {
+
                         LogUtils.logException(e)
+
                         binding.progress.visibility = View.GONE
                         binding.btnContinue.isEnabled = true
-                        Toast.makeText(requireContext(), e.message, Toast.LENGTH_LONG).show()
+
+                        Toast.makeText(
+                            requireContext(),
+                            e.message,
+                            Toast.LENGTH_LONG
+                        ).show()
+
                     }
+
                 }
+
             }
+
         })
     }
 

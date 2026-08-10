@@ -110,7 +110,8 @@ class HSVJMainActivity : BaseActivity(), BaseFragment.OnFragmentInteractionListe
         }
 
         if (intent.hasExtra("pushdata") || intent.hasExtra(Constants.PROMOTECONTENT)) {
-            onNewIntent(intent)
+            // Post so the initial Home fragment transaction is scheduled first.
+            binding.root.post { DeeplinkHandler.handle(this, intent) }
         }
     }
 
@@ -211,8 +212,10 @@ class HSVJMainActivity : BaseActivity(), BaseFragment.OnFragmentInteractionListe
     private fun loadSideMenu() {
         lifecycleScope.launch {
             val user = authRepository.getCurrentAppUser()
+            // loadHomeConfig already applies RoleGate (empty roles = all;
+            // "superadmin" only = hidden from Admin).
             val config = configRepository.loadHomeConfig(role = user.role)
-            var items = config.sideMenu.toMutableList()
+            val items = config.sideMenu.toMutableList()
             if (items.isEmpty()) {
                 items.add(
                     SideMenuItem(
@@ -224,45 +227,10 @@ class HSVJMainActivity : BaseActivity(), BaseFragment.OnFragmentInteractionListe
                     )
                 )
                 items.add(defaultAboutUsSideItem())
-            } else if (user.role != UserRole.ADMIN) {
+            } else {
                 ensureAboutUsSideItem(items)
             }
-            if (user.role == UserRole.ADMIN) {
-                items = items.filter { item ->
-                    val link = item.linkurl.uppercase()
-                    val name = item.name.uppercase()
-                    link.contains("JAPATRACKER") ||
-                        link.contains("FEED") ||
-                        name.contains("FEED") ||
-                        name.contains("UPDATE") ||
-                        name.contains("JAPA TRACKER")
-                }.toMutableList()
-                if (items.none { it.linkurl.uppercase().contains("FEED") || it.name.uppercase().contains("FEED") }) {
-                    items.add(
-                        0,
-                        SideMenuItem(
-                            name = getString(R.string.feeds),
-                            code = "FEEDS",
-                            linkurl = "ALL##REDIRECT##HOME",
-                            order = "1",
-                            linktype = "1",
-                            roles = "admin"
-                        )
-                    )
-                }
-                if (items.none { it.linkurl.uppercase().contains("JAPATRACKER") }) {
-                    items.add(
-                        SideMenuItem(
-                            name = "JAPA TRACKER",
-                            code = "SM0002",
-                            linkurl = "ALL##REDIRECT##JAPATRACKER",
-                            order = "2",
-                            linktype = "1",
-                            roles = "admin"
-                        )
-                    )
-                }
-            } else if (user.role.canManageHomeConfig()) {
+            if (user.role.canManageFeeds() || user.role.canManageHomeConfig()) {
                 val hasAdmin = items.any {
                     it.linkurl.contains("ADMIN", ignoreCase = true) ||
                         it.code.equals("ADMIN", true)
@@ -275,10 +243,24 @@ class HSVJMainActivity : BaseActivity(), BaseFragment.OnFragmentInteractionListe
                             linkurl = "ALL##REDIRECT##ADMIN",
                             order = "99",
                             linktype = "1",
-                            roles = "superadmin"
+                            roles = "admin,superadmin"
                         )
                     )
                 }
+            }
+            if (user.role.canManageJapaTracker() &&
+                items.none { it.linkurl.uppercase().contains("JAPATRACKER") }
+            ) {
+                items.add(
+                    SideMenuItem(
+                        name = "JAPA TRACKER",
+                        code = "SM0002",
+                        linkurl = "ALL##REDIRECT##JAPATRACKER",
+                        order = "2",
+                        linktype = "1",
+                        roles = "admin,superadmin"
+                    )
+                )
             }
             sideMenuAdapter.submit(items)
         }
@@ -398,7 +380,7 @@ class HSVJMainActivity : BaseActivity(), BaseFragment.OnFragmentInteractionListe
                 topbar.ivMenu.visibility = View.GONE
                 topbar.ivNotification.visibility = View.GONE
                 topbar.ivProfile.visibility = View.GONE
-                topbar.ivHistory.visibility = View.GONE
+                topbar.ivHistory.visibility = View.INVISIBLE
                 topbar.tvTitle.visibility = View.VISIBLE
                 topbar.tvTitle.text = aTitle
             }
@@ -456,7 +438,7 @@ class HSVJMainActivity : BaseActivity(), BaseFragment.OnFragmentInteractionListe
 
     override fun showLogoutPopUp() {
         showMessageDialog(
-            R.drawable.ic_gayatri_mantra,
+            android.R.drawable.ic_lock_power_off,
             getString(R.string.confirmation),
             getString(R.string.ayswtlya),
             -1,

@@ -7,6 +7,8 @@ Android package in app / `google-services.json`: `com.shreeramarchakaru.gysrayar
 
 > The agent cannot log into your Gmail or Firebase Console. Complete the steps below while signed in.
 
+End-user product guide (journeys, japa, feeds, events, inbox, privacy): [docs/USER_GUIDE.md](docs/USER_GUIDE.md)
+
 ## Checklist
 
 ### 1. Confirm Realtime Database
@@ -77,10 +79,10 @@ Inbox path is `notifications/{firebaseAuthUid}`. Push jobs land in `push_queue` 
 | Role | Can do |
 |------|--------|
 | `user` | Normal home / feeds / japa |
-| `admin` | Feeds editor |
-| `superadmin` | Users/roles, home_common, side menu, popup, push_queue, feeds |
+| `admin` | Side menu (minus `roles: superadmin` only items), feeds, upcoming events |
+| `superadmin` | Users/roles, home_common, side menu, popup, push_queue, feeds, upcoming events |
 
-Menu/feed items may include `"roles": "user,admin,superadmin"` (empty = all).
+Menu/feed items may include `"roles": "user,admin,superadmin"` (empty = all). Use `"roles": "superadmin"` for Super Admin–only side menu entries.
 
 ## App update dialog
 Optional RTDB node `app_config`:

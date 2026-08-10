@@ -303,6 +303,7 @@
     <string name="manage_quick_menu">ಮೂರನೇ ವಿಭಾಗ (ತ್ವರಿತ ಮೆನು)</string>
     <string name="manage_side_menu">ಬದಿಯ ಮೆನು</string>
     <string name="manage_feeds">ಫೀಡ್‌ಗಳು</string>
+    <string name="manage_events">ಮುಂಬರುವ ಕಾರ್ಯಕ್ರಮಗಳು</string>
     <string name="manage_popup">ಪಾಪ್‌ಅಪ್ ಬ್ಯಾನರ್</string>
     <string name="manage_push">ಪುಶ್ ಸರದಿ</string>
     <string name="manage_force_update">ಕಡ್ಡಾಯ ನವೀಕರಣ</string>
@@ -324,7 +325,28 @@
 
     <string name="push_title">ಶೀರ್ಷಿಕೆ</string>
     <string name="push_message">ಸಂದೇಶ</string>
-    <string name="push_queued">push_queue ಮತ್ತು inbox ನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ. ಕಳುಹಿಸಲು Firebase Console Messaging ಬಳಸಿ.</string>
+    <string name="push_notifytype">notifytype (ಉದಾ. update)</string>
+    <string name="push_notifyid">notifyid (ಖಾಲಿ = ಸ್ವಯಂ)</string>
+    <string name="push_imagepath">imagepath (URL)</string>
+    <string name="push_code">code (ಉದಾ. adminconfig)</string>
+    <string name="push_type">type (image ಅಥವಾ text)</string>
+    <string name="push_enqueue">ಪುಶ್ ಸರದಿಗೆ ಸೇರಿಸಿ</string>
+    <string name="push_required_fields">ಶೀರ್ಷಿಕೆ ಮತ್ತು ಸಂದೇಶ ಅಗತ್ಯ</string>
+    <string name="push_select_user">ಗುರಿ ಬಳಕೆದಾರ (Firebase Auth UID)</string>
+    <string name="push_select_user_hint">ಬಳಕೆದಾರರನ್ನು ಆಯ್ಕೆಮಾಡಿ…</string>
+    <string name="push_select_user_required">ದಯವಿಟ್ಟು ಗುರಿ ಬಳಕೆದಾರರನ್ನು ಆಯ್ಕೆಮಾಡಿ</string>
+    <string name="push_no_users">RTDB users/ ನಲ್ಲಿ ಬಳಕೆದಾರರಿಲ್ಲ. ಮೊದಲು Admin → Manage users ನಲ್ಲಿ ರಚಿಸಿ.</string>
+    <string name="push_when">ಯಾವಾಗ ಕಳುಹಿಸುವುದು</string>
+    <string name="push_send_now">ಈಗ ಕಳುಹಿಸಿ</string>
+    <string name="push_schedule_later">ನಂತರಕ್ಕೆ ನಿಗದಿಪಡಿಸಿ</string>
+    <string name="push_pick_datetime">ದಿನಾಂಕ ಮತ್ತು ಸಮಯ ಆಯ್ಕೆಮಾಡಿ</string>
+    <string name="push_schedule_not_set">ದಿನಾಂಕ/ಸಮಯ ಆಯ್ಕೆಯಾಗಿಲ್ಲ</string>
+    <string name="push_schedule_at">ನಿಗದಿ: %1$s</string>
+    <string name="push_schedule_required">ಭವಿಷ್ಯದ ದಿನಾಂಕ ಮತ್ತು ಸಮಯ ಆಯ್ಕೆಮಾಡಿ</string>
+    <string name="push_schedule_future">ದಯವಿಟ್ಟು ಭವಿಷ್ಯದ ದಿನಾಂಕ ಮತ್ತು ಸಮಯ ಆಯ್ಕೆಮಾಡಿ</string>
+    <string name="push_queued">push_queue ನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ (ಗುರಿ ಬಳಕೆದಾರರಿದ್ದರೆ inbox ಕೂಡ). Firebase Console Messaging ಅಥವಾ Cloud Function ಮೂಲಕ ಕಳುಹಿಸಿ.</string>
+    <string name="push_queued_now">pending ಆಗಿ ಸರದಿಯಲ್ಲಿದೆ (+ inbox). Console ಅಥವಾ Cloud Function ಮೂಲಕ ಕಳುಹಿಸಿ.</string>
+    <string name="push_queued_scheduled">%1$s ಕ್ಕೆ ನಿಗದಿ (status=scheduled). Cloud Function ಆ ಸಮಯದಲ್ಲಿ ಕಳುಹಿಸಬೇಕು.</string>
 
     <string name="admin_saved">ಉಳಿಸಲಾಗಿದೆ</string>
     <string name="admin_only">ನಿರ್ವಾಹಕರಿಗೆ ಮಾತ್ರ ಪ್ರವೇಶ</string>

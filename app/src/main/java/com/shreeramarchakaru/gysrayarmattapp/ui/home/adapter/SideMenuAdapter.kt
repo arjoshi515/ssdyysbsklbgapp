@@ -1,9 +1,13 @@
 package com.shreeramarchakaru.gysrayarmattapp.ui.home.adapter
 
+import android.content.res.ColorStateList
+import android.content.res.ColorStateList.*
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.shreeramarchakaru.gysrayarmattapp.R
 import com.shreeramarchakaru.gysrayarmattapp.data.models.firebase.SideMenuItem
 import com.shreeramarchakaru.gysrayarmattapp.databinding.ItemSideMenuBinding
 
@@ -32,7 +36,15 @@ class SideMenuAdapter(
         fun bind(item: SideMenuItem) {
             binding.tvName.text = item.name
             if (item.imageurl.isNotBlank()) {
-                Glide.with(binding.ivIcon).load(item.imageurl).into(binding.ivIcon)
+
+                binding.ivIcon.imageTintList = ColorStateList.valueOf(
+                    ContextCompat.getColor(binding.root.context, R.color.primary_color)
+                )
+                Glide.with(binding.ivIcon)
+                    .load(item.imageurl)
+                    .placeholder(R.mipmap.ic_launcher)
+                    .error(R.mipmap.ic_launcher)
+                    .into(binding.ivIcon)
             }
             binding.root.setOnClickListener { onClick(item) }
         }

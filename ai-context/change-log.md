@@ -1,5 +1,76 @@
 # Change Log
 
+## 2026-08-08 00:25 — User journey & user guide
+
+### Files
+- `docs/USER_GUIDE.md` (new)
+- `PLAY_STORE_DOCUMENTATION.md`, `FIREBASE_SETUP.md` (links)
+- ai-context summary / change-log
+
+### Summary
+Why: document end-user journeys for japa, banner Start Japa, feeds, events, inbox, login rationale, and privacy handling.
+
+### Impacted modules
+- docs only
+
+### Risk
+Low — documentation; no runtime change.
+
+## 2026-08-08 00:05 — Push queue user dropdown + schedule
+
+### Files
+- `AdminPushFragment.kt` (new; user Spinner from `listUsers`, Send now / Schedule + date-time)
+- `AdminSimpleFragments` (removed inline push form)
+- `AdminContentRepository.enqueuePush` (`sendNow`, `scheduledAt` / `scheduledAtMillis`)
+- strings en/hi/kn, `docs/PUSH_NOTIFICATIONS.md`
+
+### Summary
+Why: Super Admins needed Auth UIDs from RTDB users list and schedule-for-later without typing UIDs by hand.
+
+### Impacted modules
+- ui/admin push, data/firebase enqueue
+
+### Risk
+Low — queue contract additive; scheduled inbox deferred until CF send.
+
+## 2026-08-07 23:50 — Admin menu, events CMS, Super Admin push form
+
+### Files
+- `HSVJMainActivity` (Admin side menu uses RoleGate; no hard strip)
+- `UserRole` (`canManageEvents`, `canEnqueuePush`)
+- `AdminHubFragment` / `AdminListFragment.TYPE_EVENTS`
+- `AdminContentRepository` (`loadEvents`/`saveEvents`, full `enqueuePush`)
+- `AdminPushFragment` (all FCM data fields)
+- `database.rules.json` (`upcomming_events` write for admin)
+- strings en/hi/kn, `docs/PUSH_NOTIFICATIONS.md`, FIREBASE_SETUP, ai-context
+
+### Summary
+Why: Admin users were hard-limited to Feeds/Japa Tracker in the drawer; events had no CMS; push form lacked notifytype/notifyid/code/type.
+
+### Impacted modules
+- Shell side menu, ui/admin, data/firebase, RTDB rules
+
+### Risk
+Medium — role visibility + RTDB write rule for events; push still queues (no client FCM send).
+
+## 2026-08-07 23:10 — FCM tap deep-link + inbox sync
+
+### Files
+- `DeeplinkHandler` (FCM extras → JSON; tray tap upsert+read)
+- `DeepLinking`, `SplashActivity` (forward push payload)
+- `NotificationRenderer` (NEW_TASK/CLEAR_TOP; Glide fail still shows tray)
+- `HSVJMainActivity` (defer cold-start deeplink after Home schedule)
+- `docs/PUSH_NOTIFICATIONS.md`, ai-context service-flows/summary/dependency-map
+
+### Summary
+Why: tray taps often opened Splash without forwarding FCM data extras, so `ALL##REDIRECT##JAPA` never routed; background notification+data skipped inbox upsert.
+
+### Impacted modules
+- Root deep-link trampoline, Splash, NotificationRenderer, DeeplinkHandler
+
+### Risk
+Medium — Manifest/launcher + deeplink routing; requires signed-in `userid` for inbox RTDB path.
+
 ## 2026-08-05 00:37 — Push/inbox docs + mark-read contract
 
 ### Files

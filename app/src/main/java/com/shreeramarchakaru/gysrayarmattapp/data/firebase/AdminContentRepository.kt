@@ -127,6 +127,23 @@ class AdminContentRepository(
             }
         }
 
+    suspend fun loadEvents(): List<FeedItem> = withContext(Dispatchers.IO) {
+        val snap = database.reference.child(EVENTS_PATH).child("list").get().await()
+        parseList(snap.value)
+    }
+
+    suspend fun saveEvents(feedname: String, list: List<FeedItem>) = withContext(Dispatchers.IO) {
+        database.reference.child(EVENTS_PATH).setValue(
+            mapOf(
+                "feedname" to feedname.ifBlank { "Upcoming Events" },
+                "count" to list.size,
+                "list" to toFirebaseList(list),
+                "status_code" to "0",
+                "status_desc" to "Success"
+            )
+        ).await()
+    }
+
     suspend fun loadAppUpdateConfig(): com.shreeramarchakaru.gysrayarmattapp.data.models.firebase.AppUpdateConfig =
         withContext(Dispatchers.IO) {
             val snap = database.reference.child("app_config").get().await()
@@ -169,30 +186,58 @@ class AdminContentRepository(
         ).await()
     }
 
+    /**
+     * Super Admin: enqueue FCM job at `push_queue`.
+     * - [sendNow] → `status=pending` + immediate inbox row
+     * - scheduled → `status=scheduled` + `scheduledAt` / `scheduledAtMillis` (inbox deferred for CF)
+     * Delivery still requires Console Messaging or a Cloud Function draining the queue.
+     */
     suspend fun enqueuePush(
         targetUserId: String,
         title: String,
         message: String,
         linkurl: String,
         linktype: String,
-        imagepath: String = ""
+        imagepath: String = "",
+        notifytype: String = "update",
+        notifyid: String = "",
+        code: String = "adminconfig",
+        type: String = "",
+        sendNow: Boolean = true,
+        scheduledAtMillis: Long? = null
     ) = withContext(Dispatchers.IO) {
-        val notifyId = System.currentTimeMillis().toString()
+        val notifyId = notifyid.trim().ifBlank { System.currentTimeMillis().toString() }
+        val resolvedType = type.trim().ifBlank {
+            if (imagepath.isBlank()) "text" else "image"
+        }
+        var fcmToken = ""
+        if (targetUserId.isNotBlank()) {
+            fcmToken = database.reference.child("users").child(targetUserId)
+                .child("fcmToken").get().await().getValue(String::class.java).orEmpty()
+        }
+        val scheduleMs = if (sendNow) null else scheduledAtMillis
+        val scheduleLabel = scheduleMs?.let {
+            SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ssZ", Locale.ENGLISH).format(Date(it))
+        }.orEmpty()
         val payload = mapOf(
-            "notifytype" to "update",
+            "notifytype" to notifytype.trim().ifBlank { "update" },
             "notifyid" to notifyId,
             "imagepath" to imagepath,
             "linkurl" to linkurl,
-            "linktype" to linktype,
-            "code" to "adminconfig",
-            "type" to if (imagepath.isBlank()) "text" else "image",
+            "linktype" to linktype.trim().ifBlank { "1" },
+            "code" to code.trim().ifBlank { "adminconfig" },
+            "type" to resolvedType,
             "title" to title,
             "message" to message,
             "targetUserId" to targetUserId,
-            "status" to "pending"
+            "fcmToken" to fcmToken,
+            "status" to if (sendNow) "pending" else "scheduled",
+            "scheduledAt" to scheduleLabel,
+            "scheduledAtMillis" to (scheduleMs?.toString() ?: "")
         )
         database.reference.child("push_queue").push().setValue(payload).await()
-        if (targetUserId.isNotBlank()) {
+        // Inbox only for send-now; scheduled delivery should write inbox when FCM is sent.
+        if (sendNow && targetUserId.isNotBlank()) {
             val inbox = InboxMessage(
                 id = notifyId,
                 text = message,
@@ -200,7 +245,7 @@ class AdminContentRepository(
                 transdate = SimpleDateFormat("M/d/yyyy h:mm:ss a", Locale.ENGLISH).format(Date()),
                 title = title,
                 deeplinkurl = linkurl,
-                linktype = linktype
+                linktype = linktype.trim().ifBlank { "1" }
             )
             database.reference.child("notifications").child(targetUserId)
                 .child("List").child(notifyId).setValue(toFirebaseMap(inbox)).await()
@@ -242,5 +287,9 @@ class AdminContentRepository(
             LogUtils.logException(e)
             emptyList()
         }
+    }
+
+    companion object {
+        const val EVENTS_PATH = "upcomming_events"
     }
 }

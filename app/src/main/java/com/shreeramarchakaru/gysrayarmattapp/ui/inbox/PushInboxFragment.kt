@@ -5,9 +5,12 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+import com.google.android.material.card.MaterialCardView
 import com.shreeramarchakaru.gysrayarmattapp.BaseFragment
 import com.shreeramarchakaru.gysrayarmattapp.DeeplinkHandler
 import com.shreeramarchakaru.gysrayarmattapp.R
@@ -22,6 +25,9 @@ class PushInboxFragment : BaseFragment() {
 
     private lateinit var repository: NotificationInboxRepository
     private lateinit var adapter: InboxAdapter
+    private var swipeRefreshLayout: SwipeRefreshLayout? = null
+    private var llEmptyState: View? = null
+    private var progressBar: View? = null
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -29,28 +35,53 @@ class PushInboxFragment : BaseFragment() {
         savedInstanceState: Bundle?
     ): View {
         val root = inflater.inflate(R.layout.fragment_push_inbox, container, false)
-        mListener?.onFragmentInteraction(HeaderTypes.ONLYTITLE, getString(R.string.notifications), "")
+        applyHeader()
+
         repository = NotificationInboxRepository(requireContext())
         adapter = InboxAdapter { item -> onMessageClicked(item) }
+
         val rv = root.findViewById<RecyclerView>(R.id.rvInbox)
-        rv.layoutManager = LinearLayoutManager(requireContext())
-        rv.adapter = adapter
-        loadInbox()
+        swipeRefreshLayout = root.findViewById(R.id.swipeRefreshLayout)
+        llEmptyState = root.findViewById(R.id.llEmptyState)
+        progressBar = root.findViewById(R.id.progressBar)
+
+        // Safe setup for RecyclerView
+        rv?.apply {
+            layoutManager = LinearLayoutManager(requireContext())
+            adapter = this@PushInboxFragment.adapter
+        }
+
+        swipeRefreshLayout?.setOnRefreshListener {
+            loadInbox(showLoading = false)
+        }
+
+        loadInbox(showLoading = true)
         return root
     }
 
     override fun onResume() {
         super.onResume()
+        applyHeader()
+    }
+
+    private fun applyHeader() {
         mListener?.onFragmentInteraction(HeaderTypes.ONLYTITLE, getString(R.string.notifications), "")
     }
 
-    private fun loadInbox() {
+    private fun loadInbox(showLoading: Boolean = false) {
+        if (showLoading) progressBar?.visibility = View.VISIBLE
         viewLifecycleOwner.lifecycleScope.launch {
             try {
                 val response = repository.loadInbox()
-                adapter.submit(response.List)
+                val list = response.List ?: emptyList()
+                adapter.submit(list)
+
+                llEmptyState?.visibility = if (list.isEmpty()) View.VISIBLE else View.GONE
             } catch (e: Exception) {
                 LogUtils.logException(e)
+            } finally {
+                progressBar?.visibility = View.GONE
+                swipeRefreshLayout?.isRefreshing = false
             }
         }
     }
@@ -65,7 +96,7 @@ class PushInboxFragment : BaseFragment() {
                 put("message", item.text)
             }
             DeeplinkHandler.handle(mActivity, json)
-            loadInbox()
+            loadInbox(showLoading = false)
         }
     }
 
@@ -83,32 +114,44 @@ class PushInboxFragment : BaseFragment() {
 
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH {
             val view = LayoutInflater.from(parent.context)
-                .inflate(android.R.layout.simple_list_item_2, parent, false)
+                .inflate(R.layout.item_inbox_notification, parent, false)
             return VH(view)
         }
 
-        override fun getItemCount(): Int = if (items.isEmpty()) 1 else items.size
+        override fun getItemCount(): Int = items.size
 
         override fun onBindViewHolder(holder: VH, position: Int) {
-            if (items.isEmpty()) {
-                holder.title.setText(R.string.inbox_empty_placeholder)
-                holder.subtitle.text = ""
-                holder.itemView.setOnClickListener(null)
-                return
-            }
             val item = items[position]
-            holder.title.text = item.title
-            holder.subtitle.text = buildString {
-                append(item.text)
-                if (item.transdate.isNotBlank()) append("\n").append(item.transdate)
-                append(" · ").append(if (item.status == "2") "Read" else "Unread")
+            val context = holder.itemView.context
+            val isUnread = item.status != "2"
+
+            holder.tvTitle.text = item.title
+            holder.tvMessage.text = item.text
+            holder.tvDate.text = item.transdate
+
+            if (isUnread) {
+                holder.cardContainer.setCardBackgroundColor(
+                    ContextCompat.getColor(context, R.color.primary_accent_light)
+                )
+                holder.vUnreadIndicator.visibility = View.VISIBLE
+                holder.tvTitle.setTextColor(ContextCompat.getColor(context, R.color.text_primary))
+            } else {
+                holder.cardContainer.setCardBackgroundColor(
+                    ContextCompat.getColor(context, R.color.card_background)
+                )
+                holder.vUnreadIndicator.visibility = View.GONE
+                holder.tvTitle.setTextColor(ContextCompat.getColor(context, R.color.text_secondary))
             }
+
             holder.itemView.setOnClickListener { onClick(item) }
         }
 
         class VH(view: View) : RecyclerView.ViewHolder(view) {
-            val title: TextView = view.findViewById(android.R.id.text1)
-            val subtitle: TextView = view.findViewById(android.R.id.text2)
+            val cardContainer: MaterialCardView = view.findViewById(R.id.cardContainer)
+            val tvTitle: TextView = view.findViewById(R.id.tvTitle)
+            val tvMessage: TextView = view.findViewById(R.id.tvMessage)
+            val tvDate: TextView = view.findViewById(R.id.tvDate)
+            val vUnreadIndicator: View = view.findViewById(R.id.vUnreadIndicator)
         }
     }
 }

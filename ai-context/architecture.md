@@ -38,7 +38,7 @@ No DI framework: every ViewModel builds `JapaDatabase.getDatabase(app)` + `JapaR
 - **Language (dual stores):** feature = `LanguageManager` (`language_pref` / `selected_language`, en|hi|kn); shell More = Encrypted `Constants.LANGUAGE` (en|ar, broken vs root BaseActivity). Locales: `values`, `values-hi`, `values-kn`.
 - **Security storage:** EncryptedSharedPreferences file `ooredoo_isimpel` (AES256_SIV / AES256_GCM) via `SharedPref`.
 - **Auth:** local Room `users.isLoggedIn` only.
-- **Push:** `NotificationRenderer` → `DeepLinking` (not in Manifest); shipping Main does not call `DeeplinkHandler`.
+- **Push:** `AppFirebaseMessagingService` → tray + inbox upsert; tap → `DeepLinking` or Splash → `HSVJMainActivity` → `DeeplinkHandler`.
 - **Networking:** Retrofit/OkHttp on classpath; no app API layer.
 - **Images / logging / coroutines:** Glide; `LogUtils`; `viewModelScope` + IO in repository.
 - **Resources gaps:** no `dimens.xml`; `fragment_home.xml` references external `com.okw.salesforce.controls.*` and `@dimen/_10sdp`.

@@ -98,7 +98,7 @@ class ForceStartJapaSubmitDialog : DialogFragment() {
                         ForceStartJapaStore.clear(requireContext())
                         dismissAllowingStateLoss()
                         AlertDialog.Builder(requireContext())
-                            .setTitle(R.string.congratulations)
+                            .setTitle(R.string.congratulations_banner)
                             .setMessage(R.string.force_japa_success_message)
                             .setPositiveButton(R.string.ok) { _, _ -> onDone?.invoke() }
                             .setCancelable(false)

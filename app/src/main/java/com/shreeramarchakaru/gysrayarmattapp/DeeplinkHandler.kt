@@ -7,11 +7,16 @@ import android.widget.Toast
 import androidx.lifecycle.lifecycleScope
 import com.shreeramarchakaru.gysrayarmattapp.constants.Constants
 import com.shreeramarchakaru.gysrayarmattapp.data.firebase.NotificationInboxRepository
+import com.shreeramarchakaru.gysrayarmattapp.data.models.firebase.InboxMessage
 import com.shreeramarchakaru.gysrayarmattapp.ui.content.ContentDetailsFragment
 import com.shreeramarchakaru.gysrayarmattapp.ui.content.ContentListFragment
+import com.shreeramarchakaru.gysrayarmattapp.ui.feeds.FeedDetailsFragment
 import com.shreeramarchakaru.gysrayarmattapp.utils.LogUtils
 import kotlinx.coroutines.launch
 import org.json.JSONObject
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 /**
  * Central deep-link router.
@@ -31,21 +36,50 @@ object DeeplinkHandler {
     const val TYPE_EXTERNAL = "3"
     const val TYPE_PDF = "4"
 
+    private val PUSH_EXTRA_KEYS = listOf(
+        "notifytype", "notifyid", "id", "imagepath", "linkurl", "deeplinkurl",
+        "linktype", "code", "type", "title", "message", "text"
+    )
+
+    /**
+     * Build push JSON from trampoline/`pushdata` string, or from individual FCM
+     * data extras (system tray tap when app was backgrounded).
+     */
+    fun pushPayloadFromIntent(intent: Intent): JSONObject? {
+        val raw = intent.getStringExtra("pushdata")
+            ?: intent.getStringExtra("data")
+        if (!raw.isNullOrBlank()) {
+            return try {
+                JSONObject(raw)
+            } catch (e: Exception) {
+                LogUtils.logException(e)
+                null
+            }
+        }
+        val hasAny = PUSH_EXTRA_KEYS.any { !intent.getStringExtra(it).isNullOrBlank() }
+        if (!hasAny) return null
+        return JSONObject().apply {
+            PUSH_EXTRA_KEYS.forEach { key ->
+                intent.getStringExtra(key)?.takeIf { it.isNotBlank() }?.let { put(key, it) }
+            }
+        }
+    }
+
     fun handle(activity: Activity, intent: Intent) {
         intent.getStringExtra(Constants.PROMOTECONTENT)?.let {
             processUri(activity, Uri.parse(it))
             return
         }
-        val pushData = intent.getStringExtra("pushdata") ?: return
+        val payload = pushPayloadFromIntent(intent) ?: return
         try {
-            handle(activity as BaseActivity, JSONObject(pushData))
+            handle(activity as BaseActivity, payload)
         } catch (e: Exception) {
             LogUtils.logException(e)
         }
     }
 
     fun handle(activity: BaseActivity, item: JSONObject) {
-        markInboxReadFromPush(activity, item)
+        syncInboxFromPush(activity, item)
         val linkUrl = item.optString("linkurl").ifEmpty {
             item.optString("deeplinkurl").ifEmpty { item.optString("url") }
         }
@@ -54,13 +88,38 @@ object DeeplinkHandler {
         route(activity, linkUrl, linkType, title, item)
     }
 
-    /** Tray tap / deep link with notifyid → mark inbox row status=2. */
-    private fun markInboxReadFromPush(activity: BaseActivity, item: JSONObject) {
+    /**
+     * Tray / cold-start tap: upsert inbox row (covers background notification+data
+     * where [AppFirebaseMessagingService] never ran) and mark status=2.
+     */
+    private fun syncInboxFromPush(activity: BaseActivity, item: JSONObject) {
         val id = item.optString("notifyid").ifBlank { item.optString("id") }
         if (id.isBlank()) return
+        val title = item.optString("title")
+        val text = item.optString("message").ifBlank { item.optString("text") }
+        val linkUrl = item.optString("linkurl").ifEmpty { item.optString("deeplinkurl") }
+        val linkType = item.optString("linktype", TYPE_IN_APP)
         activity.lifecycleScope.launch {
             try {
-                NotificationInboxRepository(activity).markRead(id, status = "2")
+                val repo = NotificationInboxRepository(activity)
+                if (title.isNotBlank() || text.isNotBlank() || linkUrl.isNotBlank()) {
+                    repo.upsertFromPush(
+                        InboxMessage(
+                            id = id,
+                            text = text,
+                            status = "2",
+                            transdate = SimpleDateFormat(
+                                "M/d/yyyy h:mm:ss a",
+                                Locale.ENGLISH
+                            ).format(Date()),
+                            title = title,
+                            deeplinkurl = linkUrl,
+                            linktype = linkType
+                        )
+                    )
+                } else {
+                    repo.markRead(id, status = "2")
+                }
             } catch (e: Exception) {
                 LogUtils.logException(e)
             }
@@ -110,6 +169,11 @@ object DeeplinkHandler {
             "FEEDDETAILS" -> {
                 // Feed details already opened as bottom sheet from Home; keep for push payloads
                 main.switchFragment(HomeFragment(), addToBackStack = true)
+            }
+            "NOTIFICATIONDETAILS" -> {
+                LogUtils.logE("","item : $item" )
+                item?.let { main.switchFragment(FeedDetailsFragment.newInstance(it)) }
+
             }
             "DETAILS" -> {
                 val pageKey = parts.getOrElse(3) { "" }.trim()

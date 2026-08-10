@@ -38,6 +38,17 @@ object ApiClient {
         execute(request, callback)
     }
 
+    fun searchByPhone(phone: String, callback: Callback) {
+        val encoded = URLEncoder.encode(phone, "UTF-8")
+        val url = "$BASE_URL?action=findMobile&phone=$encoded"
+
+        val request = Request.Builder()
+            .url(url)
+            .get()
+            .build()
+
+        execute(request, callback)
+    }
     fun insert(json: JSONObject, callback: Callback) {
         val body = json.toString().toRequestBody(JSON_MEDIA_TYPE)
         val request = Request.Builder().url(BASE_URL).post(body).build()
@@ -95,5 +106,24 @@ object ApiClient {
             )
         }
         return list
+    }
+    fun parseRecord(json: JSONObject): Record? {
+
+        if (!json.optBoolean("success", false)) {
+            return null
+        }
+
+        val obj = json.optJSONObject("data") ?: return null
+
+        return Record(
+            rowNumber = obj.optInt("rowNumber", 0),
+            date = obj.optString("Date", ""),
+            slotNumber = obj.optString("Slot Number", ""),
+            name = obj.optString("Name", ""),
+            phone = obj.optString("Phone number", ""),
+            age = obj.optString("Age", ""),
+            slotTime = obj.optString("Slot Time", ""),
+            japaCount = obj.optInt("JapaCount", 0)
+        )
     }
 }

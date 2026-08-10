@@ -27,7 +27,10 @@ enum class UserRole(val claimValue: String) {
     fun canManageRoles(): Boolean = this == SUPERADMIN
     fun canManageHomeConfig(): Boolean = this == SUPERADMIN
     fun canManageFeeds(): Boolean = this == SUPERADMIN || this == ADMIN
+    /** Upcoming events CMS — Admin + Super Admin. */
+    fun canManageEvents(): Boolean = this == SUPERADMIN || this == ADMIN
     fun canManageJapaTracker(): Boolean = this == SUPERADMIN || this == ADMIN
+    fun canEnqueuePush(): Boolean = this == SUPERADMIN
     fun canInteractWithFeeds(): Boolean = this == SUPERADMIN || this == ADMIN || this == USER
     fun canViewFeeds(): Boolean = true
 }

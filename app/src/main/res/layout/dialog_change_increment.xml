@@ -10,7 +10,7 @@
         android:padding="@dimen/padding_medium">
 
         <!-- Dialog Title Header -->
-        <TextView
+<!--        <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/title_change_increment"
@@ -18,14 +18,14 @@
             android:textSize="@dimen/text_size_large_title"
             android:textStyle="bold" />
 
-        <!-- Instruction Subtitle -->
+        &lt;!&ndash; Instruction Subtitle &ndash;&gt;
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/margin_tiny"
             android:text="@string/increment_instruction"
             android:textColor="@color/text_secondary"
-            android:textSize="@dimen/text_size_medium" />
+            android:textSize="@dimen/text_size_medium" />-->
 
         <!-- Input Field -->
         <com.google.android.material.textfield.TextInputLayout
@@ -62,7 +62,7 @@
             android:textColor="@color/text_hint"
             android:textSize="@dimen/text_size_small" />
 
-        <!-- Save Button -->
+<!--        &lt;!&ndash; Save Button &ndash;&gt;
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSaveIncrement"
             android:layout_width="match_parent"
@@ -73,7 +73,7 @@
             android:textSize="@dimen/text_size_button"
             android:textStyle="bold"
             app:backgroundTint="@color/primary_accent"
-            app:cornerRadius="@dimen/button_corner_radius" />
+            app:cornerRadius="@dimen/button_corner_radius" />-->
 
     </LinearLayout>
 </layout>

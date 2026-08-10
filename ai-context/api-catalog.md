@@ -68,7 +68,8 @@ None. When added, document: method, path, caller, request/response models under 
 | Mark read | `NotificationInboxRepository.markRead` | `List/{id}/status` = `"2"` | `MarkReadResponse` |
 | Upsert from push | `upsertFromPush` | same List path; keeps status if already `"2"` | Unit |
 | Token sync | `FcmTokenStore.syncToRealtimeDb` | `users/{userid}/fcmToken` | Unit |
-| Enqueue (admin) | `AdminContentRepository.enqueuePush` | `push_queue` + inbox row | Unit |
+| Enqueue (superadmin) | `AdminContentRepository.enqueuePush` | `push_queue` (+ `fcmToken`) + inbox row | Unit |
+| Load/save events | `loadEvents` / `saveEvents` | `upcomming_events` | `List<FeedItem>` / Unit |
 
 Docs: `docs/PUSH_NOTIFICATIONS.md`.
 
@@ -78,6 +79,7 @@ Docs: `docs/PUSH_NOTIFICATIONS.md`.
 |-----------|-------------------|------|--------|
 | Load page by key | `StaticPageRepository.loadPage(pageKey)` | top-level `{pageKey}` (e.g. `about_us`) | `StaticPageContent?` (`imgurl`, `desc`, `title`) |
 | Load list page by key | `StaticPageRepository.loadListPage(pageKey)` | top-level `{pageKey}` (e.g. `upcomming_events`) | `FeedListResponse` (empty on miss) |
+| Admin events CMS | `AdminListFragment.TYPE_EVENTS` | same `upcomming_events` via `saveEvents` | — |
 
 Caller: `ContentDetailsFragment` via `ALL##REDIRECT##Details##{pageKey}`; `ContentListFragment` via `ALL##REDIRECT##EvENTS##{pageKey}`.
 

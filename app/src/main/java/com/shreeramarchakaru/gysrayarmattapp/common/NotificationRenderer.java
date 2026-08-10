@@ -194,11 +194,15 @@ public class NotificationRenderer {
     private PendingIntent createContentIntent(JSONObject jsonObject) {
 
         Intent openUI = new Intent(mContext, DeepLinking.class);
-        openUI.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        openUI.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK
+                | Intent.FLAG_ACTIVITY_CLEAR_TOP
+                | Intent.FLAG_ACTIVITY_SINGLE_TOP);
         openUI.putExtra("data", jsonObject.toString());
+        openUI.putExtra("pushdata", jsonObject.toString());
 
-        return PendingIntent.getActivity(mContext, getCustomSystemTime(), openUI,
-                PendingIntent.FLAG_CANCEL_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        int requestCode = getCustomSystemTime();
+        return PendingIntent.getActivity(mContext, requestCode, openUI,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
     private void fetchBitmapFromGlide(final String bitmapUrl, String message,
@@ -210,19 +214,12 @@ public class NotificationRenderer {
                     .into(new CustomTarget<Bitmap>() {
                         @Override
                         public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
-                            Notification notification = builder.build();
-                            notification.flags = Notification.FLAG_AUTO_CANCEL;
-                            if (ActivityCompat.checkSelfPermission(mContext, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
-                                // TODO: Consider calling
-                                //    ActivityCompat#requestPermissions
-                                // here to request the missing permissions, and then overriding
-                                //   public void onRequestPermissionsResult(int requestCode, String[] permissions,
-                                //                                          int[] grantResults)
-                                // to handle the case where the user grants the permission. See the documentation
-                                // for ActivityCompat#requestPermissions for more details.
-                                return;
-                            }
-                            mNotificationManager.notify(getCustomSystemTime(), notification);
+                            postCompatNotification(builder);
+                        }
+
+                        @Override
+                        public void onLoadFailed(@Nullable Drawable errorDrawable) {
+                            postCompatNotification(builder);
                         }
 
                         @Override
@@ -231,6 +228,7 @@ public class NotificationRenderer {
                     });
         } catch (Exception e) {
             LogUtils.INSTANCE.logException(e);
+            postCompatNotification(builder);
         }
     }
 
@@ -247,26 +245,51 @@ public class NotificationRenderer {
                             bigPictureStyle.bigPicture(resource);
                             bigPictureStyle.setSummaryText(message);
                             builder.setStyle(bigPictureStyle);
+                            postPlatformNotification(builder);
+                        }
 
-                            Notification notification = builder.build();
-                            notification.flags = Notification.FLAG_AUTO_CANCEL;
-                            if (ActivityCompat.checkSelfPermission(mContext, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
-                                // TODO: Consider calling
-                                //    ActivityCompat#requestPermissions
-                                // here to request the missing permissions, and then overriding
-                                //   public void onRequestPermissionsResult(int requestCode, String[] permissions,
-                                //                                          int[] grantResults)
-                                // to handle the case where the user grants the permission. See the documentation
-                                // for ActivityCompat#requestPermissions for more details.
-                                return;
-                            }
-                            mNotificationManager.notify(getCustomSystemTime(), notification);
+                        @Override
+                        public void onLoadFailed(@Nullable Drawable errorDrawable) {
+                            postPlatformNotification(builder);
                         }
 
                         @Override
                         public void onLoadCleared(@Nullable Drawable placeholder) {
                         }
                     });
+        } catch (Exception e) {
+            LogUtils.INSTANCE.logException(e);
+            postPlatformNotification(builder);
+        }
+    }
+
+    private void postCompatNotification(NotificationCompat.Builder builder) {
+        try {
+            Notification notification = builder.build();
+            notification.flags = Notification.FLAG_AUTO_CANCEL;
+            if (ActivityCompat.checkSelfPermission(mContext, Manifest.permission.POST_NOTIFICATIONS)
+                    != PackageManager.PERMISSION_GRANTED) {
+                return;
+            }
+            mNotificationManager.notify(getCustomSystemTime(), notification);
+        } catch (Exception e) {
+            LogUtils.INSTANCE.logException(e);
+        }
+    }
+
+    private void postPlatformNotification(Notification.Builder builder) {
+        try {
+            Notification notification = builder.build();
+            notification.flags = Notification.FLAG_AUTO_CANCEL;
+            if (ActivityCompat.checkSelfPermission(mContext, Manifest.permission.POST_NOTIFICATIONS)
+                    != PackageManager.PERMISSION_GRANTED) {
+                return;
+            }
+            NotificationManager notificationManager = (NotificationManager)
+                    mContext.getApplicationContext().getSystemService(Context.NOTIFICATION_SERVICE);
+            if (notificationManager != null) {
+                notificationManager.notify(getCustomSystemTime(), notification);
+            }
         } catch (Exception e) {
             LogUtils.INSTANCE.logException(e);
         }

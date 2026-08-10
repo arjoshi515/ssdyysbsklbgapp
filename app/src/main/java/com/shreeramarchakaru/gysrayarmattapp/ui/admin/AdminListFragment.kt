@@ -32,6 +32,7 @@ class AdminListFragment : BaseFragment() {
         const val TYPE_QUICK = "quick"
         const val TYPE_SIDE = "side"
         const val TYPE_FEEDS = "feeds"
+        const val TYPE_EVENTS = "events"
         private const val ARG_TYPE = "type"
 
         fun newInstance(type: String) = AdminListFragment().apply {
@@ -60,7 +61,8 @@ class AdminListFragment : BaseFragment() {
             TYPE_BANNERS -> banners.size
             TYPE_QUICK -> quick.size
             TYPE_SIDE -> side.size
-            else -> feeds.size
+            TYPE_FEEDS, TYPE_EVENTS -> feeds.size
+            else -> 0
         }
 
         override fun onBindViewHolder(holder: VH, position: Int) {
@@ -68,7 +70,8 @@ class AdminListFragment : BaseFragment() {
                 TYPE_BANNERS -> banners[position].let { "${it.bannerid}: ${it.filename.ifBlank { it.imageurl }}" }
                 TYPE_QUICK -> quick[position].let { "${it.code}: ${it.name}" }
                 TYPE_SIDE -> side[position].let { "${it.code}: ${it.name}" }
-                else -> feeds[position].let { "${it.id}: ${it.title}" }
+                TYPE_FEEDS, TYPE_EVENTS -> feeds[position].let { "${it.id}: ${it.title}" }
+                else -> ""
             }
             (holder.itemView as TextView).text = label
             holder.itemView.setOnClickListener { editAt(position) }
@@ -90,6 +93,7 @@ class AdminListFragment : BaseFragment() {
             TYPE_BANNERS -> R.string.manage_banners
             TYPE_QUICK -> R.string.manage_quick_menu
             TYPE_SIDE -> R.string.manage_side_menu
+            TYPE_EVENTS -> R.string.manage_events
             else -> R.string.manage_feeds
         }
         mListener?.onFragmentInteraction(HeaderTypes.ARROWTITLE, getString(title), "")
@@ -120,6 +124,10 @@ class AdminListFragment : BaseFragment() {
                 TYPE_FEEDS -> {
                     feeds.clear()
                     feeds.addAll(repo.loadFeeds(roleid))
+                }
+                TYPE_EVENTS -> {
+                    feeds.clear()
+                    feeds.addAll(repo.loadEvents())
                 }
             }
             listAdapter.notifyDataSetChanged()
@@ -171,6 +179,18 @@ class AdminListFragment : BaseFragment() {
                     roles = "user,admin,superadmin"
                 )
             )
+            TYPE_EVENTS -> feeds.add(
+                FeedItem(
+                    id = System.currentTimeMillis() % 100000,
+                    title = "New event",
+                    dsec = "",
+                    summery = "",
+                    imgurl = "",
+                    linkurl = "ALL##REDIRECT##FEEDDETAILS",
+                    linktype = "1",
+                    roles = ""
+                )
+            )
         }
         listAdapter.notifyDataSetChanged()
         editAt(listAdapter.itemCount - 1)
@@ -181,7 +201,7 @@ class AdminListFragment : BaseFragment() {
             TYPE_BANNERS -> if (position in banners.indices) banners.removeAt(position)
             TYPE_QUICK -> if (position in quick.indices) quick.removeAt(position)
             TYPE_SIDE -> if (position in side.indices) side.removeAt(position)
-            TYPE_FEEDS -> if (position in feeds.indices) feeds.removeAt(position)
+            TYPE_FEEDS, TYPE_EVENTS -> if (position in feeds.indices) feeds.removeAt(position)
         }
         listAdapter.notifyDataSetChanged()
     }
@@ -271,7 +291,7 @@ class AdminListFragment : BaseFragment() {
                     .setNegativeButton(R.string.cancel, null)
                     .show()
             }
-            TYPE_FEEDS -> {
+            TYPE_FEEDS, TYPE_EVENTS -> {
                 val f = feeds[position]
                 val id = field("id", f.id.toString())
                 val title = field(getString(R.string.feed_title), f.title)
@@ -281,8 +301,10 @@ class AdminListFragment : BaseFragment() {
                 val link = field(getString(R.string.link_url), f.linkurl)
                 val linkType = field(getString(R.string.link_type), f.linktype)
                 val roles = field(getString(R.string.roles_csv), f.roles)
+                val dialogTitle =
+                    if (type == TYPE_EVENTS) R.string.manage_events else R.string.manage_feeds
                 AlertDialog.Builder(requireContext())
-                    .setTitle(R.string.manage_feeds)
+                    .setTitle(dialogTitle)
                     .setView(box)
                     .setPositiveButton(R.string.save_changes) { _, _ ->
                         feeds[position] = f.copy(
@@ -311,6 +333,7 @@ class AdminListFragment : BaseFragment() {
                     TYPE_QUICK -> repo.saveQuickMenu(quick)
                     TYPE_SIDE -> repo.saveSideMenu(side)
                     TYPE_FEEDS -> repo.saveFeeds(roleid, "Feeds & Updates", feeds)
+                    TYPE_EVENTS -> repo.saveEvents("Upcoming Events", feeds)
                 }
                 Toast.makeText(requireContext(), R.string.admin_saved, Toast.LENGTH_SHORT).show()
             } catch (e: Exception) {

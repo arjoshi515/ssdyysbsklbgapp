@@ -149,6 +149,7 @@
                 android:drawableLeft="@drawable/ic_language"
                 android:paddingHorizontal="@dimen/margin_small"
                 android:text="@string/language"
+                android:visibility="gone"
                 android:textColor="?attr/colorOnSurface" />
 
             <TextView

@@ -66,12 +66,15 @@ SettingsFragment (plain `Fragment`) / SettingsViewModel: user, increment, Langua
 
 Splash → `HSVJMainActivity` (edge-to-edge: status-bar spacer on topbar, nav-bar padding on fragment).  
 `HomeFragment` shows full-screen shimmer → `HomeConfigRepository.loadHomeConfig` + `FeedRepository.loadFeeds` → bind hero/banners/menu/feeds → hide shimmer.  
-Offline / RTDB miss: cache or `assets/offline_home_config.json`, then `withOfflineDefaults()` ensures JAPA + Bajane quick menu and About Us side item. Side menu also ensures About Us for non-admin roles.
+Offline / RTDB miss: cache or `assets/offline_home_config.json`, then `withOfflineDefaults()` ensures JAPA + Bajane quick menu and About Us side item. Side menu uses RoleGate (`roles` CSV); Admin sees all except `roles: superadmin`-only; Admin hub injects for Admin + Super Admin.
+
+**Admin hub:** Super Admin → users/home/popup/force update/push; Admin + Super Admin → feeds + upcoming events (`TYPE_EVENTS` → `upcomming_events`).
 
 ## Deep link / push
 
 FCM data → `AppFirebaseMessagingService` → upsert `notifications/{userid}/List/{notifyid}` (status `1`) + `NotificationRenderer` tray.  
-Tray tap → `DeepLinking` → `HSVJMainActivity` (`pushdata`) → `DeeplinkHandler` (mark read `status=2` + route).  
+Tray tap (our PendingIntent) → `DeepLinking` → `HSVJMainActivity` (`pushdata`) → `DeeplinkHandler` (upsert+read `status=2` + route).  
+Tray tap (system notification+data while backgrounded) → launcher `SplashActivity` forwards FCM extras → same `DeeplinkHandler` path.  
 Inbox UI: toolbar bell → `PushInboxFragment` → `loadInbox` / tap → `markRead` → deeplink.  
 Full contracts: `docs/PUSH_NOTIFICATIONS.md`.  
 HSVJMainActivity side menu / banners / inbox also call `DeeplinkHandler.handle`.

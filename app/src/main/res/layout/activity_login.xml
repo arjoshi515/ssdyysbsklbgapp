@@ -13,7 +13,7 @@
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@drawable/japa_background"
+        android:background="@drawable/bg_page_gradient"
         android:fillViewport="true">
 
         <androidx.constraintlayout.widget.ConstraintLayout
@@ -31,6 +31,7 @@
                 android:textColor="@color/primary_accent"
                 android:textSize="@dimen/text_size_small"
                 app:cornerRadius="@dimen/button_corner_radius"
+                android:visibility="gone"
                 app:icon="@drawable/ic_language"
                 app:iconTint="@color/primary_accent"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -43,10 +44,10 @@
                 android:layout_height="@dimen/logo_size"
                 android:layout_marginTop="@dimen/margin_extra_large"
                 android:contentDescription="@string/app_name"
-                android:src="@drawable/gayatri"
+                android:src="@mipmap/ic_launcher"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/btnLanguage" />
+                app:layout_constraintTop_toTopOf="parent"/>
 
             <TextView
                 android:id="@+id/tvWelcome"

@@ -13,6 +13,7 @@ import com.shreeramarchakaru.gysrayarmattapp.BaseFragment
 import com.shreeramarchakaru.gysrayarmattapp.R
 import com.shreeramarchakaru.gysrayarmattapp.constants.HeaderTypes
 import com.shreeramarchakaru.gysrayarmattapp.data.models.firebase.FeedItem
+import org.json.JSONObject
 
 /** Full-page feed details (image ~top 30%, title / description / summary below). */
 class FeedDetailsFragment : BaseFragment() {
@@ -77,5 +78,25 @@ class FeedDetailsFragment : BaseFragment() {
                 }
             }
         }
+
+        // Overload that accepts JSONObject directly
+        fun newInstance(json: JSONObject): FeedDetailsFragment {
+            val feedItem = json.toFeedItem()
+            return newInstance(feedItem)
+        }
+
+        fun JSONObject.toFeedItem(): FeedItem {
+            return FeedItem(
+                id = optString("notifyid", "0").toLongOrNull() ?: 0L,
+                title = optString("title", ""),
+                dsec = optString("message", ""),      // Maps "message" to "dsec"
+                summery = optString("message", ""),   // Uses "message" as default summary
+                imgurl = optString("imagepath", ""),  // Maps "imagepath" to "imgurl"
+                linkurl = optString("linkurl", ""),
+                linktype = optString("linktype", "1")
+            )
+        }
     }
+
+
 }

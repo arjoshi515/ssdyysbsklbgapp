@@ -15,10 +15,13 @@ class DeepLinking : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         val source = intent ?: return finish()
         try {
+            val payload = DeeplinkHandler.pushPayloadFromIntent(source)
             val launchIntent = Intent(this, HSVJMainActivity::class.java).apply {
                 source.data?.let { putExtra(Constants.PROMOTECONTENT, it.toString()) }
-                putExtra("pushdata", source.getStringExtra("data") ?: source.getStringExtra("pushdata"))
-                addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                if (payload != null) {
+                    putExtra("pushdata", payload.toString())
+                }
+                addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_NEW_TASK)
             }
             startActivity(launchIntent)
         } catch (e: Exception) {

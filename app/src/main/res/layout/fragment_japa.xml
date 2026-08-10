@@ -27,6 +27,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:ellipsize="end"
+                android:layout_marginStart="@dimen/topbar_icon_touch_size"
                 android:gravity="center"
                 android:maxLines="1"
                 android:text="@{viewModel.japa.name}"
@@ -69,17 +70,46 @@
                 app:layout_constraintTop_toBottomOf="@+id/tvJapaName"
                 tools:text="In Progress" />
 
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardMantra"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_small"
+                app:cardBackgroundColor="@color/card_background"
+                app:cardCornerRadius="@dimen/button_corner_radius"
+                app:cardElevation="@dimen/card_elevation_low"
+                app:strokeColor="@color/primary_accent_light"
+                app:strokeWidth="1dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tvJapaStatus">
+
+                <TextView
+                    android:id="@+id/tvMantra"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/margin_small"
+                    android:gravity="center"
+                    android:lineSpacingExtra="@dimen/line_spacing_extra"
+                    android:text="@{viewModel.japa.mantra}"
+                    android:textColor="@color/primary_accent"
+                    android:layout_gravity="center"
+                    android:textStyle="bold"
+                    android:textSize="@dimen/text_size_medium"
+                    tools:text="Om Bhur Bhuva Swaha..." />
+
+            </com.google.android.material.card.MaterialCardView>
+
             <!-- Count Display Area -->
             <LinearLayout
                 android:id="@+id/llCountDisplay"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/margin_medium"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/tvJapaStatus">
+                app:layout_constraintTop_toBottomOf="@+id/cardMantra">
 
                 <TextView
                     android:id="@+id/tvCurrentCount"
@@ -108,7 +138,6 @@
                 android:id="@+id/progressBarJapa"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/margin_small"
                 android:max="@{viewModel.japa.targetCount}"
                 android:progress="@{viewModel.currentCount}"
                 app:indicatorColor="@color/primary_accent"

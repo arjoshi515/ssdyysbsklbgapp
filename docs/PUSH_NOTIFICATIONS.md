@@ -26,10 +26,10 @@ AppFirebaseMessagingService.onMessageReceived
         └── NotificationRenderer → system tray (optional big image)
 
 User taps tray
-        → DeepLinking (extra "data")
-        → HSVJMainActivity (extra "pushdata")
+        → DeepLinking (our PendingIntent)  OR  SplashActivity (system notification+data)
+        → HSVJMainActivity (extra "pushdata" JSON, or FCM key extras normalized)
         → DeeplinkHandler
-              ├── markRead(notifyid, status="2")
+              ├── upsert inbox row + status "2" (covers background taps where FCM skipped onMessageReceived)
               └── route by linktype (1–4)
 
 User opens inbox (toolbar bell / INBOX deeplink)
@@ -126,14 +126,32 @@ Content-Type: application/json
 
 Device token is stored at RTDB `users/{userid}/fcmToken` after login / `onNewToken`.
 
-#### C. In-app Admin → Push
+#### C. In-app Super Admin → Push queue
 
-Super Admin **Admin → Push** calls `enqueuePush`, which:
+**Target user IDs** are Firebase Auth UIDs stored as keys under RTDB `users/{uid}`. The push form loads them via `AuthRepository.listUsers()` into a dropdown (`Name · email · uid`). Create users under **Admin → Manage users** (or seed `users/`) so the list is populated.
 
-1. Writes `push_queue/{autoId}` with `status: "pending"` and the same payload fields + `targetUserId`.
-2. Immediately inserts an unread inbox row at `notifications/{targetUserId}/List/{notifyId}`.
+| UI field | Payload key | Default |
+|----------|-------------|---------|
+| Target user (dropdown) | `targetUserId` | required |
+| Title | `title` | required |
+| Message | `message` | required |
+| Link URL | `linkurl` | `ALL##REDIRECT##JAPA` |
+| Link type | `linktype` | `1` |
+| imagepath | `imagepath` | optional |
+| notifytype | `notifytype` | `update` |
+| notifyid | `notifyid` | auto timestamp if blank |
+| code | `code` | `adminconfig` |
+| type | `type` | `image` / `text` (blank → derived from imagepath) |
+| Send now | `status=pending` | inbox written immediately |
+| Schedule for later | `status=scheduled` + `scheduledAt` / `scheduledAtMillis` | inbox deferred until send |
 
-**It does not call FCM.** To deliver a tray notification, send the FCM data message (Console or Cloud Function that drains `push_queue`).
+`enqueuePush` then:
+
+1. Looks up `users/{targetUserId}/fcmToken` and stores it on the queue row.
+2. Writes `push_queue/{autoId}` with full payload.
+3. **Send now only:** inserts unread inbox at `notifications/{targetUserId}/List/{notifyId}`.
+
+**It does not call FCM.** Deliver via Console Messaging or a Cloud Function that drains `pending` immediately and `scheduled` when `scheduledAtMillis` is due.
 
 ---
 
@@ -222,8 +240,8 @@ Writes RTDB: `notifications/{userid}/List/{id}/status` = `"2"`.
 
 Triggered when:
 
-1. User taps a row in the inbox, or  
-2. User taps the system-tray notification (`notifyid` / `id` present in payload).
+1. User taps a row in the inbox (`PushInboxFragment` → `markRead`), or  
+2. User taps the system-tray notification (`notifyid` / `id` present in payload) — `DeeplinkHandler` upserts the row (status `"2"`) so inbox stays in sync even if `onMessageReceived` never ran.
 
 ---
 

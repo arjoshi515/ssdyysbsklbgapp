@@ -83,16 +83,23 @@ class AdminHubFragment : BaseFragment() {
             add(R.string.manage_popup) {
                 host.switchFragment(AdminPopupFragment())
             }
-            add(R.string.manage_push) {
-                host.switchFragment(AdminPushFragment())
-            }
             add(R.string.manage_force_update) {
                 host.switchFragment(AdminForceUpdateFragment())
+            }
+        }
+        if (role.canEnqueuePush()) {
+            add(R.string.manage_push) {
+                host.switchFragment(AdminPushFragment())
             }
         }
         if (role.canManageFeeds()) {
             add(R.string.manage_feeds) {
                 host.switchFragment(AdminListFragment.newInstance(AdminListFragment.TYPE_FEEDS))
+            }
+        }
+        if (role.canManageEvents()) {
+            add(R.string.manage_events) {
+                host.switchFragment(AdminListFragment.newInstance(AdminListFragment.TYPE_EVENTS))
             }
         }
     }

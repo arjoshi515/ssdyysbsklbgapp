@@ -33,7 +33,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:scaleType="centerCrop"
-                app:srcCompat="@drawable/splash_background" />
+                app:srcCompat="@drawable/splash_screen" />
 
             <androidx.appcompat.widget.AppCompatImageView
                 android:id="@+id/ivClose"
