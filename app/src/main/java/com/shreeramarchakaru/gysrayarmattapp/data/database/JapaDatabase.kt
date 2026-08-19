@@ -11,7 +11,7 @@ import com.shreeramarchakaru.gysrayarmattapp.utils.LogUtils
 
 @Database(
     entities = [User::class, Japa::class, JapaSession::class, AppSettings::class],
-    version = 2,
+    version = 3,
     exportSchema = false
 )
 abstract class JapaDatabase : RoomDatabase() {
@@ -36,6 +36,19 @@ abstract class JapaDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(database: SupportSQLiteDatabase) {
+                try {
+                    database.execSQL(
+                        "ALTER TABLE japas ADD COLUMN startJapaId TEXT NOT NULL DEFAULT ''"
+                    )
+                    LogUtils.logE("Database", "Migration 2->3 completed successfully")
+                } catch (e: Exception) {
+                    LogUtils.logException(e)
+                }
+            }
+        }
+
         fun getDatabase(context: Context): JapaDatabase {
             return INSTANCE ?: synchronized(this) {
                 val instance = Room.databaseBuilder(
@@ -44,7 +57,7 @@ abstract class JapaDatabase : RoomDatabase() {
                     "japa_database"
                 )
                     .addCallback(DatabaseCallback())
-                    .addMigrations(MIGRATION_1_2)
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
                     .fallbackToDestructiveMigration() // Add this for development
                     .build()
                 INSTANCE = instance
@@ -60,9 +73,9 @@ abstract class JapaDatabase : RoomDatabase() {
 
                     // Insert default Gayatri Japa
                     db.execSQL("""
-                        INSERT INTO japas (name, mantra, targetCount, currentCount, isCompleted, isStarted, createdAt, updatedAt) 
+                        INSERT INTO japas (name, mantra, targetCount, currentCount, isCompleted, isStarted, startJapaId, createdAt, updatedAt) 
                         VALUES ('Gayatri Japa', 'ಓಂ | ಭೂರ್ಭುವಃ ಸ್ವಃ | ತತ್ಸವಿತ್ತುರ್ವರೇಣ್ಯಂ | ಭರ್ಗೋ ದೇವಸ್ಯ ಧೀಮಹಿ | ಧಿಯೋ ಯೋ ನಃ ಪ್ರಚೋದಯಾತ್ |', 
-                               1008, 0, 0, 0, ${System.currentTimeMillis()}, ${System.currentTimeMillis()})
+                               1008, 0, 0, 0, '', ${System.currentTimeMillis()}, ${System.currentTimeMillis()})
                     """)
 
                     // Insert default settings

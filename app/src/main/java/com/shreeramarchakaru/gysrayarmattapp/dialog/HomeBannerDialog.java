@@ -24,14 +24,17 @@ import com.bumptech.glide.request.RequestOptions;
 import com.shreeramarchakaru.gysrayarmattapp.BaseActivity;
 import com.shreeramarchakaru.gysrayarmattapp.DeeplinkHandler;
 import com.shreeramarchakaru.gysrayarmattapp.R;
+import com.shreeramarchakaru.gysrayarmattapp.data.popup.PopupBannerStore;
 import com.shreeramarchakaru.gysrayarmattapp.utils.LogUtils;
 
 import org.json.JSONException;
 import org.json.JSONObject;
 
 /**
- * Home popup banner. Not dismissible via outside tap or close — only banner image click
- * proceeds (typically STARTJAPA).
+ * Home popup banner. Outside tap does not dismiss.
+ * Close button is shown when {@code closeBtn} is true; tapping it dismisses
+ * and marks the {@code banner_id} consumed so it does not appear again.
+ * Banner image click proceeds (typically STARTJAPA).
  */
 public class HomeBannerDialog extends DialogFragment {
 
@@ -77,11 +80,18 @@ public class HomeBannerDialog extends DialogFragment {
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
 
-        Bundle bundle = getArguments();
+        Bundle bundle = getArguments() != null ? getArguments() : new Bundle();
 
         String imageUrl = bundle.getString("imageUrl");
         String data = bundle.getString("data");
-        String screenName = bundle.getString("screen_name");
+        boolean closeBtn = bundle.getBoolean("closeBtn", false);
+        if (!closeBtn) {
+            String rawClose = bundle.getString("closeBtn");
+            closeBtn = "T".equalsIgnoreCase(rawClose)
+                    || "true".equalsIgnoreCase(rawClose)
+                    || "1".equals(rawClose);
+        }
+        final String updatedAt = bundle.getString("updatedAt", "");
 
         View homeBannerView = inflater.inflate(R.layout.popoup_home_banner, container, false);
 
@@ -108,7 +118,13 @@ public class HomeBannerDialog extends DialogFragment {
         }
 
         View ivClose = homeBannerView.findViewById(R.id.ivClose);
-        if (ivClose != null) {
+        if (closeBtn) {
+            ivClose.setVisibility(View.VISIBLE);
+            ivClose.setOnClickListener(v -> {
+                markBannerConsumed(data, bundle.getString("banner_id"));
+                HomeBannerDialog.this.dismissAllowingStateLoss();
+            });
+        } else {
             ivClose.setVisibility(View.GONE);
         }
 
@@ -146,7 +162,7 @@ public class HomeBannerDialog extends DialogFragment {
 
         if (imageUrl != null && !imageUrl.isEmpty())
             try {
-            Glide.with(mActivity).load(imageUrl).apply(requestOptions).into(ivBanner);
+                Glide.with(mActivity).load(imageUrl).apply(requestOptions).into(ivBanner);
             } catch (Exception e) {
                 LogUtils.INSTANCE.logException(e);
             }
@@ -179,6 +195,24 @@ public class HomeBannerDialog extends DialogFragment {
             }
         }
 
+    }
+
+    private void markBannerConsumed(String dataJson, String extraBannerId) {
+        try {
+            String bannerId = extraBannerId;
+            if (TextUtils.isEmpty(bannerId) && !TextUtils.isEmpty(dataJson)) {
+                JSONObject object = new JSONObject(dataJson);
+                bannerId = object.optString("banner_id");
+                if (TextUtils.isEmpty(bannerId)) {
+                    bannerId = object.optString("imageurl");
+                }
+            }
+            if (!TextUtils.isEmpty(bannerId) && getContext() != null) {
+                PopupBannerStore.markConsumed(requireContext(), bannerId);
+            }
+        } catch (JSONException e) {
+            LogUtils.INSTANCE.logException(e);
+        }
     }
 
     @Override

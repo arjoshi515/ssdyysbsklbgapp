@@ -12,6 +12,7 @@ import com.shreeramarchakaru.gysrayarmattapp.utils.LogUtils
 class RecordAdapter(
     private var records: MutableList<Record>,
     private val onItemClick: (Record) -> Unit,
+    private val onCallClickWA: (String) -> Unit,
     private val onCallClick: (String) -> Unit
 ) : RecyclerView.Adapter<RecordAdapter.ViewHolder>() {
 
@@ -23,6 +24,7 @@ class RecordAdapter(
         val tvSlotTime: TextView = view.findViewById(R.id.tvSlotTime)*/
         val tvJapaCount: TextView = view.findViewById(R.id.tvJapaCount)
         val btnCall: ImageView = view.findViewById(R.id.btnCall)
+        val btnWhatsapp: ImageView = view.findViewById(R.id.btnWhatsapp)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -40,6 +42,11 @@ class RecordAdapter(
         holder.tvSlotTime.text = record.slotTime*/
         holder.tvJapaCount.text = "Japa: ${record.japaCount}"
         holder.itemView.setOnClickListener { onItemClick(record) }
+
+        holder.btnWhatsapp.setOnClickListener {
+            LogUtils.logE("", "button clicked phoneNo: ${record.phone}")
+            onCallClick(record.phone ?: "")
+        }
 
         holder.btnCall.setOnClickListener {
             LogUtils.logE("", "button clicked phoneNo: ${record.phone}")

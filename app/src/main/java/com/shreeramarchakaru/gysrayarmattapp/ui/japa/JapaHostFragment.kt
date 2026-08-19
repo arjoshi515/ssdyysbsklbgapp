@@ -53,13 +53,14 @@ class JapaHostFragment : com.shreeramarchakaru.gysrayarmattapp.BaseFragment() {
     }
 
     /**
-     * One-shot: true once for banner flow so selection can auto-start a new Gayatri → Sankalp.
+     * One-shot: STARTJAPA auto-start. Returns the unique session id, or null if not this path.
      */
-    fun consumeAutoStartBannerGayatri(): Boolean {
-        val args = arguments ?: return false
-        if (!args.getBoolean(ARG_AUTO_START_BANNER_GAYATRI, false)) return false
-        args.putBoolean(ARG_AUTO_START_BANNER_GAYATRI, false)
-        return true
+    fun consumeAutoStartGayatri(): String? {
+        val args = arguments ?: return null
+        if (!args.getBoolean(ARG_AUTO_START_GAYATRI, false)) return null
+        args.putBoolean(ARG_AUTO_START_GAYATRI, false)
+        val id = args.getString(ARG_START_JAPA_ID).orEmpty().trim()
+        return id.ifBlank { java.util.UUID.randomUUID().toString() }
     }
 
     override fun onResume() {
@@ -84,12 +85,14 @@ class JapaHostFragment : com.shreeramarchakaru.gysrayarmattapp.BaseFragment() {
     }
 
     companion object {
-        const val ARG_AUTO_START_BANNER_GAYATRI = "auto_start_banner_gayatri"
+        const val ARG_AUTO_START_GAYATRI = "auto_start_gayatri"
+        const val ARG_START_JAPA_ID = "start_japa_id"
 
-        fun newInstanceForBannerGayatri(): JapaHostFragment {
+        fun newInstanceForStartJapa(startJapaId: String): JapaHostFragment {
             return JapaHostFragment().apply {
                 arguments = Bundle().apply {
-                    putBoolean(ARG_AUTO_START_BANNER_GAYATRI, true)
+                    putBoolean(ARG_AUTO_START_GAYATRI, true)
+                    putString(ARG_START_JAPA_ID, startJapaId)
                 }
             }
         }

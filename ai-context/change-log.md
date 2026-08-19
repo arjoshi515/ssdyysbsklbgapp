@@ -1,6 +1,120 @@
 # Change Log
 
+## 2026-08-19 08:45 — linktype 5 YouTube / Instagram player
+
+### Files
+- `YouTubePlayerHelper.kt`, `InstagramReelHelper.kt`, `VideoPlayerFragment.kt`, `fragment_video_player.xml`
+- `DeeplinkHandler.TYPE_VIDEO` (`5`)
+- `HSVJMainActivity.openVideoPlayer`
+- `AdminSuggestFields` (type 5 + sample YT/IG URLs)
+- strings, `NotificationRenderer` comment, ai-context
+
+### Summary
+Why: play YouTube videos and Shorts/Reels (and Instagram Reels) in a centered black WebView iframe, without changing in-app/WebView/external/PDF routing.
+
+### Impacted modules
+- ui/web, DeeplinkHandler, Admin suggest, shell HSVJMainActivity
+
+### Risk
+Low — new linktype only; existing 1–4 paths unchanged.
+
+## 2026-08-19 08:15 — Admin link suggest, inbox CMS, popup banner_id
+
+### Files
+- `AdminSuggestFields.kt` (link type 1–4, `ALL##REDIRECT##…`, T/F)
+- `AdminListFragment` / `AdminPushFragment` / `AdminPopupFragment`
+- `AdminInboxFragment` (new)
+- `AdminHubFragment` / `AdminContentRepository` (load/upsert/delete `notifications/all`)
+- strings en/hi/kn, ai-context
+
+### Summary
+Why: admins need autosuggest for in-app redirects and T/F flags, an inbox add/edit/delete screen, and an editable popup `banner_id` without changing DeeplinkHandler or the user japa flow.
+
+### Impacted modules
+- ui/admin, data/firebase AdminContentRepository
+
+### Risk
+Medium — inbox CMS writes shared + personal notification paths (same as send-now fan-out); does not enqueue `push_queue`.
+
+## 2026-08-19 01:45 — STARTJAPA phone continue → sheet submit dialog
+
+### Files
+- `StartJapaPhoneDialog` (ForceStart save on every STARTJAPA Continue)
+- `JapaFragment.maybeShowForceStartSubmitThenHistory` (require `startJapaId` / tracked japa)
+- `ForceStartJapaStore` kdoc
+- `docs/USER_GUIDE.md`, ai-context
+
+### Summary
+Why: name/mobile/count sheet submit should run after completing a japa started via STARTJAPA + phone, not only the home popup banner. Normal JAPA menu is unchanged.
+
+### Impacted modules
+- dialog StartJapa, ui/japa, ForceStart store
+
+### Risk
+Low — same dialog; gate is STARTJAPA tracked japa + ForceStart flag.
+
+## 2026-08-19 01:20 — Banner consume-once + Japa Tracked
+
+### Files
+- `PopupBannerStore.kt` (new; consumed `banner_id` set)
+- `Constants.POPUP_BANNER_IDS_CONSUMED`
+- `HomeBannerDialog` (close marks consumed)
+- `HomeFragment` / `HSVJMainActivity` / `DeeplinkHandler` / `JapaHostFragment`
+- `Japa.startJapaId` + Room v3 `MIGRATION_2_3`
+- `JapaSelectionViewModel.startNewGayatriForStartJapa`
+- `item_japa.xml` / `item_history.xml` / `JapaAdapter` / `HistoryAdapter`
+- `docs/USER_GUIDE.md`, ai-context
+
+### Summary
+Why: after a banner starts japa (or the user taps close), that `banner_id` must never show again across app restart and Home return. STARTJAPA from any page stamps a unique `startJapaId`; only those japas show “Japa Tracked”.
+
+### Impacted modules
+- data/popup, Room japas, shell Home/deeplink, japa selection/history UI
+
+### Risk
+Medium — Room schema + EncryptedPrefs key; close and continue both write the consumed set.
+
+## 2026-08-16 15:45 — Admin tray + inbox de-dupe
+
+### Files
+- `BroadcastNotificationWatcher.kt` (new; tray on `notifications/all` child add)
+- `NotificationInboxRepository` (stable id, fingerprint merge, idempotent upsert)
+- `DeeplinkHandler` (inbox sync only for push payloads; no timestamp ids)
+- `PushInboxFragment` (passes `notifyid` on tap)
+- `AppFirebaseMessagingService` / `NotificationRenderer` (stable notify id)
+- `HSVJMainActivity` (starts watcher)
+- `docs/PUSH_NOTIFICATIONS.md`, ai-context
+
+### Summary
+Why: Admin enqueue wrote inbox but never showed a tray notification; inbox/tray taps omitted `notifyid` and created a new row each time (`currentTimeMillis`). Same notification now upserts one row and live clients get a tray from the shared inbox write.
+
+### Impacted modules
+- data/firebase inbox + watcher, FCM/tray, ui/inbox, docs
+
+### Risk
+Low — additive watcher; upsert/merge remain backward compatible.
+
+## 2026-08-14 23:30 — Broadcast push to all users
+
+### Files
+- `AdminPushFragment.kt` (removed user picker; all-users audience)
+- `AdminContentRepository.enqueuePush` (`targetUserId=all`, `targetTopic=all_users`, fan-out inbox)
+- `NotificationInboxRepository` (merge `notifications/all` + personal; map writes)
+- `FcmTokenStore` / `AppFirebaseMessagingService` / `DeeplinkHandler` / `AuthRepository`
+- `database.rules.json` (`notifications/all` readable)
+- strings en/hi/kn, `docs/PUSH_NOTIFICATIONS.md`, FIREBASE_SETUP, USER_GUIDE, `rtdb_seed.json`
+
+### Summary
+Why: Console/admin pushes reached the system tray but not every user's inbox because enqueue targeted a single UID and FCM upsert skipped messages without `notifyid`. Broadcast topic + shared inbox stores and displays for all users with no role filter.
+
+### Impacted modules
+- ui/admin push, data/firebase inbox + FCM, RTDB rules, docs
+
+### Risk
+Medium — new RTDB path + rules; inbox merge; admin form no longer per-user.
+
 ## 2026-08-08 00:25 — User journey & user guide
+
 
 ### Files
 - `docs/USER_GUIDE.md` (new)

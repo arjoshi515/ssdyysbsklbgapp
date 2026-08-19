@@ -49,21 +49,36 @@ class AppFirebaseMessagingService : FirebaseMessagingService() {
                 json.put("linkurl", json.optString("deeplinkurl"))
             }
 
+            val notifyId = NotificationInboxRepository.stableNotifyId(
+                json.optString("title"),
+                json.optString("message"),
+                json.optString("linkurl"),
+                json.optString("notifyid"),
+                json.optString("id"),
+                message.messageId
+            )
+            if (notifyId.isNotBlank()) {
+                json.put("notifyid", notifyId)
+                json.put("id", notifyId)
+            }
+            json.put("from_push", true)
+
             scope.launch {
-                val notifyId = json.optString("notifyid").ifBlank { json.optString("id") }
-                if (notifyId.isNotBlank()) {
+                val title = json.optString("title")
+                val text = json.optString("message")
+                if (notifyId.isNotBlank() && (title.isNotBlank() || text.isNotBlank())) {
                     NotificationInboxRepository(this@AppFirebaseMessagingService).upsertFromPush(
                         InboxMessage(
                             id = notifyId,
-                            text = json.optString("message"),
+                            text = text,
                             status = "1",
                             transdate = SimpleDateFormat(
                                 "M/d/yyyy h:mm:ss a",
                                 Locale.ENGLISH
                             ).format(Date()),
-                            title = json.optString("title"),
+                            title = title,
                             deeplinkurl = json.optString("linkurl"),
-                            linktype = json.optString("linktype", "1")
+                            linktype = json.optString("linktype").ifBlank { "1" }
                         )
                     )
                 }

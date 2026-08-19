@@ -65,6 +65,7 @@ class AuthRepository(
         ensureUserDocument(user, displayName = user.displayName.orEmpty())
         val appUser = getCurrentAppUser()
         persistLocalIdentity(appUser)
+        FcmTokenStore.syncToRealtimeDb(context)
         return appUser
     }
 
@@ -87,6 +88,7 @@ class AuthRepository(
         )
         val appUser = getCurrentAppUser()
         persistLocalIdentity(appUser)
+        FcmTokenStore.syncToRealtimeDb(context)
         return appUser
     }
 

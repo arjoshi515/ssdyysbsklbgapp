@@ -91,6 +91,9 @@ class AdminHubFragment : BaseFragment() {
             add(R.string.manage_push) {
                 host.switchFragment(AdminPushFragment())
             }
+            add(R.string.manage_inbox) {
+                host.switchFragment(AdminInboxFragment())
+            }
         }
         if (role.canManageFeeds()) {
             add(R.string.manage_feeds) {

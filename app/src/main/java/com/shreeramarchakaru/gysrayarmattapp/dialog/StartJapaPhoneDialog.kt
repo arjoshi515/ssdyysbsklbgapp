@@ -20,23 +20,18 @@ import org.json.JSONObject
 
 /**
  * Non-dismissible until phone is submitted. Searches ApiClient then continues.
- * [ForceStartJapaStore] is set only when opened from the home popup banner flow.
+ * Always sets [ForceStartJapaStore] so complete → name/mobile/count sheet submit
+ * runs for any STARTJAPA path (not the normal JAPA menu).
  */
 class StartJapaPhoneDialog : DialogFragment() {
 
     private var _binding: DialogStartJapaPhoneBinding? = null
     private val binding get() = _binding!!
     private var onContinue: (() -> Unit)? = null
-    private var fromBanner: Boolean = false
 
     fun setOnContinue(block: () -> Unit): StartJapaPhoneDialog {
         onContinue = block
         return this
-    }
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        fromBanner = arguments?.getBoolean(ARG_FROM_BANNER, false) == true
     }
 
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
@@ -100,14 +95,12 @@ class StartJapaPhoneDialog : DialogFragment() {
                             null
                         }
 
-                        if (fromBanner) {
-                            ForceStartJapaStore.save(
-                                requireContext(),
-                                phone = phone,
-                                record = match,
-                                rawSearchJson = data?.toString().orEmpty()
-                            )
-                        }
+                        ForceStartJapaStore.save(
+                            requireContext(),
+                            phone = phone,
+                            record = match,
+                            rawSearchJson = data?.toString().orEmpty()
+                        )
 
                         SharedPref.getInstance(requireContext())
                             .addToStore(Constants.PROFILE_MOBILE, phone)

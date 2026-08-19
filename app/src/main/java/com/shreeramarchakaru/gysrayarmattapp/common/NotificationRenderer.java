@@ -36,7 +36,7 @@ import java.util.Locale;
 /**
  * Renders push notifications and feeds the Push Notification Inbox screen
  * (tapping a notification routes through DeepLinking -> DeeplinkHandler using
- * linktype 1-4, same as any other menu/feed item).
+ * linktype 1-5, same as any other menu/feed item).
  */
 public class NotificationRenderer {
 
@@ -104,11 +104,12 @@ public class NotificationRenderer {
                 notification.setContentIntent(createContentIntent(jsonObject));
 
                 if (fetchArtUrl != null) {
-                    fetchBitmapFromGlide(fetchArtUrl, jsonObject.optString(MESSAGE), notification);
+                    fetchBitmapFromGlide(fetchArtUrl, jsonObject.optString(MESSAGE), notification,
+                            notificationId(jsonObject));
                     return;
                 }
 
-                notificationManager.notify(getCustomSystemTime(), notification.build());
+                notificationManager.notify(notificationId(jsonObject), notification.build());
 
                 return;
             }
@@ -127,7 +128,7 @@ public class NotificationRenderer {
                     // for ActivityCompat#requestPermissions for more details.
                     return;
                 }
-                mNotificationManager.notify(getCustomSystemTime(), notification);
+                mNotificationManager.notify(notificationId(jsonObject), notification);
             }
 
         } catch (Exception e) {
@@ -161,7 +162,8 @@ public class NotificationRenderer {
                     .setContentText(jsonObject.optString(MESSAGE));
 
             if (fetchArtUrl != null) {
-                fetchBitmapFromGlide(fetchArtUrl, jsonObject.optString(MESSAGE), notificationBuilder);
+                fetchBitmapFromGlide(fetchArtUrl, jsonObject.optString(MESSAGE), notificationBuilder,
+                        notificationId(jsonObject));
                 return null;
             }
 
@@ -191,6 +193,18 @@ public class NotificationRenderer {
         return Integer.parseInt(dateFormat.format(date));
     }
 
+    /** Stable tray id so the same notifyid updates one notification instead of stacking. */
+    private int notificationId(JSONObject jsonObject) {
+        String id = jsonObject.optString("notifyid");
+        if (id == null || id.trim().isEmpty()) {
+            id = jsonObject.optString("id");
+        }
+        if (id == null || id.trim().isEmpty()) {
+            return getCustomSystemTime();
+        }
+        return id.hashCode();
+    }
+
     private PendingIntent createContentIntent(JSONObject jsonObject) {
 
         Intent openUI = new Intent(mContext, DeepLinking.class);
@@ -200,13 +214,13 @@ public class NotificationRenderer {
         openUI.putExtra("data", jsonObject.toString());
         openUI.putExtra("pushdata", jsonObject.toString());
 
-        int requestCode = getCustomSystemTime();
+        int requestCode = notificationId(jsonObject);
         return PendingIntent.getActivity(mContext, requestCode, openUI,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
     private void fetchBitmapFromGlide(final String bitmapUrl, String message,
-                                       final NotificationCompat.Builder builder) {
+                                       final NotificationCompat.Builder builder, final int notifyId) {
         try {
             Glide.with(mContext)
                     .asBitmap()
@@ -214,12 +228,12 @@ public class NotificationRenderer {
                     .into(new CustomTarget<Bitmap>() {
                         @Override
                         public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
-                            postCompatNotification(builder);
+                            postCompatNotification(builder, notifyId);
                         }
 
                         @Override
                         public void onLoadFailed(@Nullable Drawable errorDrawable) {
-                            postCompatNotification(builder);
+                            postCompatNotification(builder, notifyId);
                         }
 
                         @Override
@@ -228,12 +242,12 @@ public class NotificationRenderer {
                     });
         } catch (Exception e) {
             LogUtils.INSTANCE.logException(e);
-            postCompatNotification(builder);
+            postCompatNotification(builder, notifyId);
         }
     }
 
     private void fetchBitmapFromGlide(final String bitmapUrl, String message,
-                                       final Notification.Builder builder) {
+                                       final Notification.Builder builder, final int notifyId) {
         try {
             Glide.with(mContext)
                     .asBitmap()
@@ -245,12 +259,12 @@ public class NotificationRenderer {
                             bigPictureStyle.bigPicture(resource);
                             bigPictureStyle.setSummaryText(message);
                             builder.setStyle(bigPictureStyle);
-                            postPlatformNotification(builder);
+                            postPlatformNotification(builder, notifyId);
                         }
 
                         @Override
                         public void onLoadFailed(@Nullable Drawable errorDrawable) {
-                            postPlatformNotification(builder);
+                            postPlatformNotification(builder, notifyId);
                         }
 
                         @Override
@@ -259,11 +273,11 @@ public class NotificationRenderer {
                     });
         } catch (Exception e) {
             LogUtils.INSTANCE.logException(e);
-            postPlatformNotification(builder);
+            postPlatformNotification(builder, notifyId);
         }
     }
 
-    private void postCompatNotification(NotificationCompat.Builder builder) {
+    private void postCompatNotification(NotificationCompat.Builder builder, int notifyId) {
         try {
             Notification notification = builder.build();
             notification.flags = Notification.FLAG_AUTO_CANCEL;
@@ -271,13 +285,13 @@ public class NotificationRenderer {
                     != PackageManager.PERMISSION_GRANTED) {
                 return;
             }
-            mNotificationManager.notify(getCustomSystemTime(), notification);
+            mNotificationManager.notify(notifyId, notification);
         } catch (Exception e) {
             LogUtils.INSTANCE.logException(e);
         }
     }
 
-    private void postPlatformNotification(Notification.Builder builder) {
+    private void postPlatformNotification(Notification.Builder builder, int notifyId) {
         try {
             Notification notification = builder.build();
             notification.flags = Notification.FLAG_AUTO_CANCEL;
@@ -288,7 +302,7 @@ public class NotificationRenderer {
             NotificationManager notificationManager = (NotificationManager)
                     mContext.getApplicationContext().getSystemService(Context.NOTIFICATION_SERVICE);
             if (notificationManager != null) {
-                notificationManager.notify(getCustomSystemTime(), notification);
+                notificationManager.notify(notifyId, notification);
             }
         } catch (Exception e) {
             LogUtils.INSTANCE.logException(e);

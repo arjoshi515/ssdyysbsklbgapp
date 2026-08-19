@@ -8,22 +8,29 @@ Implementation guide for FCM data messages, the notification inbox, and mark-as-
 |---------|--------|
 | FCM receive + system tray | Implemented (`AppFirebaseMessagingService` + `NotificationRenderer`) |
 | Token sync `users/{userid}/fcmToken` | Implemented (`FcmTokenStore`) |
+| FCM topic `all_users` | Implemented (`FcmTokenStore.subscribeToBroadcastTopic`) |
 | Inbox list + unread/read UI | Implemented (`PushInboxFragment`) |
 | Mark read (`status=2`) | Implemented (inbox tap + tray tap) |
-| Admin enqueue to `push_queue` | Implemented (does **not** send FCM by itself) |
-| Auto-send FCM from `push_queue` | Not in app — use Console or a Cloud Function |
+| Admin enqueue to `push_queue` | Implemented — **all users** (topic `all_users`, no role filter) |
+| Shared inbox `notifications/all` | Implemented (merged into every user's inbox) |
+| Auto-send FCM from `push_queue` | Not in app — use Console (topic `all_users`) or a Cloud Function |
 
 ---
 
 ## End-to-end flow
 
 ```
-Admin / Firebase Console
+Admin / Firebase Console (topic all_users)
         │  FCM data message (all string values)
         ▼
 AppFirebaseMessagingService.onMessageReceived
         ├── upsert → RTDB notifications/{userid}/List/{notifyid}  (status "1" unread)
         └── NotificationRenderer → system tray (optional big image)
+
+Admin Send now
+        ├── push_queue (targetUserId=all, targetTopic=all_users)
+        └── notifications/all + fan-out to notifications/{each uid}
+              └── BroadcastNotificationWatcher (live clients) → tray + idempotent personal upsert
 
 User taps tray
         → DeepLinking (our PendingIntent)  OR  SplashActivity (system notification+data)
@@ -34,7 +41,7 @@ User taps tray
 
 User opens inbox (toolbar bell / INBOX deeplink)
         → PushInboxFragment
-        → NotificationInboxRepository.loadInbox()
+        → NotificationInboxRepository.loadInbox()  (merge notifications/all + notifications/{userid})
         → tap row → markRead(id,"2") → DeeplinkHandler → reload list
 ```
 
@@ -48,6 +55,7 @@ User opens inbox (toolbar bell / INBOX deeplink)
 | Inbox + mark-read | `app/.../data/firebase/NotificationInboxRepository.kt` |
 | Models | `app/.../data/models/firebase/HomeConfigModels.kt` |
 | Token | `app/.../data/firebase/FcmTokenStore.kt` |
+| Admin tray (live) | `app/.../data/firebase/BroadcastNotificationWatcher.kt` |
 | Tap trampoline | `app/.../DeepLinking.kt` |
 | Router | `app/.../DeeplinkHandler.kt` |
 | Admin enqueue | `AdminContentRepository.enqueuePush` / `AdminPushFragment` |
@@ -90,9 +98,9 @@ Send a **data** message (not only notification payload) so the app receives it i
 #### A. Firebase Console (manual test)
 
 1. Firebase Console → **Engage → Messaging → Create campaign → Firebase Notification messages**.
-2. Prefer **Additional options → Custom data** and add each key/value from the JSON above.
-3. Target: single device (FCM registration token from Logcat `FCM token=...` or RTDB `users/{uid}/fcmToken`), or a topic / app.
-4. For reliable inbox upsert while app is backgrounded, also keep fields in **data** (Console “custom data”). Pure notification-only messages may not run `onMessageReceived` when the app is killed.
+2. Prefer **Additional options → Custom data** and add each key/value from the JSON above (include `notifyid` so inbox rows stay stable).
+3. **Target:** topic **`all_users`** (every install subscribes on launch / login). You can still pick a single device token from Logcat `FCM token=...` for a one-device test.
+4. For reliable inbox upsert while app is backgrounded, keep fields in **data** (Console “custom data”). Pure notification-only messages may not run `onMessageReceived` when the app is killed; the client still upserts on tray tap using title/body/`google.message_id`.
 
 #### B. HTTP v1 API (server / Postman)
 
@@ -105,7 +113,7 @@ Content-Type: application/json
 ```json
 {
   "message": {
-    "token": "{DEVICE_FCM_TOKEN}",
+    "topic": "all_users",
     "data": {
       "notifytype": "update",
       "notifyid": "1008",
@@ -124,15 +132,14 @@ Content-Type: application/json
 }
 ```
 
-Device token is stored at RTDB `users/{userid}/fcmToken` after login / `onNewToken`.
+Every device subscribes to topic `all_users`. Device tokens are also stored at RTDB `users/{userid}/fcmToken` after login / `onNewToken` (use `"token"` instead of `"topic"` only for a single-device test).
 
 #### C. In-app Super Admin → Push queue
 
-**Target user IDs** are Firebase Auth UIDs stored as keys under RTDB `users/{uid}`. The push form loads them via `AuthRepository.listUsers()` into a dropdown (`Name · email · uid`). Create users under **Admin → Manage users** (or seed `users/`) so the list is populated.
+The form broadcasts to **all application users** (no user picker, no role filter). Queue rows use `targetUserId=all` and `targetTopic=all_users`.
 
 | UI field | Payload key | Default |
 |----------|-------------|---------|
-| Target user (dropdown) | `targetUserId` | required |
 | Title | `title` | required |
 | Message | `message` | required |
 | Link URL | `linkurl` | `ALL##REDIRECT##JAPA` |
@@ -142,26 +149,27 @@ Device token is stored at RTDB `users/{userid}/fcmToken` after login / `onNewTok
 | notifyid | `notifyid` | auto timestamp if blank |
 | code | `code` | `adminconfig` |
 | type | `type` | `image` / `text` (blank → derived from imagepath) |
-| Send now | `status=pending` | inbox written immediately |
+| Send now | `status=pending` | shared inbox written immediately |
 | Schedule for later | `status=scheduled` + `scheduledAt` / `scheduledAtMillis` | inbox deferred until send |
 
 `enqueuePush` then:
 
-1. Looks up `users/{targetUserId}/fcmToken` and stores it on the queue row.
-2. Writes `push_queue/{autoId}` with full payload.
-3. **Send now only:** inserts unread inbox at `notifications/{targetUserId}/List/{notifyId}`.
+1. Writes `push_queue/{autoId}` with full payload (`targetUserId=all`, `targetTopic=all_users`).
+2. **Send now only:** inserts unread inbox at `notifications/all/List/{notifyId}` and fans out a copy to every `users/{uid}`.
+3. Live app processes show a system-tray notification via `BroadcastNotificationWatcher` (same `notifyid`; repeats do not create a second inbox row).
 
-**It does not call FCM.** Deliver via Console Messaging or a Cloud Function that drains `pending` immediately and `scheduled` when `scheduledAtMillis` is due.
+**The Android client does not call the FCM HTTP API.** Devices that are running pick up admin sends from RTDB. For killed apps, send the same payload from Console Messaging targeting topic **`all_users`**, or drain `push_queue` with a Cloud Function.
 
 ---
 
 ## 2. Notification inbox — list
 
-Client does **not** POST HTTP. It reads Firebase RTDB:
+Client does **not** POST HTTP. It reads Firebase RTDB and **merges**:
 
-`notifications/{userid}`
+- `notifications/all` — shared broadcasts (no role filter; readable by everyone)
+- `notifications/{userid}` — personal copies and read state
 
-`userid` / `roleid` come from `UserIdentity` (Firebase Auth uid + profile `roleid`). Path uses **userid only**; `roleid` is accepted for API compatibility with the legacy request shape.
+`userid` / `roleid` come from `UserIdentity` (Firebase Auth uid + profile `roleid`). `roleid` is accepted for API compatibility only; it does **not** filter the inbox.
 
 ### Logical request
 
@@ -227,7 +235,7 @@ Seed example: `rtdb_seed.json` → `notifications`.
 ```
 
 Client: `NotificationInboxRepository.markRead(id, status = "2")`  
-Writes RTDB: `notifications/{userid}/List/{id}/status` = `"2"`.
+Writes a personal copy at `notifications/{userid}/List/{id}` (status `"2"`) so the shared `notifications/all` row stays unread for other users.
 
 ### Response (`MarkReadResponse`)
 
@@ -249,6 +257,10 @@ Triggered when:
 
 ```
 notifications/
+  all/
+    List/
+      {notifyid}/
+        id, text, status, transdate, title, deeplinkurl, linktype
   {userid}/
     List/
       {notifyid}/
@@ -260,10 +272,11 @@ users/
 push_queue/
   {autoId}/
     notifytype, notifyid, imagepath, linkurl, linktype, code, type,
-    title, message, targetUserId, status: "pending"
+    title, message, targetUserId: "all", targetTopic: "all_users",
+    fcmToken, status: "pending"|"scheduled"
 ```
 
-Rules: see `database.rules.json` (`notifications`, `push_queue`, `users`).
+Rules: see `database.rules.json` (`notifications/all` readable by all; `notifications/$uid` owner/superadmin; `push_queue`, `users`).
 
 ---
 
@@ -275,6 +288,7 @@ Rules: see `database.rules.json` (`notifications`, `push_queue`, `users`).
 | `2` | In-app WebView |
 | `3` | External browser |
 | `4` | PDF reader |
+| `5` | YouTube / Instagram Reel in-app player (`VideoPlayerFragment`) |
 
 ---
 
@@ -283,8 +297,9 @@ Rules: see `database.rules.json` (`notifications`, `push_queue`, `users`).
 1. Real `app/google-services.json` for the Firebase project.  
 2. Cloud Messaging API enabled.  
 3. RTDB rules published (`database.rules.json`).  
-4. User signed in (or otherwise has a stable `UserIdentity.userId`) so inbox path and `fcmToken` sync work.  
+4. Devices subscribe to FCM topic `all_users` on launch / login (no role required).  
 5. Android 13+: grant **POST_NOTIFICATIONS** (requested from `HSVJMainActivity`).  
-6. Import seed or create `notifications/{uid}/List/...` for inbox testing without FCM.
+6. Publish RTDB rules so `notifications/all` is readable.  
+7. Import seed or create `notifications/all/List/...` for inbox testing without FCM.
 
 Related setup: [FIREBASE_SETUP.md](../FIREBASE_SETUP.md).

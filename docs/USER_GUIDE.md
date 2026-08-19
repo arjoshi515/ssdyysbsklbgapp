@@ -108,8 +108,8 @@ Sometimes Home shows a **full-screen popup banner** (campaign / force-start).
 
 ### When it appears
 
-- Server flag `showhomepopup` is **T**, an image is set, and you have **not** already completed this banner’s `banner_id` on this device.
-- The popup is **not** dismissed by tapping outside or a close button — you act on the banner (or leave the app).
+- Server flag `showhomepopup` is **T**, an image is set, and this `banner_id` has **not** already been used on this device (japa started from the banner, or you closed the popup with the X).
+- The popup is **not** dismissed by tapping outside. If a close (X) button is shown, tapping it hides this banner **permanently** for that `banner_id` (including after you close and reopen the app, or leave Home and come back).
 
 ### Start Japa from the banner
 
@@ -117,8 +117,9 @@ Sometimes Home shows a **full-screen popup banner** (campaign / force-start).
 2. Enter your **phone number** in the Start Japa dialog and continue (validated against the campaign / tracker lookup).
 3. On success:
    - This banner id is remembered so it **won’t show again**.
-   - A **new Gayatri** japa is created and you go to **Sankalp**, then the count screen.
-4. After you complete that japa, you may be asked for **name / phone** again so the count can be submitted to the GYS japa tracker (campaign path only).
+   - A **new Gayatri** japa is created (tagged as tracked) and you go to **Sankalp**, then the count screen.
+   - The japa list shows **Japa Tracked** on that item (bottom-left). Japas started from the normal JAPA menu do not show this label.
+4. After you complete that japa, a **name / mobile / count** dialog appears so the count can be submitted to the GYS japa tracker. This happens for **any STARTJAPA** (banner or other page), not for japas started from the normal JAPA menu.
 
 ### Difference from normal JAPA
 
@@ -127,8 +128,9 @@ Sometimes Home shows a **full-screen popup banner** (campaign / force-start).
 | Entry | Side menu / quick action | Home popup |
 | Phone first? | No | Yes |
 | Auto new Gayatri? | No (you pick) | Yes |
-| Tracker submit dialog after complete? | Usually no | Yes (force-start path) |
-| Shown once? | N/A | Once per `banner_id` on the device |
+| “Japa Tracked” on the list item? | No | Yes |
+| Tracker submit dialog after complete? | No | Yes (STARTJAPA phone path) |
+| Shown once? | N/A | Once per `banner_id` on the device (start or close) |
 
 ---
 
@@ -211,7 +213,7 @@ Login is **optional** for browsing Home, reading feeds/events, and doing japa lo
 
 | Benefit | Why login helps |
 |---------|-----------------|
-| **Personal notification inbox** | Messages are stored at `notifications/{your user id}` |
+| **Personal notification inbox** | Shared broadcasts at `notifications/all` plus your copy at `notifications/{your user id}` |
 | **Push delivery** | Your device FCM token is saved on your user profile |
 | **Cloud profile** | Name, email, phone, role stay synced across sessions |
 | **Admin / Super Admin tools** | Content and user management require an elevated role |

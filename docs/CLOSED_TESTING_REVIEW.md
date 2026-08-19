@@ -97,7 +97,7 @@ Mark each: **Pass** / **Fail** / **N/A** / **Blocked**.
 | # | Case | Steps | Expected |
 |---|------|-------|----------|
 | J1 | Start japa | Home → JAPA → select → Sankalp → count | Flow completes; count updates |
-| J2 | Banner force-start | Trigger home popup STARTJAPA (if configured) | Phone → selection → new Gayatri → Sankalp; once per `banner_id` |
+| J2 | Banner force-start | Trigger home popup STARTJAPA (if configured) | Phone → new Gayatri (Japa Tracked) → Sankalp; popup never returns for that `banner_id` (start or close) |
 | J3 | History | Toolbar history (from japa host) | History list opens |
 
 ### 4.4 Content & side menu

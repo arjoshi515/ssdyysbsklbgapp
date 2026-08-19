@@ -21,6 +21,7 @@ import com.shreeramarchakaru.gysrayarmattapp.common.SharedPref
 import com.shreeramarchakaru.gysrayarmattapp.constants.Constants
 import com.shreeramarchakaru.gysrayarmattapp.constants.HeaderTypes
 import com.shreeramarchakaru.gysrayarmattapp.data.firebase.AuthRepository
+import com.shreeramarchakaru.gysrayarmattapp.data.firebase.BroadcastNotificationWatcher
 import com.shreeramarchakaru.gysrayarmattapp.data.firebase.FcmTokenStore
 import com.shreeramarchakaru.gysrayarmattapp.data.firebase.HomeConfigRepository
 import com.shreeramarchakaru.gysrayarmattapp.data.models.firebase.SideMenuItem
@@ -34,6 +35,7 @@ import com.shreeramarchakaru.gysrayarmattapp.ui.japa.JapaHostFragment
 import com.shreeramarchakaru.gysrayarmattapp.ui.japatracker.MainJapaTrackerActivity
 import com.shreeramarchakaru.gysrayarmattapp.ui.settings.SettingsFragment
 import com.shreeramarchakaru.gysrayarmattapp.ui.web.PdfReaderFragment
+import com.shreeramarchakaru.gysrayarmattapp.ui.web.VideoPlayerFragment
 import com.shreeramarchakaru.gysrayarmattapp.ui.web.WebViewFragment
 import com.shreeramarchakaru.gysrayarmattapp.utils.LogUtils
 import com.shreeramarchakaru.gysrayarmattapp.utils.PermissionHelper
@@ -108,6 +110,7 @@ class HSVJMainActivity : BaseActivity(), BaseFragment.OnFragmentInteractionListe
         lifecycleScope.launch {
             FcmTokenStore.syncToRealtimeDb(this@HSVJMainActivity)
         }
+        BroadcastNotificationWatcher.start(this)
 
         if (intent.hasExtra("pushdata") || intent.hasExtra(Constants.PROMOTECONTENT)) {
             // Post so the initial Home fragment transaction is scheduled first.
@@ -270,22 +273,28 @@ class HSVJMainActivity : BaseActivity(), BaseFragment.OnFragmentInteractionListe
         switchFragment(com.shreeramarchakaru.gysrayarmattapp.ui.admin.AdminHubFragment())
     }
 
-    fun openStartJapaFlow(fromBanner: Boolean = false, bannerId: String = "") {
+    fun openStartJapaFlow(
+        fromBanner: Boolean = false,
+        bannerId: String = "",
+        consumeId: String = bannerId
+    ) {
         if (supportFragmentManager.findFragmentByTag(com.shreeramarchakaru.gysrayarmattapp.dialog.StartJapaPhoneDialog.TAG) != null) {
             return
+        }
+        val startJapaId = when {
+            fromBanner && bannerId.trim().isNotBlank() -> bannerId.trim()
+            else -> java.util.UUID.randomUUID().toString()
         }
         com.shreeramarchakaru.gysrayarmattapp.dialog.StartJapaPhoneDialog.newInstance(fromBanner = fromBanner)
             .setOnContinue {
                 if (fromBanner) {
-                    val id = bannerId.trim()
+                    val id = consumeId.trim().ifBlank { bannerId.trim() }
                     if (id.isNotBlank()) {
-                        com.shreeramarchakaru.gysrayarmattapp.common.SharedPref.getInstance(this)
-                            .addToStore(Constants.POPUP_BANNER_ID_CONSUMED, id)
+                        com.shreeramarchakaru.gysrayarmattapp.data.popup.PopupBannerStore
+                            .markConsumed(this, id)
                     }
-                    openJapaHomeForBannerGayatri()
-                } else {
-                    openJapaHome()
                 }
+                openJapaHomeForStartJapa(startJapaId)
             }
             .show(supportFragmentManager, com.shreeramarchakaru.gysrayarmattapp.dialog.StartJapaPhoneDialog.TAG)
     }
@@ -310,10 +319,10 @@ class HSVJMainActivity : BaseActivity(), BaseFragment.OnFragmentInteractionListe
     }
 
     /**
-     * Banner force-start: open Japa selection, then auto-start a new Gayatri japa → Sankalp.
+     * STARTJAPA: open Japa selection, then auto-start a new Gayatri japa → Sankalp.
      */
-    fun openJapaHomeForBannerGayatri() {
-        switchFragment(JapaHostFragment.newInstanceForBannerGayatri())
+    fun openJapaHomeForStartJapa(startJapaId: String) {
+        switchFragment(JapaHostFragment.newInstanceForStartJapa(startJapaId))
     }
 
     fun openJapaTracker() {
@@ -335,6 +344,10 @@ class HSVJMainActivity : BaseActivity(), BaseFragment.OnFragmentInteractionListe
 
     fun openPdf(title: String, url: String) {
         switchFragment(PdfReaderFragment.newInstance(title, url))
+    }
+
+    fun openVideoPlayer(title: String, url: String) {
+        switchFragment(VideoPlayerFragment.newInstance(title, url))
     }
 
     override fun onFragmentInteraction(aType: Int) {}

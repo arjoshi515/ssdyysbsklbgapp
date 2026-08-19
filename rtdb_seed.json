@@ -177,6 +177,22 @@
     }
   },
   "notifications": {
+    "all": {
+      "List": {
+        "1008": {
+          "deeplinkurl": "ALL##REDIRECT##JAPA",
+          "id": "1008",
+          "linktype": "1",
+          "status": "1",
+          "text": "Broadcast example visible to every user inbox",
+          "title": "GYS update",
+          "transdate": "4/1/2026 11:07:13 AM"
+        }
+      },
+      "count": 1,
+      "status_code": "0",
+      "status_desc": "Success"
+    },
     "_sample_userid_replace_me": {
       "List": {
         "1008": {

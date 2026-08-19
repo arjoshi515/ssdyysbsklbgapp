@@ -58,7 +58,7 @@ The app uses [Rtdb.DATABASE_URL](app/src/main/java/com/shreeramarchakaru/gysraya
    - `roleid`: `"732"` (feeds/popup path)
 4. New self-registered users default to `role: "user"`. Super Admin assigns `admin` / `superadmin` from **Admin → Manage users**.
 
-Inbox path is `notifications/{firebaseAuthUid}`. Push jobs land in `push_queue` (pending); send the FCM data message from **Engage → Messaging** (or a Cloud Function later).
+Inbox path is `notifications/{firebaseAuthUid}` merged with shared `notifications/all`. Push jobs land in `push_queue` (`targetTopic: all_users`); send the FCM data message from **Engage → Messaging** targeting topic **`all_users`** (or a Cloud Function later).
 
 ## App path map
 
@@ -67,9 +67,10 @@ Inbox path is `notifications/{firebaseAuthUid}`. Push jobs land in `push_queue` 
 | `home_common` | Hero, banners, quick menu, side menu (role-filtered via item `roles`) |
 | `feeds/{roleid}` | Feed list |
 | `popup_banner/{roleid}` | Home popup (`showhomepopup`, `imageurl`, `deeplinkurl`, `linktype`, `interval`, `banner_id`) |
-| `notifications/{uid}/List/{id}` | Inbox |
+| `notifications/{uid}/List/{id}` | Personal inbox + read state |
+| `notifications/all/List/{id}` | Shared broadcast inbox (all users, no role filter) |
 | `users/{uid}` | Profile + `role` + `roleid` + `fcmToken` |
-| `push_queue/{autoId}` | Super Admin queued FCM jobs (`status: pending`) |
+| `push_queue/{autoId}` | Super Admin queued FCM jobs (`targetTopic: all_users`, `status: pending`) |
 | `app_config` | Force-update dialog |
 | `about_us` / `privacy_policy` (top-level) | Static HTML content pages via `ALL##REDIRECT##Details##{key}` |
 | `upcomming_events` (top-level) | List content via `ALL##REDIRECT##EvENTS##upcomming_events` (feed-style) |

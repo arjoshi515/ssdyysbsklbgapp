@@ -68,22 +68,24 @@ Splash → `HSVJMainActivity` (edge-to-edge: status-bar spacer on topbar, nav-ba
 `HomeFragment` shows full-screen shimmer → `HomeConfigRepository.loadHomeConfig` + `FeedRepository.loadFeeds` → bind hero/banners/menu/feeds → hide shimmer.  
 Offline / RTDB miss: cache or `assets/offline_home_config.json`, then `withOfflineDefaults()` ensures JAPA + Bajane quick menu and About Us side item. Side menu uses RoleGate (`roles` CSV); Admin sees all except `roles: superadmin`-only; Admin hub injects for Admin + Super Admin.
 
-**Admin hub:** Super Admin → users/home/popup/force update/push; Admin + Super Admin → feeds + upcoming events (`TYPE_EVENTS` → `upcomming_events`).
+**Admin hub:** Super Admin → users/home/popup (`banner_id` + T/F + link autosuggest)/force update/push/inbox CMS; Admin + Super Admin → feeds + upcoming events (`TYPE_EVENTS` → `upcomming_events`). Link type (1–4) and `ALL##REDIRECT##…` fields use `AdminSuggestFields`. Inbox CMS add/edit/delete writes `notifications/all` (and user copies) without `push_queue`.
 
 ## Deep link / push
 
-FCM data → `AppFirebaseMessagingService` → upsert `notifications/{userid}/List/{notifyid}` (status `1`) + `NotificationRenderer` tray.  
+FCM topic `all_users` (all installs subscribe) / data → `AppFirebaseMessagingService` → upsert `notifications/{userid}/List/{notifyid}` (status `1`, `notifyid` falls back to FCM message id) + `NotificationRenderer` tray.  
+Admin Send now → `push_queue` (`targetUserId=all`, `targetTopic=all_users`) + `notifications/all` fan-out to every uid (no role filter). Live clients: `BroadcastNotificationWatcher` → tray + idempotent personal upsert (same `notifyid`). Inbox/tray taps pass `notifyid` and never insert a second row.  
 Tray tap (our PendingIntent) → `DeepLinking` → `HSVJMainActivity` (`pushdata`) → `DeeplinkHandler` (upsert+read `status=2` + route).  
 Tray tap (system notification+data while backgrounded) → launcher `SplashActivity` forwards FCM extras → same `DeeplinkHandler` path.  
-Inbox UI: toolbar bell → `PushInboxFragment` → `loadInbox` / tap → `markRead` → deeplink.  
+Inbox UI: toolbar bell → `PushInboxFragment` → merge `notifications/all` + personal / tap → `markRead` (personal copy) → deeplink.  
 Full contracts: `docs/PUSH_NOTIFICATIONS.md`.  
 HSVJMainActivity side menu / banners / inbox also call `DeeplinkHandler.handle`.
 
 In-app: `ALL##REDIRECT##<PAGE>` — known pages include JAPA, HOME, ADMIN, INBOX, etc.  
+**linktype 5:** YouTube or Instagram Reel URL → `VideoPlayerFragment` (black full-screen WebView, 16:9 video or 9:16 Short/Reel). Types 1–4 unchanged.  
 **Details:** `ALL##REDIRECT##Details##{pageKey}` → `ContentDetailsFragment` → single `imgurl`/`desc`/`title` (e.g. `about_us`). Missing → toast + `popBackStack`.  
 **Events list:** `ALL##REDIRECT##EvENTS##{pageKey}` → `ContentListFragment` → `StaticPageRepository.loadListPage` → RecyclerView + `FeedsAdapter` (e.g. `upcomming_events`); image click → `FeedDetailsFragment`. Missing/empty → empty list. Toolbar: `feedname`, else first item title.
 
-**Home popup banner (`popup_banner/{roleid}`):** shown when `showhomepopup=T`, image present, and `banner_id` ≠ SharedPref `POPUP_BANNER_ID_CONSUMED`. Non-dismissible (no X / outside tap). Click → `STARTJAPA` with `from_banner=true` → phone dialog → on success: store `banner_id`, `ForceStartJapaStore.save`, open `JapaHostFragment` (selection) → auto-create **new** Gayatri from template id=1 → Sankalp. Completion name/mobile dialog only if ForceStart active (banner path). Non-banner `STARTJAPA` does not set ForceStart.
+**Home popup banner (`popup_banner/{roleid}`):** shown when `showhomepopup=T`, image present, and consume-key (`banner_id`, else `imageurl`) is not in SharedPref `POPUP_BANNER_IDS_CONSUMED`. Outside tap does not dismiss. Close (X, when `closeBtn`) marks that id consumed. Click → `STARTJAPA` with `from_banner=true` → phone dialog → on success: consume `banner_id`, `ForceStartJapaStore.save`, generate/use unique `startJapaId` (banner uses `banner_id`; other STARTJAPA uses UUID) → `JapaHostFragment` auto-creates **new** Gayatri from template id=1 with `startJapaId` → Sankalp. Selection/history show **Japa Tracked** only when `startJapaId` is non-blank. Any STARTJAPA phone Continue sets ForceStart; completing that tracked japa shows name/mobile/count sheet submit. Normal JAPA menu does not set ForceStart and does not show the submit dialog.
 
 ## Navigation actions (graph)
 

@@ -72,6 +72,9 @@ class JapaAdapter(
             binding.root.setOnClickListener {
                 onJapaClick(japa)
             }
+
+            binding.tvJapaTracked.visibility =
+                if (japa.isJapaTracked) android.view.View.VISIBLE else android.view.View.GONE
         }
     }
 

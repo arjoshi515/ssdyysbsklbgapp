@@ -7,6 +7,7 @@
     <string name="login_or_profile">Login / Profile</string>
     <string name="browser">Browser</string>
     <string name="pdf">PDF</string>
+    <string name="video_player">Video</string>
     <string name="inbox_empty_placeholder">No notifications yet. Push inbox will list FCM messages here.</string>
 
         <!-- Language Selection -->
@@ -368,6 +369,7 @@
     <string name="manage_events">Upcoming events</string>
     <string name="manage_popup">Popup banner</string>
     <string name="manage_push">Push queue</string>
+    <string name="manage_inbox">Notification inbox</string>
     <string name="manage_force_update">Force update</string>
     <string name="min_version_code">Min version code (e.g. 2)</string>
     <string name="force_update_tf">Force update (T/F)</string>
@@ -392,6 +394,7 @@
     <string name="push_type">type (image or text)</string>
     <string name="push_enqueue">Enqueue push</string>
     <string name="push_required_fields">Title and message are required</string>
+    <string name="push_audience_all">Sent to all application users. No role filter. Devices subscribe to FCM topic all_users.</string>
     <string name="push_select_user">Target user (Firebase Auth UID)</string>
     <string name="push_select_user_hint">Select a user…</string>
     <string name="push_select_user_required">Please select a target user</string>
@@ -404,16 +407,31 @@
     <string name="push_schedule_at">Scheduled: %1$s</string>
     <string name="push_schedule_required">Pick a future date and time</string>
     <string name="push_schedule_future">Please choose a future date and time</string>
-    <string name="push_queued">Saved to push_queue (+ inbox if target user set). Copy fields to Firebase Console Messaging, or drain push_queue with a Cloud Function.</string>
-    <string name="push_queued_now">Queued as pending (+ inbox). Send via Console or Cloud Function.</string>
-    <string name="push_queued_scheduled">Scheduled for %1$s (status=scheduled). A Cloud Function should send at that time.</string>
+    <string name="push_queued">Saved to push_queue for all users (topic all_users). Send now also writes the shared inbox. Copy fields to Firebase Console Messaging targeting topic all_users, or drain push_queue with a Cloud Function.</string>
+    <string name="push_queued_now">Queued for all users (+ shared inbox). Target FCM topic all_users in Console, or drain with a Cloud Function.</string>
+    <string name="push_queued_scheduled">Scheduled for %1$s (status=scheduled). A Cloud Function should send to topic all_users at that time.</string>
     <string name="admin_saved">Saved</string>
     <string name="admin_only">Admin access required</string>
     <string name="add_item">Add item</string>
     <string name="delete_item">Delete</string>
     <string name="image_url">Image URL</string>
     <string name="link_url">Link URL</string>
-    <string name="link_type">Link type (1-4)</string>
+    <string name="link_type">Link type (1-5)</string>
+    <string name="link_type_in_app">1 — In-app (ALL##REDIRECT##…)</string>
+    <string name="link_type_webview">2 — WebView</string>
+    <string name="link_type_external">3 — External browser</string>
+    <string name="link_type_pdf">4 — PDF</string>
+    <string name="link_type_video">5 — YouTube / Instagram Reel</string>
+    <string name="tf_true">T</string>
+    <string name="tf_false">F</string>
+    <string name="popup_banner_id">Banner ID</string>
+    <string name="popup_close_btn">Close button (T/F)</string>
+    <string name="add_notification">Add notification</string>
+    <string name="edit_notification">Edit notification</string>
+    <string name="delete_notification">Delete notification</string>
+    <string name="delete_notification_confirm">Delete this notification from the shared inbox?</string>
+    <string name="inbox_status">Status (1 unread / 2 read)</string>
+    <string name="inbox_required">Title and message are required</string>
     <string name="roles_csv">Roles (comma: user,admin,superadmin) empty=all</string>
     <string name="order">Order</string>
     <string name="interval_sec">Interval</string>
@@ -460,6 +478,7 @@
     <string name="status_not_started">Not Started</string>
     <string name="hint_tap_to_continue">Tap to continue</string>
     <string name="hint_tap_to_start">Tap to start</string>
+    <string name="japa_tracked">Japa Tracked</string>
     <string name="hint_completed">View Details</string>
     <string name="label_count_format">%1$d</string>
     <string name="label_total_count_format">Total: %1$s</string>

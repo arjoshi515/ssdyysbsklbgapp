@@ -3,7 +3,7 @@
 ## ui/
 
 **Purpose:** Shipping feature screens — Activities, Fragments, DialogFragments, Adapters, ViewModels.  
-**Owners:** `auth`, `splash`, `selection` (+ `sankalp`, `adapter/JapaAdapter`), `japa`, `history` (+ `adapter/HistoryAdapter`), `settings`, `feeds`, `content` (`ContentDetailsFragment`, `ContentListFragment`), `MainActivity`, `ui.BaseActivity`.  
+**Owners:** `auth`, `splash`, `selection` (+ `sankalp`, `adapter/JapaAdapter`), `japa`, `history` (+ `adapter/HistoryAdapter`), `settings`, `feeds`, `content` (`ContentDetailsFragment`, `ContentListFragment`), `admin` (`AdminHubFragment`, `AdminSuggestFields`, `AdminInboxFragment`), `web` (`WebViewFragment`, `PdfReaderFragment`, `VideoPlayerFragment`, `YouTubePlayerHelper`), `MainActivity`, `ui.BaseActivity`.  
 **Do:** Keep UI thin; observe LiveData; navigate via NavController / Safe Args / matching bottom-nav IDs. Prefer `ui.BaseActivity` + `utils.common.BaseFragment` for new screens. Follow `.cursor/rules/*.mdc`.  
 **Don't:** Call DAO directly; hardcode user-facing strings/colors; treat `japaFragment` as a bottom tab; extend root BaseActivity for new features.
 
@@ -26,6 +26,12 @@ SettingsFragment currently extends plain `Fragment` — OK until shared fragment
 **Purpose:** `JapaRepository` — IO dispatch, logging, feature-facing API.  
 **Do:** All Room access from ViewModels goes through here.  
 **Don't:** Hold View/Activity references.
+
+## data/popup + data/forcejapa
+
+**Purpose:** `PopupBannerStore` (consumed `banner_id` set); `ForceStartJapaStore` (STARTJAPA sheet-submit session after phone continue).  
+**Do:** Persist via EncryptedSharedPreferences `Constants` keys.  
+**Don't:** Call from Room DAOs.
 
 ## common/
 

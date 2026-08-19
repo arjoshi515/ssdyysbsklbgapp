@@ -510,7 +510,11 @@ https://drive.google.com/uc?export=view&id=1y2hmiEsI5I-2qBMo6by2PheYR4yO7DA2
 youtube_side_menu
 https://drive.google.com/uc?export=view&id=1kWQ8KGFThCopf0pn48mD2cJcU3QFZ6z9
 
+popup_banner
+https://drive.google.com/uc?export=view&id=1kVTfrgVy7pvCXdXCPreMMhYEmcEmOlU3
 
+
+https://drive.google.com/file/d/1kVTfrgVy7pvCXdXCPreMMhYEmcEmOlU3/view?usp=sharing
 https://drive.google.com/file/d/1Rar_NZ-UtLsjhFXxc91uM8b6f3641zun/view?usp=sharing
 https://drive.google.com/file/d/1g-y_UEdiPP9r_D_cmzSrVv1QAMBXnWvD/view?usp=sharing
 C:\Program Files\Java\jdk-17\bin
@@ -659,3 +663,77 @@ the object will dynamic depeinding on object call object contains and show it ap
 When the user clicks the popup banner, it should redirect to the mobile number entry popup and then navigate to the Sankalp page.
 here we have to update one thing direct not navigate to sanklap page go to japa selection page automatically preform clike on gayatri japa button go to Sankalp page means we will start new japa other wise it will pic existing one 
 
+
+
+Push notifications can be successfully composed and sent from **Firebase Console → Cloud Messaging**, but they are not appearing in the application’s notification inbox.
+Please investigate and configure a common notification mechanism so that notifications are displayed in the inbox for all application users, without applying any role-based restrictions. Ensure that the notification is received, stored, and displayed correctly for every eligible user. A common FCM topic can be used for broadcast notifications if it aligns with the existing application architecture.
+please edit admin push notifcation  to send for all users
+
+
+from the above are able to send and reviec pushe notification from **Firebase Console → Cloud Messaging**, but they are not appearing in the application’s notification inbox.
+
+if we are above to send froma adminin app side we are unable to get push notifcation but in notification inbox we are able to get
+on send notfication to all we are getting notification inbox onclicking we getting dubalicat record no how mean time we clik please fix the issue
+
+for popup banner we have added close button with paramter closeBtn if it is true show close button else hide 
+
+if we are redirection to STARTJAPA when added phone number and and started japa and do not show again popup banner and if close button click also do not show popup banner 
+
+in admin page show auto suggesting link type with redirection like 1(in app redirection) and link url ALL##REDIRECT##JAPA and show T/F amd please add notificaiton inbox related add, edit delet options
+
+--------
+In the Admin page, add an auto-suggestion field for the link type and redirection options:
+
+In-app redirection
+
+Link URL format: ALL##REDIRECT##JAPA
+
+Display the corresponding T/F value.
+
+Additionally, add the following notification inbox management options in the Admin page:
+
+Add notification.
+
+Edit notification.
+
+Delete notification.
+
+Please ensure that the link type, redirection format, and notification inbox actions follow the existing application architecture and do not affect other features
+
+----
+
+For the popup banner, add a closeBtn parameter. Display the close button when closeBtn is true; otherwise, hide it.
+
+When the user is redirected to STARTJAPA, enters a phone number, and starts the Japa process, do not display the popup banner again. Similarly, if the user taps the close button, prevent the popup banner from appearing again.
+
+Store and compare the banner’s updatedAT/version; show it again only when the banner data changes.
+
+Ensure all other Japa flows remain unaffected.
+
+-------
+the redirected from STARTJAPA and showing the mobile number entry popup and then navigated to the Sankalp page. After completing Japa, the user’s name and mobile number should be displayed.
+
+This flow should apply only when the user enters their mobile number through the banner popup with STARTJAPA redirection. The banner popup should remain visible until the banner-initiated Japa flow begins. Once Japa starts or completed sankalp moved to japa page, the banner popup must no longer be displayed it come back or reopen the app and should not be dismissible (dismissPopup = false) .
+
+Maintain a flag to track whether the mobile number entry popup was opened through the banner flow. Only Japa sessions initiated from this banner flow should display the user’s name and mobile number after completion. For all other Japa flows, the name and mobile number popup should not be shown.
+
+The flag must also ensure that this behavior occurs only once and that the corresponding submission record is saved correctly.
+
+banner popup with STARTJAPA redirection -> showing the mobile number entry popup(menual or getting if user is loggedin) clicking on cointinue getting data from the sheet and keep it -> navigated to the Sankalp page -> After completing Japa -> user’s name and mobile number(enteryed in mobile no. or from sheet) submit japa count with all data is saved in sheet 
+------
+
+The flow described above has already been implemented. The remaining requirement is to handle the banner’s close button while preserving the existing flow.
+
+The banner should follow the same behavior described above.
+
+Once the user starts the banner-initiated Japa flow or closes the banner using the defined close button, the banner should not be displayed again.
+
+Use the updatedAt parameter to determine whether the banner should be shown or hidden based on the latest date and time.
+
+If the backend updates or changes the banner data, the banner visibility should be evaluated again using the updated updatedAt value.
+
+The existing flag-based logic must continue to ensure that only the banner-initiated Japa flow displays the user’s name and mobile number after completion.
+
+All other Japa flows must continue without displaying the name and mobile number popup.
+
+The submission record must continue to be saved correctly, and the banner flow should be triggered only once for each applicable banner update.

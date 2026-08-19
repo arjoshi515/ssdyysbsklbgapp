@@ -17,6 +17,7 @@ Local-first app. Retrofit is a Gradle dependency; **no network API modules exist
 | Operation | Repository method | DAO method(s) | Return |
 |-----------|-------------------|---------------|--------|
 | Add japa | `addJapa` | `insertJapa` | suspend `Long` |
+| STARTJAPA auto Gayatri | `JapaSelectionViewModel.startNewGayatriForStartJapa(startJapaId)` | `insertJapa` (template id=1 + `startJapaId`) | navigates Sankalp |
 | List all | `getAllJapas` | `getAllJapas` | `LiveData<List<Japa>>` |
 | Get by id | `getJapaById` | `getJapaById` | suspend `Japa?` |
 | Update count | `updateJapaCount` | `updateJapaCount` | suspend Unit |
@@ -64,11 +65,15 @@ None. When added, document: method, path, caller, request/response models under 
 
 | Operation | Repository method | Path / source | Return |
 |-----------|-------------------|---------------|--------|
-| Inbox list | `NotificationInboxRepository.loadInbox` | `notifications/{userid}` (logical req: userid, roleid) | `InboxListResponse` |
-| Mark read | `NotificationInboxRepository.markRead` | `List/{id}/status` = `"2"` | `MarkReadResponse` |
-| Upsert from push | `upsertFromPush` | same List path; keeps status if already `"2"` | Unit |
-| Token sync | `FcmTokenStore.syncToRealtimeDb` | `users/{userid}/fcmToken` | Unit |
-| Enqueue (superadmin) | `AdminContentRepository.enqueuePush` | `push_queue` (+ `fcmToken`) + inbox row | Unit |
+| Inbox list | `NotificationInboxRepository.loadInbox` | `notifications/all` + `notifications/{userid}` (merged; no role filter) | `InboxListResponse` |
+| Mark read | `NotificationInboxRepository.markRead` | personal `List/{id}` copy, status `"2"` | `MarkReadResponse` |
+| Upsert from push | `upsertFromPush` | personal List path; reuse id or title+text+link; keeps status if already `"2"` | Unit |
+| Broadcast tray | `BroadcastNotificationWatcher.start` | listen `notifications/all/List` (new children only) | Unit |
+| Token sync | `FcmTokenStore.syncToRealtimeDb` | `users/{userid}/fcmToken` + subscribe topic `all_users` | Unit |
+| Enqueue (superadmin) | `AdminContentRepository.enqueuePush` | `push_queue` (`targetTopic=all_users`) + `notifications/all` fan-out | Unit |
+| Inbox CMS load | `loadBroadcastInbox` | `notifications/all/List` | `List<InboxMessage>` |
+| Inbox CMS upsert | `upsertBroadcastInbox` | `notifications/all` + fan-out to `users/{uid}` | Unit |
+| Inbox CMS delete | `deleteBroadcastInbox` | remove `List/{id}` from `all` + each uid | Unit |
 | Load/save events | `loadEvents` / `saveEvents` | `upcomming_events` | `List<FeedItem>` / Unit |
 
 Docs: `docs/PUSH_NOTIFICATIONS.md`.

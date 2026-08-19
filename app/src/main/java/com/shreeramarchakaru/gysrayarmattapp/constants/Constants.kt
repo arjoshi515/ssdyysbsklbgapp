@@ -4,6 +4,9 @@ object Constants {
 
     const val PUSHTOKEN = "pushtoken"
 
+    /** FCM topic every device joins for broadcast / Console campaigns. */
+    const val FCM_TOPIC_ALL_USERS = "all_users"
+
     const val LANGUAGE = "language"
 
     const val PROMOTECONTENT = "promocontent"
@@ -38,5 +41,8 @@ object Constants {
 
     /** Last popup `banner_id` for which the banner-triggered japa flow was started. */
     const val POPUP_BANNER_ID_CONSUMED = "popup_banner_id_consumed"
+
+    /** Newline-separated set of popup `banner_id`s that must not be shown again. */
+    const val POPUP_BANNER_IDS_CONSUMED = "popup_banner_ids_consumed"
 
 }

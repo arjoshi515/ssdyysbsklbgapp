@@ -6,12 +6,10 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ArrayAdapter
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.RadioButton
 import android.widget.RadioGroup
-import android.widget.Spinner
 import android.widget.TextView
 import android.widget.Toast
 import androidx.lifecycle.lifecycleScope
@@ -20,8 +18,6 @@ import com.shreeramarchakaru.gysrayarmattapp.BaseFragment
 import com.shreeramarchakaru.gysrayarmattapp.R
 import com.shreeramarchakaru.gysrayarmattapp.constants.HeaderTypes
 import com.shreeramarchakaru.gysrayarmattapp.data.firebase.AdminContentRepository
-import com.shreeramarchakaru.gysrayarmattapp.data.firebase.AuthRepository
-import com.shreeramarchakaru.gysrayarmattapp.data.models.firebase.AppUser
 import com.shreeramarchakaru.gysrayarmattapp.utils.LogUtils
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
@@ -30,15 +26,14 @@ import java.util.Locale
 
 /**
  * Super Admin push queue form.
- * Target users are loaded from RTDB `users/` ([AuthRepository.listUsers]) — keys are Firebase Auth UIDs.
+ * Broadcasts to every application user (FCM topic `all_users` + shared inbox).
+ * No per-user or role targeting.
  */
 class AdminPushFragment : BaseFragment() {
 
     private val repo by lazy { AdminContentRepository(context = requireContext().applicationContext) }
-    private val users = mutableListOf<AppUser>()
     private var scheduledAtMillis: Long? = null
 
-    private lateinit var userSpinner: Spinner
     private lateinit var scheduleGroup: RadioGroup
     private lateinit var radioSendNow: RadioButton
     private lateinit var radioSchedule: RadioButton
@@ -62,16 +57,27 @@ class AdminPushFragment : BaseFragment() {
                 if (default.isNotEmpty()) setText(default)
             }
 
-        val lblUsers = TextView(requireContext()).apply {
-            text = getString(R.string.push_select_user)
-            setPadding(0, 0, 0, 8)
+        val lblAudience = TextView(requireContext()).apply {
+            text = getString(R.string.push_audience_all)
+            setPadding(0, 0, 0, 24)
         }
-        userSpinner = Spinner(requireContext())
 
         val etTitle = field(R.string.push_title)
         val etMsg = field(R.string.push_message)
-        val etLink = field(R.string.link_url, "ALL##REDIRECT##JAPA")
-        val etLinkType = field(R.string.link_type, "1")
+        val etLink = AdminSuggestFields.autoComplete(
+            requireContext(),
+            null,
+            getString(R.string.link_url),
+            "ALL##REDIRECT##JAPA",
+            AdminSuggestFields.REDIRECT_URLS
+        )
+        val etLinkType = AdminSuggestFields.autoComplete(
+            requireContext(),
+            null,
+            getString(R.string.link_type),
+            AdminSuggestFields.displayLinkType(requireContext(), "1"),
+            AdminSuggestFields.linkTypeLabels(requireContext())
+        )
         val etImg = field(R.string.push_imagepath)
         val etNotifyType = field(R.string.push_notifytype, "update")
         val etNotifyId = field(R.string.push_notifyid)
@@ -121,7 +127,7 @@ class AdminPushFragment : BaseFragment() {
         }
 
         listOf(
-            lblUsers, userSpinner,
+            lblAudience,
             etTitle, etMsg, etLink, etLinkType, etImg,
             etNotifyType, etNotifyId, etCode, etType,
             lblWhen, scheduleGroup, btnPickSchedule, tvScheduleValue,
@@ -133,7 +139,7 @@ class AdminPushFragment : BaseFragment() {
                 title = etTitle.text.toString().trim(),
                 message = etMsg.text.toString().trim(),
                 linkurl = etLink.text.toString().trim(),
-                linktype = etLinkType.text.toString().trim(),
+                linktype = AdminSuggestFields.storedLinkType(etLinkType.text.toString()),
                 imagepath = etImg.text.toString().trim(),
                 notifytype = etNotifyType.text.toString().trim(),
                 notifyid = etNotifyId.text.toString().trim(),
@@ -152,48 +158,6 @@ class AdminPushFragment : BaseFragment() {
                 )
             )
         }
-    }
-
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
-        loadUsers()
-    }
-
-    private fun loadUsers() {
-        viewLifecycleOwner.lifecycleScope.launch {
-            try {
-                val list = AuthRepository.getInstance(requireContext()).listUsers()
-                    .filter { it.uid.isNotBlank() }
-                    .sortedBy { it.displayName.ifBlank { it.email }.lowercase(Locale.getDefault()) }
-                users.clear()
-                users.addAll(list)
-                val labels = mutableListOf(getString(R.string.push_select_user_hint))
-                labels.addAll(
-                    list.map { u ->
-                        val name = u.displayName.ifBlank { "-" }
-                        val email = u.email.ifBlank { "-" }
-                        "$name · $email · ${u.uid}"
-                    }
-                )
-                userSpinner.adapter = ArrayAdapter(
-                    requireContext(),
-                    android.R.layout.simple_spinner_dropdown_item,
-                    labels
-                )
-                if (list.isEmpty()) {
-                    Toast.makeText(requireContext(), R.string.push_no_users, Toast.LENGTH_LONG).show()
-                }
-            } catch (e: Exception) {
-                LogUtils.logException(e)
-                Toast.makeText(requireContext(), e.message, Toast.LENGTH_LONG).show()
-            }
-        }
-    }
-
-    private fun selectedUserId(): String {
-        val index = userSpinner.selectedItemPosition - 1
-        if (index !in users.indices) return ""
-        return users[index].uid
     }
 
     private fun pickDateTime() {
@@ -250,11 +214,6 @@ class AdminPushFragment : BaseFragment() {
             Toast.makeText(requireContext(), R.string.push_required_fields, Toast.LENGTH_SHORT).show()
             return
         }
-        val uid = selectedUserId()
-        if (uid.isBlank()) {
-            Toast.makeText(requireContext(), R.string.push_select_user_required, Toast.LENGTH_SHORT).show()
-            return
-        }
         val sendNow = scheduleGroup.checkedRadioButtonId == radioSendNow.id
         val whenMillis = scheduledAtMillis
         if (!sendNow && (whenMillis == null || whenMillis <= System.currentTimeMillis())) {
@@ -264,7 +223,6 @@ class AdminPushFragment : BaseFragment() {
         viewLifecycleOwner.lifecycleScope.launch {
             try {
                 repo.enqueuePush(
-                    targetUserId = uid,
                     title = title,
                     message = message,
                     linkurl = linkurl,

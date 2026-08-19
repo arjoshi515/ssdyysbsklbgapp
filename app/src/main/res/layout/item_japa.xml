@@ -103,6 +103,24 @@
                 app:trackCornerRadius="@dimen/padding_tiny"
                 app:trackThickness="@dimen/progress_thickness_small" />
 
+            <TextView
+                android:id="@+id/tvJapaTracked"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_small"
+                android:text="@string/japa_tracked"
+                android:textColor="@color/primary_accent"
+                android:textSize="@dimen/text_size_small"
+                android:textStyle="bold"
+                android:visibility="gone"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@+id/llActionHint"
+                app:layout_constraintHorizontal_bias="0"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/progressBar"
+                tools:text="Japa Tracked"
+                tools:visibility="visible" />
+
             <!-- Action Hint Label with Arrow -->
             <LinearLayout
                 android:id="@+id/llActionHint"
@@ -111,6 +129,7 @@
                 android:layout_marginTop="@dimen/margin_small"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
+                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/progressBar">
 

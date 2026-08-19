@@ -17,6 +17,7 @@ object FcmTokenStore {
 
     suspend fun syncToRealtimeDb(context: Context, token: String? = null) {
         try {
+            subscribeToBroadcastTopic()
             val resolved = token
                 ?: SharedPref.getInstance(context).getFromStore(Constants.PUSHTOKEN).ifBlank {
                     FirebaseMessaging.getInstance().token.await()
@@ -31,6 +32,21 @@ object FcmTokenStore {
                 .child("fcmToken")
                 .setValue(resolved)
                 .await()
+        } catch (e: Exception) {
+            LogUtils.logException(e)
+        }
+    }
+
+    /**
+     * All app installs join [Constants.FCM_TOPIC_ALL_USERS] so Console / queue
+     * broadcasts reach every device with no role filter.
+     */
+    suspend fun subscribeToBroadcastTopic() {
+        try {
+            FirebaseMessaging.getInstance()
+                .subscribeToTopic(Constants.FCM_TOPIC_ALL_USERS)
+                .await()
+            LogUtils.logE("FCM", "subscribed topic=${Constants.FCM_TOPIC_ALL_USERS}")
         } catch (e: Exception) {
             LogUtils.logException(e)
         }

@@ -39,8 +39,9 @@ class JapaSelectionFragment : BaseFragment() {
         setupClickListeners()
 
         if (savedInstanceState == null) {
-            if (findJapaHost()?.consumeAutoStartBannerGayatri() == true) {
-                viewModel.startNewGayatriForBanner()
+            val startJapaId = findJapaHost()?.consumeAutoStartGayatri()
+            if (!startJapaId.isNullOrBlank()) {
+                viewModel.startNewGayatriForStartJapa(startJapaId)
             }
         }
 

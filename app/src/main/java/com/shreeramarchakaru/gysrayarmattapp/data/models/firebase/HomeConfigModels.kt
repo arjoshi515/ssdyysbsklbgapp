@@ -92,7 +92,8 @@ data class PopupBannerData(
     val deeplinkurl: String = "",
     val linktype: String = "1",
     /** When set, popup is shown once per device until this id changes. */
-    val banner_id: String = ""
+    val banner_id: String = "",
+    val closeBtn: String = ""
 )
 
 data class PopupBannerResponse(

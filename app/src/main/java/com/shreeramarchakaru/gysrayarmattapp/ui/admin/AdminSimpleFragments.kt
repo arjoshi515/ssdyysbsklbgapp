@@ -66,39 +66,74 @@ class AdminPopupFragment : BaseFragment() {
             orientation = LinearLayout.VERTICAL
             setPadding(48, 48, 48, 48)
         }
-        val etShow = EditText(requireContext()).apply { hint = getString(R.string.show_popup); setText("T") }
-        val etUrl = EditText(requireContext()).apply { hint = getString(R.string.image_url) }
-        val etInterval = EditText(requireContext()).apply { hint = getString(R.string.interval_sec); setText("30") }
-        val etLink = EditText(requireContext()).apply {
-            hint = getString(R.string.link_url)
-            setText("ALL##REDIRECT##JAPA")
+        val etBannerId = EditText(requireContext()).apply {
+            hint = getString(R.string.popup_banner_id)
         }
-        val etType = EditText(requireContext()).apply { hint = getString(R.string.link_type); setText("1") }
+        val etShow = AdminSuggestFields.autoComplete(
+            requireContext(),
+            null,
+            getString(R.string.show_popup),
+            AdminSuggestFields.displayTf(requireContext(), "T"),
+            AdminSuggestFields.tfLabels(requireContext())
+        )
+        val etUrl = EditText(requireContext()).apply { hint = getString(R.string.image_url) }
+        val etInterval = EditText(requireContext()).apply {
+            hint = getString(R.string.interval_sec)
+            setText("30")
+        }
+        val etLink = AdminSuggestFields.autoComplete(
+            requireContext(),
+            null,
+            getString(R.string.link_url),
+            "ALL##REDIRECT##STARTJAPA",
+            AdminSuggestFields.REDIRECT_URLS
+        )
+        val etType = AdminSuggestFields.autoComplete(
+            requireContext(),
+            null,
+            getString(R.string.link_type),
+            AdminSuggestFields.displayLinkType(requireContext(), "1"),
+            AdminSuggestFields.linkTypeLabels(requireContext())
+        )
+        val etClose = AdminSuggestFields.autoComplete(
+            requireContext(),
+            null,
+            getString(R.string.popup_close_btn),
+            AdminSuggestFields.displayTf(requireContext(), "F"),
+            AdminSuggestFields.tfLabels(requireContext())
+        )
         val btn = com.google.android.material.button.MaterialButton(requireContext()).apply {
             text = getString(R.string.save_changes)
         }
-        listOf(etShow, etUrl, etInterval, etLink, etType, btn).forEach { root.addView(it) }
+        listOf(
+            etBannerId, etShow, etUrl, etInterval, etLink, etType, etClose, btn
+        ).forEach { root.addView(it) }
 
         viewLifecycleOwner.lifecycleScope.launch {
             val roleid = AuthRepository.getInstance(requireContext()).getCurrentAppUser().roleid
             val existing = repo.loadPopup(roleid)
-            etShow.setText(existing.showhomepopup)
+            etBannerId.setText(existing.banner_id)
+            etShow.setText(AdminSuggestFields.displayTf(requireContext(), existing.showhomepopup))
             etUrl.setText(existing.imageurl)
             etInterval.setText(existing.interval)
-            etLink.setText(existing.deeplinkurl)
-            etType.setText(existing.linktype)
+            etLink.setText(
+                existing.deeplinkurl.ifBlank { "ALL##REDIRECT##STARTJAPA" }
+            )
+            etType.setText(AdminSuggestFields.displayLinkType(requireContext(), existing.linktype))
+            etClose.setText(AdminSuggestFields.displayTf(requireContext(), existing.closeBtn.ifBlank { "F" }))
             btn.setOnClickListener {
                 viewLifecycleOwner.lifecycleScope.launch {
                     try {
                         repo.savePopup(
                             roleid,
                             PopupBannerData(
-                                showhomepopup = etShow.text.toString().trim(),
+                                showhomepopup = AdminSuggestFields.storedTf(etShow.text.toString()),
                                 imageurl = etUrl.text.toString().trim(),
                                 interval = etInterval.text.toString().trim(),
                                 deeplinkurl = etLink.text.toString().trim(),
-                                linktype = etType.text.toString().trim(),
-                                banner_id = existing.banner_id
+                                linktype = AdminSuggestFields.storedLinkType(etType.text.toString()),
+                                banner_id = etBannerId.text.toString().trim(),
+                                closeBtn = AdminSuggestFields.storedTf(etClose.text.toString())
                             )
                         )
                         Toast.makeText(requireContext(), R.string.admin_saved, Toast.LENGTH_SHORT).show()
@@ -109,7 +144,16 @@ class AdminPopupFragment : BaseFragment() {
                 }
             }
         }
-        return root
+        return android.widget.ScrollView(requireContext()).apply {
+            isFillViewport = true
+            addView(
+                root,
+                ViewGroup.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT
+                )
+            )
+        }
     }
 }
 

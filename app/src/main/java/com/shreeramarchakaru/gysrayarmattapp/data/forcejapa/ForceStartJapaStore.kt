@@ -10,8 +10,9 @@ import org.json.JSONObject
 import java.io.File
 
 /**
- * Persists force-start japa session (phone dialog → search → complete → ApiClient.update).
+ * Persists STARTJAPA session (phone dialog → search → complete → ApiClient update/insert).
  * SharedPref flag + local file `forcestartjapa.json`.
+ * Set for every STARTJAPA phone continue; not used by the normal JAPA menu.
  */
 object ForceStartJapaStore {
 

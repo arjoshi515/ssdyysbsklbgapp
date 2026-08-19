@@ -42,6 +42,8 @@ class HistoryAdapter(
         fun bind(japa: Japa) {
             binding.japa = japa
             binding.executePendingBindings()
+            binding.tvJapaTracked.visibility =
+                if (japa.isJapaTracked) android.view.View.VISIBLE else android.view.View.GONE
         }
     }
 

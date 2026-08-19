@@ -190,14 +190,17 @@ class HomeFragment : BaseFragment(), AppUpdateDialog.IUpdateCallback {
             val data = popup.data
             if (!data.showhomepopup.equals("T", ignoreCase = true)) return
             if (data.imageurl.isBlank()) return
-            val bannerId = data.banner_id.trim()
-            if (bannerId.isNotBlank()) {
-                val consumed = com.shreeramarchakaru.gysrayarmattapp.common.SharedPref
-                    .getInstance(requireContext())
-                    .getFromStore(com.shreeramarchakaru.gysrayarmattapp.constants.Constants.POPUP_BANNER_ID_CONSUMED)
-                if (bannerId == consumed) return
+            val consumeId = com.shreeramarchakaru.gysrayarmattapp.data.popup.PopupBannerStore
+                .consumeKey(data.banner_id, data.imageurl)
+            if (consumeId.isNotBlank() &&
+                com.shreeramarchakaru.gysrayarmattapp.data.popup.PopupBannerStore
+                    .isConsumed(requireContext(), consumeId)
+            ) {
+                return
             }
             withContext(Dispatchers.Main) {
+                if (!isAdded) return@withContext
+                if (childFragmentManager.findFragmentByTag(TAG_HOME_BANNER) != null) return@withContext
                 showHomePopup(data)
             }
         } catch (e: Exception) {
@@ -208,6 +211,8 @@ class HomeFragment : BaseFragment(), AppUpdateDialog.IUpdateCallback {
     private fun showHomePopup(data: com.shreeramarchakaru.gysrayarmattapp.data.models.firebase.PopupBannerData) {
         if (!isAdded) return
         try {
+            val consumeId = com.shreeramarchakaru.gysrayarmattapp.data.popup.PopupBannerStore
+                .consumeKey(data.banner_id, data.imageurl)
             val payload = JSONObject().apply {
                 put("deeplinkurl", data.deeplinkurl)
                 put("linkurl", data.deeplinkurl)
@@ -221,9 +226,10 @@ class HomeFragment : BaseFragment(), AppUpdateDialog.IUpdateCallback {
             dialog.arguments = Bundle().apply {
                 putString("imageUrl", data.imageurl)
                 putString("data", payload.toString())
-                putString("screen_name", "HomePopup")
+                putString("closeBtn", data.closeBtn)
+                putString("banner_id", consumeId)
             }
-            dialog.show(childFragmentManager, "HomeBannerDialog")
+            dialog.show(childFragmentManager, TAG_HOME_BANNER)
         } catch (e: Exception) {
             LogUtils.logException(e)
         }
@@ -348,6 +354,7 @@ class HomeFragment : BaseFragment(), AppUpdateDialog.IUpdateCallback {
 
     companion object {
         private const val TAG_APP_UPDATE = "AppUpdateDialog"
+        private const val TAG_HOME_BANNER = "HomeBannerDialog"
     }
 
     private fun startAutoScroll() {

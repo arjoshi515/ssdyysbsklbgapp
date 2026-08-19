@@ -17,5 +17,11 @@ data class Japa(
     val isStarted: Boolean = false, // New field to track if japa is started
     val completedAt: Long? = null, // Track completion time
     val createdAt: Long = System.currentTimeMillis(),
-    val updatedAt: Long = System.currentTimeMillis()
-)
+    val updatedAt: Long = System.currentTimeMillis(),
+    /** Non-blank only when this japa was created from a STARTJAPA redirect. */
+    @androidx.room.ColumnInfo(defaultValue = "")
+    val startJapaId: String = ""
+) {
+    val isJapaTracked: Boolean
+        get() = startJapaId.isNotBlank()
+}

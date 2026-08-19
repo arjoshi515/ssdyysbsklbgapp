@@ -3,6 +3,7 @@ package com.shreeramarchakaru.gysrayarmattapp.ui.japatracker
 import android.app.AlertDialog
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -15,6 +16,7 @@ import android.widget.PopupMenu
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContentProviderCompat.requireContext
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.floatingactionbutton.FloatingActionButton
@@ -55,7 +57,8 @@ class MainJapaTrackerActivity : AppCompatActivity() {
         adapter = RecordAdapter(
             mutableListOf(),
             { record -> showRecordDialog(record) },
-            { phoneNo -> launchDialPad(phoneNo) }
+            { phoneNo -> launchDialPad(phoneNo) },
+            { phoneNo -> launchDialPadWA(phoneNo) }
         )
         recyclerView.layoutManager = LinearLayoutManager(this)
         recyclerView.adapter = adapter
@@ -336,6 +339,31 @@ class MainJapaTrackerActivity : AppCompatActivity() {
         try {
             LogUtils.logE("", "phoneNo : $phoneNo")
             startActivity(Intent(Intent.ACTION_DIAL, ("tel:$phoneNo").toUri()))
+        } catch (e: ActivityNotFoundException) {
+            LogUtils.logException(e)
+        }
+    }
+
+    fun launchDialPadWA(phoneNo: String?) {
+        try {
+
+
+            val phoneNumber = "91$phoneNo"
+            val message = "Hello! We’ve launched the Gayatri Japa app. Please install and start using it. Thank you! \n https://play.google.com/store/apps/details?id=com.shreeramarchakaru.gysrayarmattapp"
+
+            val url = "https://wa.me/$phoneNumber?text=${Uri.encode(message)}"
+
+            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+
+            try {
+                startActivity(intent)
+            } catch (e: ActivityNotFoundException) {
+                Toast.makeText(
+                    this,
+                    "WhatsApp is not installed",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
         } catch (e: ActivityNotFoundException) {
             LogUtils.logException(e)
         }

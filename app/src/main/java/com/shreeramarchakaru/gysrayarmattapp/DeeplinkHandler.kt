@@ -28,6 +28,7 @@ import java.util.Locale
  *   2 - WebView
  *   3 - external browser
  *   4 - PDF reader
+ *   5 - YouTube / Instagram Reel in-app player
  */
 object DeeplinkHandler {
 
@@ -35,10 +36,12 @@ object DeeplinkHandler {
     const val TYPE_WEBVIEW = "2"
     const val TYPE_EXTERNAL = "3"
     const val TYPE_PDF = "4"
+    const val TYPE_VIDEO = "5"
 
     private val PUSH_EXTRA_KEYS = listOf(
         "notifytype", "notifyid", "id", "imagepath", "linkurl", "deeplinkurl",
-        "linktype", "code", "type", "title", "message", "text"
+        "linktype", "code", "type", "title", "message", "text",
+        "google.message_id", "gcm.notification.title", "gcm.notification.body"
     )
 
     /**
@@ -62,6 +65,28 @@ object DeeplinkHandler {
             PUSH_EXTRA_KEYS.forEach { key ->
                 intent.getStringExtra(key)?.takeIf { it.isNotBlank() }?.let { put(key, it) }
             }
+            if (optString("title").isBlank()) {
+                optString("gcm.notification.title").takeIf { it.isNotBlank() }?.let { put("title", it) }
+            }
+            if (optString("message").isBlank()) {
+                optString("gcm.notification.body").takeIf { it.isNotBlank() }?.let { put("message", it) }
+            }
+            val title = optString("title")
+            val text = optString("message")
+            val link = optString("linkurl").ifBlank { optString("deeplinkurl") }
+            val stableId = NotificationInboxRepository.stableNotifyId(
+                title,
+                text,
+                link,
+                optString("notifyid"),
+                optString("id"),
+                optString("google.message_id")
+            )
+            if (stableId.isNotBlank()) {
+                put("notifyid", stableId)
+                put("id", stableId)
+            }
+            put("from_push", true)
         }
     }
 
@@ -79,7 +104,9 @@ object DeeplinkHandler {
     }
 
     fun handle(activity: BaseActivity, item: JSONObject) {
-        syncInboxFromPush(activity, item)
+        if (isPushPayload(item)) {
+            syncInboxFromPush(activity, item)
+        }
         val linkUrl = item.optString("linkurl").ifEmpty {
             item.optString("deeplinkurl").ifEmpty { item.optString("url") }
         }
@@ -88,38 +115,54 @@ object DeeplinkHandler {
         route(activity, linkUrl, linkType, title, item)
     }
 
+    /** Side-menu / banner JSON must not create inbox rows. */
+    private fun isPushPayload(item: JSONObject): Boolean {
+        if (item.optBoolean("from_push", false)) return true
+        if (item.optString("from_push").equals("true", ignoreCase = true)) return true
+        return item.optString("notifyid").isNotBlank() ||
+            item.optString("id").isNotBlank() ||
+            item.optString("google.message_id").isNotBlank()
+    }
+
     /**
-     * Tray / cold-start tap: upsert inbox row (covers background notification+data
-     * where [AppFirebaseMessagingService] never ran) and mark status=2.
+     * Tray / inbox / cold-start tap: upsert the same inbox row (never a new id)
+     * and mark status=2. Covers background notification+data where FCM skipped
+     * [AppFirebaseMessagingService].
      */
     private fun syncInboxFromPush(activity: BaseActivity, item: JSONObject) {
-        val id = item.optString("notifyid").ifBlank { item.optString("id") }
-        if (id.isBlank()) return
-        val title = item.optString("title")
-        val text = item.optString("message").ifBlank { item.optString("text") }
+        val title = item.optString("title").ifBlank {
+            item.optString("gcm.notification.title")
+        }
+        val text = item.optString("message").ifBlank {
+            item.optString("text").ifBlank { item.optString("gcm.notification.body") }
+        }
         val linkUrl = item.optString("linkurl").ifEmpty { item.optString("deeplinkurl") }
         val linkType = item.optString("linktype", TYPE_IN_APP)
+        val id = NotificationInboxRepository.stableNotifyId(
+            title,
+            text,
+            linkUrl,
+            item.optString("notifyid"),
+            item.optString("id"),
+            item.optString("google.message_id")
+        )
+        if (id.isBlank() || (title.isBlank() && text.isBlank())) return
         activity.lifecycleScope.launch {
             try {
-                val repo = NotificationInboxRepository(activity)
-                if (title.isNotBlank() || text.isNotBlank() || linkUrl.isNotBlank()) {
-                    repo.upsertFromPush(
-                        InboxMessage(
-                            id = id,
-                            text = text,
-                            status = "2",
-                            transdate = SimpleDateFormat(
-                                "M/d/yyyy h:mm:ss a",
-                                Locale.ENGLISH
-                            ).format(Date()),
-                            title = title,
-                            deeplinkurl = linkUrl,
-                            linktype = linkType
-                        )
+                NotificationInboxRepository(activity).upsertFromPush(
+                    InboxMessage(
+                        id = id,
+                        text = text,
+                        status = "2",
+                        transdate = SimpleDateFormat(
+                            "M/d/yyyy h:mm:ss a",
+                            Locale.ENGLISH
+                        ).format(Date()),
+                        title = title,
+                        deeplinkurl = linkUrl,
+                        linktype = linkType
                     )
-                } else {
-                    repo.markRead(id, status = "2")
-                }
+                )
             } catch (e: Exception) {
                 LogUtils.logException(e)
             }
@@ -144,6 +187,10 @@ object DeeplinkHandler {
                 TYPE_EXTERNAL -> activity.launchExternalBrowser(linkUrl)
                 TYPE_PDF -> {
                     (activity as? HSVJMainActivity)?.openPdf(title, linkUrl)
+                        ?: activity.launchExternalBrowser(linkUrl)
+                }
+                TYPE_VIDEO -> {
+                    (activity as? HSVJMainActivity)?.openVideoPlayer(title, linkUrl)
                         ?: activity.launchExternalBrowser(linkUrl)
                 }
                 else -> {}
@@ -197,7 +244,12 @@ object DeeplinkHandler {
                 val fromBanner = item?.optBoolean("from_banner", false) == true ||
                     item?.optString("from_banner").equals("true", ignoreCase = true)
                 val bannerId = item?.optString("banner_id").orEmpty()
-                main.openStartJapaFlow(fromBanner = fromBanner, bannerId = bannerId)
+                val consumeId = bannerId.ifBlank { item?.optString("imageurl").orEmpty() }
+                main.openStartJapaFlow(
+                    fromBanner = fromBanner,
+                    bannerId = bannerId,
+                    consumeId = consumeId
+                )
             }
             else -> LogUtils.logE("DeeplinkHandler", "Unknown in-app page: $page")
         }

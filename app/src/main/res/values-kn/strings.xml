@@ -9,6 +9,7 @@
     <string name="login_or_profile">ಲಾಗಿನ್ / ಪ್ರೊಫೈಲ್</string>
     <string name="browser">ಬ್ರೌಸರ್</string>
     <string name="pdf">ಪಿಡಿಎಫ್</string>
+    <string name="video_player">ವೀಡಿಯೋ</string>
     <string name="inbox_empty_placeholder">ಇನ್ನೂ ಯಾವುದೇ ಅಧಿಸೂಚನೆಗಳಿಲ್ಲ. FCM ಸಂದೇಶಗಳು ಇಲ್ಲಿ ತೋರಿಸಲಾಗುತ್ತವೆ.</string>
 
     <!-- Language -->
@@ -306,6 +307,7 @@
     <string name="manage_events">ಮುಂಬರುವ ಕಾರ್ಯಕ್ರಮಗಳು</string>
     <string name="manage_popup">ಪಾಪ್‌ಅಪ್ ಬ್ಯಾನರ್</string>
     <string name="manage_push">ಪುಶ್ ಸರದಿ</string>
+    <string name="manage_inbox">ಅಧಿಸೂಚನೆ ಇನ್‌ಬಾಕ್ಸ್</string>
     <string name="manage_force_update">ಕಡ್ಡಾಯ ನವೀಕರಣ</string>
     <string name="min_version_code">ಕನಿಷ್ಠ ಆವೃತ್ತಿ ಕೋಡ್ (ಉದಾ: 2)</string>
     <string name="force_update_tf">ಕಡ್ಡಾಯ ನವೀಕರಣ (T/F)</string>
@@ -332,6 +334,7 @@
     <string name="push_type">type (image ಅಥವಾ text)</string>
     <string name="push_enqueue">ಪುಶ್ ಸರದಿಗೆ ಸೇರಿಸಿ</string>
     <string name="push_required_fields">ಶೀರ್ಷಿಕೆ ಮತ್ತು ಸಂದೇಶ ಅಗತ್ಯ</string>
+    <string name="push_audience_all">ಎಲ್ಲಾ ಅಪ್ಲಿಕೇಶನ್ ಬಳಕೆದಾರರಿಗೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ. ಪಾತ್ರ ಫಿಲ್ಟರ್ ಇಲ್ಲ. ಸಾಧನಗಳು FCM ವಿಷಯ all_users ಗೆ ಸೇರುತ್ತವೆ.</string>
     <string name="push_select_user">ಗುರಿ ಬಳಕೆದಾರ (Firebase Auth UID)</string>
     <string name="push_select_user_hint">ಬಳಕೆದಾರರನ್ನು ಆಯ್ಕೆಮಾಡಿ…</string>
     <string name="push_select_user_required">ದಯವಿಟ್ಟು ಗುರಿ ಬಳಕೆದಾರರನ್ನು ಆಯ್ಕೆಮಾಡಿ</string>
@@ -344,9 +347,9 @@
     <string name="push_schedule_at">ನಿಗದಿ: %1$s</string>
     <string name="push_schedule_required">ಭವಿಷ್ಯದ ದಿನಾಂಕ ಮತ್ತು ಸಮಯ ಆಯ್ಕೆಮಾಡಿ</string>
     <string name="push_schedule_future">ದಯವಿಟ್ಟು ಭವಿಷ್ಯದ ದಿನಾಂಕ ಮತ್ತು ಸಮಯ ಆಯ್ಕೆಮಾಡಿ</string>
-    <string name="push_queued">push_queue ನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ (ಗುರಿ ಬಳಕೆದಾರರಿದ್ದರೆ inbox ಕೂಡ). Firebase Console Messaging ಅಥವಾ Cloud Function ಮೂಲಕ ಕಳುಹಿಸಿ.</string>
-    <string name="push_queued_now">pending ಆಗಿ ಸರದಿಯಲ್ಲಿದೆ (+ inbox). Console ಅಥವಾ Cloud Function ಮೂಲಕ ಕಳುಹಿಸಿ.</string>
-    <string name="push_queued_scheduled">%1$s ಕ್ಕೆ ನಿಗದಿ (status=scheduled). Cloud Function ಆ ಸಮಯದಲ್ಲಿ ಕಳುಹಿಸಬೇಕು.</string>
+    <string name="push_queued">ಎಲ್ಲಾ ಬಳಕೆದಾರರಿಗೆ push_queue ನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ (ವಿಷಯ all_users). ಈಗ ಕಳುಹಿಸಿ ಹಂಚಿದ inbox ಕೂಡ ಬರೆಯುತ್ತದೆ. Firebase Console Messaging ನಲ್ಲಿ ವಿಷಯ all_users ಆಯ್ಕೆಮಾಡಿ, ಅಥವಾ Cloud Function ಮೂಲಕ ಕಳುಹಿಸಿ.</string>
+    <string name="push_queued_now">ಎಲ್ಲಾ ಬಳಕೆದಾರರಿಗೆ ಸರದಿಯಲ್ಲಿದೆ (+ ಹಂಚಿದ inbox). Console ನಲ್ಲಿ ವಿಷಯ all_users ಆಯ್ಕೆಮಾಡಿ, ಅಥವಾ Cloud Function ಮೂಲಕ ಕಳುಹಿಸಿ.</string>
+    <string name="push_queued_scheduled">%1$s ಕ್ಕೆ ನಿಗದಿ (status=scheduled). Cloud Function ಆ ಸಮಯದಲ್ಲಿ ವಿಷಯ all_users ಗೆ ಕಳುಹಿಸಬೇಕು.</string>
 
     <string name="admin_saved">ಉಳಿಸಲಾಗಿದೆ</string>
     <string name="admin_only">ನಿರ್ವಾಹಕರಿಗೆ ಮಾತ್ರ ಪ್ರವೇಶ</string>
@@ -356,7 +359,22 @@
 
     <string name="image_url">ಚಿತ್ರದ URL</string>
     <string name="link_url">ಲಿಂಕ್ URL</string>
-    <string name="link_type">ಲಿಂಕ್ ಪ್ರಕಾರ (1-4)</string>
+    <string name="link_type">ಲಿಂಕ್ ಪ್ರಕಾರ (1-5)</string>
+    <string name="link_type_in_app">1 — ಆ್ಯಪ್ ಒಳಗೆ (ALL##REDIRECT##…)</string>
+    <string name="link_type_webview">2 — ವೆಬ್‌ವ್ಯೂ</string>
+    <string name="link_type_external">3 — ಬಾಹ್ಯ ಬ್ರೌಸರ್</string>
+    <string name="link_type_pdf">4 — PDF</string>
+    <string name="link_type_video">5 — YouTube / Instagram Reel</string>
+    <string name="tf_true">T</string>
+    <string name="tf_false">F</string>
+    <string name="popup_banner_id">ಬ್ಯಾನರ್ ID</string>
+    <string name="popup_close_btn">ಮುಚ್ಚು ಬಟನ್ (T/F)</string>
+    <string name="add_notification">ಅಧಿಸೂಚನೆ ಸೇರಿಸಿ</string>
+    <string name="edit_notification">ಅಧಿಸೂಚನೆ ಸಂಪಾದಿಸಿ</string>
+    <string name="delete_notification">ಅಧಿಸೂಚನೆ ಅಳಿಸಿ</string>
+    <string name="delete_notification_confirm">ಈ ಅಧಿಸೂಚನೆಯನ್ನು ಹಂಚಿದ ಇನ್‌ಬಾಕ್ಸ್‌ನಿಂದ ಅಳಿಸುವುದೇ?</string>
+    <string name="inbox_status">ಸ್ಥಿತಿ (1 ಓದದ / 2 ಓದಲಾಗಿದೆ)</string>
+    <string name="inbox_required">ಶೀರ್ಷಿಕೆ ಮತ್ತು ಸಂದೇಶ ಅಗತ್ಯ</string>
     <string name="roles_csv">ಪಾತ್ರಗಳು (ಅಲ್ಪವಿರಾಮದಿಂದ ಬೇರ್ಪಡಿಸಿ: user, admin, superadmin) ಖಾಲಿ = ಎಲ್ಲರೂ</string>
 
     <string name="order">ಕ್ರಮ</string>
@@ -409,6 +427,7 @@
     <string name="status_completed">ಪೂರ್ಣಗೊಂಡಿದೆ</string>
     <string name="status_not_started">ಪ್ರಾರಂಭವಾಗಿಲ್ಲ</string>
     <string name="hint_tap_to_continue">ಮುಂದುವರಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ</string>
+    <string name="japa_tracked">ಜಪ ಟ್ರ್ಯಾಕ್ ಆಗಿದೆ</string>
     <string name="hint_tap_to_start">ಪ್ರಾರಂಭಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ</string>
     <string name="hint_completed">ವಿವರಗಳನ್ನು ನೋಡಿ</string>
     <string name="label_count_format">%1$d</string>

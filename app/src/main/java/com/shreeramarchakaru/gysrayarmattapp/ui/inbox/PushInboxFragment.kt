@@ -90,10 +90,14 @@ class PushInboxFragment : BaseFragment() {
         viewLifecycleOwner.lifecycleScope.launch {
             repository.markRead(item.id, status = "2")
             val json = JSONObject().apply {
+                put("notifyid", item.id)
+                put("id", item.id)
                 put("title", item.title)
                 put("linkurl", item.deeplinkurl)
+                put("deeplinkurl", item.deeplinkurl)
                 put("linktype", item.linktype)
                 put("message", item.text)
+                put("from_push", true)
             }
             DeeplinkHandler.handle(mActivity, json)
             loadInbox(showLoading = false)

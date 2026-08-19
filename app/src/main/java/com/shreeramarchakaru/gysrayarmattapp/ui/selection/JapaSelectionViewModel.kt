@@ -58,10 +58,11 @@ class JapaSelectionViewModel(application: Application) : AndroidViewModel(applic
     }
 
     /**
-     * Banner flow: create a new Gayatri japa from the seeded template (id=1)
-     * so we never resume an existing in-progress/completed japa.
+     * STARTJAPA flow: create a new Gayatri japa from the seeded template (id=1)
+     * so we never resume an existing in-progress/completed japa. [startJapaId]
+     * marks the row as tracked for the "Japa Tracked" label.
      */
-    fun startNewGayatriForBanner() {
+    fun startNewGayatriForStartJapa(startJapaId: String) {
         viewModelScope.launch {
             val template = repository.getJapaById(1L) ?: return@launch
             val newId = repository.addJapa(
@@ -72,7 +73,8 @@ class JapaSelectionViewModel(application: Application) : AndroidViewModel(applic
                     isCompleted = false,
                     completedAt = null,
                     createdAt = System.currentTimeMillis(),
-                    updatedAt = System.currentTimeMillis()
+                    updatedAt = System.currentTimeMillis(),
+                    startJapaId = startJapaId
                 )
             )
             _navigateToSankalpJapaId.value = newId
@@ -109,7 +111,8 @@ class JapaSelectionViewModel(application: Application) : AndroidViewModel(applic
                 isCompleted = false,
                 completedAt = null,
                 createdAt = System.currentTimeMillis(),
-                updatedAt = System.currentTimeMillis()
+                updatedAt = System.currentTimeMillis(),
+                startJapaId = ""
             )
             repository.addJapa(newJapa)
         }

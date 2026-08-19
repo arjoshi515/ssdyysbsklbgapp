@@ -4,6 +4,7 @@ import com.google.firebase.database.FirebaseDatabase
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import com.shreeramarchakaru.gysrayarmattapp.common.SharedPref
+import com.shreeramarchakaru.gysrayarmattapp.constants.Constants
 import com.shreeramarchakaru.gysrayarmattapp.data.models.firebase.FeedItem
 import com.shreeramarchakaru.gysrayarmattapp.data.models.firebase.HomeBannerItem
 import com.shreeramarchakaru.gysrayarmattapp.data.models.firebase.HomeMenuItem
@@ -187,13 +188,14 @@ class AdminContentRepository(
     }
 
     /**
-     * Super Admin: enqueue FCM job at `push_queue`.
-     * - [sendNow] → `status=pending` + immediate inbox row
+     * Super Admin: enqueue a broadcast FCM job at `push_queue` for every app user.
+     * - [sendNow] → `status=pending` + shared inbox `notifications/all` (fan-out to each uid)
      * - scheduled → `status=scheduled` + `scheduledAt` / `scheduledAtMillis` (inbox deferred for CF)
-     * Delivery still requires Console Messaging or a Cloud Function draining the queue.
+     * Live clients show a system-tray notification via [BroadcastNotificationWatcher]
+     * when `notifications/all` is written. Console Messaging (topic
+     * [Constants.FCM_TOPIC_ALL_USERS]) still delivers FCM when the app is killed.
      */
     suspend fun enqueuePush(
-        targetUserId: String,
         title: String,
         message: String,
         linkurl: String,
@@ -206,14 +208,10 @@ class AdminContentRepository(
         sendNow: Boolean = true,
         scheduledAtMillis: Long? = null
     ) = withContext(Dispatchers.IO) {
-        val notifyId = notifyid.trim().ifBlank { System.currentTimeMillis().toString() }
+        val notifyId = NotificationInboxRepository.resolveNotifyId(notifyid)
+            .ifBlank { NotificationInboxRepository.newNotifyId() }
         val resolvedType = type.trim().ifBlank {
             if (imagepath.isBlank()) "text" else "image"
-        }
-        var fcmToken = ""
-        if (targetUserId.isNotBlank()) {
-            fcmToken = database.reference.child("users").child(targetUserId)
-                .child("fcmToken").get().await().getValue(String::class.java).orEmpty()
         }
         val scheduleMs = if (sendNow) null else scheduledAtMillis
         val scheduleLabel = scheduleMs?.let {
@@ -229,15 +227,16 @@ class AdminContentRepository(
             "type" to resolvedType,
             "title" to title,
             "message" to message,
-            "targetUserId" to targetUserId,
-            "fcmToken" to fcmToken,
+            "targetUserId" to NotificationInboxRepository.BROADCAST_USER_ID,
+            "targetTopic" to Constants.FCM_TOPIC_ALL_USERS,
+            "fcmToken" to "",
             "status" to if (sendNow) "pending" else "scheduled",
             "scheduledAt" to scheduleLabel,
             "scheduledAtMillis" to (scheduleMs?.toString() ?: "")
         )
         database.reference.child("push_queue").push().setValue(payload).await()
         // Inbox only for send-now; scheduled delivery should write inbox when FCM is sent.
-        if (sendNow && targetUserId.isNotBlank()) {
+        if (sendNow) {
             val inbox = InboxMessage(
                 id = notifyId,
                 text = message,
@@ -247,9 +246,81 @@ class AdminContentRepository(
                 deeplinkurl = linkurl,
                 linktype = linktype.trim().ifBlank { "1" }
             )
-            database.reference.child("notifications").child(targetUserId)
-                .child("List").child(notifyId).setValue(toFirebaseMap(inbox)).await()
+            writeBroadcastInbox(inbox)
         }
+    }
+
+    /** Shared `notifications/all` plus a copy under every `users/{uid}` (no role filter). */
+    private suspend fun writeBroadcastInbox(inbox: InboxMessage) {
+        val map = NotificationInboxRepository.inboxMap(inbox)
+        val notifyId = inbox.id
+        val updates = hashMapOf<String, Any>(
+            "${NotificationInboxRepository.PATH}/${NotificationInboxRepository.BROADCAST_USER_ID}/List/$notifyId" to map
+        )
+        try {
+            val usersSnap = database.reference.child("users").get().await()
+            usersSnap.children.forEach { child ->
+                val uid = child.key ?: return@forEach
+                if (uid.isNotBlank() && uid != NotificationInboxRepository.BROADCAST_USER_ID) {
+                    updates["${NotificationInboxRepository.PATH}/$uid/List/$notifyId"] = map
+                }
+            }
+        } catch (e: Exception) {
+            LogUtils.logException(e)
+        }
+        database.reference.updateChildren(updates).await()
+    }
+
+    suspend fun loadBroadcastInbox(): List<InboxMessage> = withContext(Dispatchers.IO) {
+        val snap = database.reference
+            .child(NotificationInboxRepository.PATH)
+            .child(NotificationInboxRepository.BROADCAST_USER_ID)
+            .child("List")
+            .get()
+            .await()
+        if (!snap.exists()) return@withContext emptyList()
+        snap.children.mapNotNull { child ->
+            val json = gson.toJson(child.value ?: return@mapNotNull null)
+            val msg = gson.fromJson(json, InboxMessage::class.java) ?: return@mapNotNull null
+            val id = msg.id.ifBlank { child.key.orEmpty() }
+            if (id.isBlank()) null else msg.copy(id = id)
+        }.sortedByDescending { it.transdate }
+    }
+
+    suspend fun upsertBroadcastInbox(message: InboxMessage) = withContext(Dispatchers.IO) {
+        val id = NotificationInboxRepository.resolveNotifyId(message.id)
+            .ifBlank { NotificationInboxRepository.newNotifyId() }
+        val transdate = message.transdate.ifBlank {
+            SimpleDateFormat("M/d/yyyy h:mm:ss a", Locale.ENGLISH).format(Date())
+        }
+        writeBroadcastInbox(
+            message.copy(
+                id = id,
+                transdate = transdate,
+                status = message.status.ifBlank { "1" },
+                linktype = message.linktype.trim().ifBlank { "1" }
+            )
+        )
+    }
+
+    suspend fun deleteBroadcastInbox(id: String) = withContext(Dispatchers.IO) {
+        val safeId = NotificationInboxRepository.sanitizeNotifyId(id)
+        if (safeId.isBlank()) return@withContext
+        val updates = hashMapOf<String, Any?>(
+            "${NotificationInboxRepository.PATH}/${NotificationInboxRepository.BROADCAST_USER_ID}/List/$safeId" to null
+        )
+        try {
+            val usersSnap = database.reference.child("users").get().await()
+            usersSnap.children.forEach { child ->
+                val uid = child.key ?: return@forEach
+                if (uid.isNotBlank() && uid != NotificationInboxRepository.BROADCAST_USER_ID) {
+                    updates["${NotificationInboxRepository.PATH}/$uid/List/$safeId"] = null
+                }
+            }
+        } catch (e: Exception) {
+            LogUtils.logException(e)
+        }
+        database.reference.updateChildren(updates).await()
     }
 
     /** RTDB rejects Kotlin data-class POJOs inconsistently; write plain maps. */

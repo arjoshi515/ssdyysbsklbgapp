@@ -191,7 +191,10 @@ class JapaFragment :  BaseFragment() {
 
     private fun maybeShowForceStartSubmitThenHistory() {
         val ctx = requireContext()
-        if (com.shreeramarchakaru.gysrayarmattapp.data.forcejapa.ForceStartJapaStore.isActive(ctx)) {
+        val fromStartJapa = viewModel.japa.value?.isJapaTracked == true
+        if (fromStartJapa &&
+            com.shreeramarchakaru.gysrayarmattapp.data.forcejapa.ForceStartJapaStore.isActive(ctx)
+        ) {
             val count = viewModel.currentCount.value ?: 0
             com.shreeramarchakaru.gysrayarmattapp.dialog.ForceStartJapaSubmitDialog
                 .newInstance(count)

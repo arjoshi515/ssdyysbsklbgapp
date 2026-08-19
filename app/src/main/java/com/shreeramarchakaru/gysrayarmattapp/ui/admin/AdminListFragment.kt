@@ -6,6 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.EditText
 import android.widget.LinearLayout
+import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
@@ -219,18 +220,33 @@ class AdminListFragment : BaseFragment() {
             box.addView(et)
             return et
         }
+        fun suggestLinkUrl(value: String) = AdminSuggestFields.autoComplete(
+            requireContext(),
+            box,
+            getString(R.string.link_url),
+            value.ifBlank { "ALL##REDIRECT##JAPA" },
+            AdminSuggestFields.REDIRECT_URLS
+        )
+        fun suggestLinkType(value: String) = AdminSuggestFields.autoComplete(
+            requireContext(),
+            box,
+            getString(R.string.link_type),
+            AdminSuggestFields.displayLinkType(requireContext(), value),
+            AdminSuggestFields.linkTypeLabels(requireContext())
+        )
+        val dialogView = ScrollView(requireContext()).apply { addView(box) }
         when (type) {
             TYPE_BANNERS -> {
                 val b = banners[position]
                 val id = field("bannerid", b.bannerid)
                 val name = field("filename", b.filename)
                 val url = field(getString(R.string.image_url), b.imageurl)
-                val link = field(getString(R.string.link_url), b.url)
+                val link = suggestLinkUrl(b.url)
                 val order = field(getString(R.string.order), b.order)
                 val roles = field(getString(R.string.roles_csv), b.roles)
                 AlertDialog.Builder(requireContext())
                     .setTitle(R.string.manage_banners)
-                    .setView(box)
+                    .setView(dialogView)
                     .setPositiveButton(R.string.save_changes) { _, _ ->
                         banners[position] = b.copy(
                             bannerid = id.text.toString().trim(),
@@ -257,13 +273,13 @@ class AdminListFragment : BaseFragment() {
                 val code = field("code", itemCode)
                 val name = field(getString(R.string.feed_title), itemName)
                 val url = field(getString(R.string.image_url), itemUrl)
-                val link = field(getString(R.string.link_url), itemLink)
+                val link = suggestLinkUrl(itemLink)
                 val order = field(getString(R.string.order), itemOrder)
-                val linkType = field(getString(R.string.link_type), itemType)
+                val linkType = suggestLinkType(itemType)
                 val roles = field(getString(R.string.roles_csv), itemRoles)
                 AlertDialog.Builder(requireContext())
                     .setTitle(if (isSide) R.string.manage_side_menu else R.string.manage_quick_menu)
-                    .setView(box)
+                    .setView(dialogView)
                     .setPositiveButton(R.string.save_changes) { _, _ ->
                         if (isSide) {
                             side[position] = side[position].copy(
@@ -272,7 +288,7 @@ class AdminListFragment : BaseFragment() {
                                 imageurl = url.text.toString().trim(),
                                 linkurl = link.text.toString().trim(),
                                 order = order.text.toString().trim(),
-                                linktype = linkType.text.toString().trim(),
+                                linktype = AdminSuggestFields.storedLinkType(linkType.text.toString()),
                                 roles = roles.text.toString().trim()
                             )
                         } else {
@@ -282,7 +298,7 @@ class AdminListFragment : BaseFragment() {
                                 imageurl = url.text.toString().trim(),
                                 linkurl = link.text.toString().trim(),
                                 order = order.text.toString().trim(),
-                                linktype = linkType.text.toString().trim(),
+                                linktype = AdminSuggestFields.storedLinkType(linkType.text.toString()),
                                 roles = roles.text.toString().trim()
                             )
                         }
@@ -298,14 +314,14 @@ class AdminListFragment : BaseFragment() {
                 val desc = field(getString(R.string.feed_desc), f.dsec)
                 val summary = field(getString(R.string.feed_summary), f.summery)
                 val url = field(getString(R.string.image_url), f.imgurl)
-                val link = field(getString(R.string.link_url), f.linkurl)
-                val linkType = field(getString(R.string.link_type), f.linktype)
+                val link = suggestLinkUrl(f.linkurl)
+                val linkType = suggestLinkType(f.linktype)
                 val roles = field(getString(R.string.roles_csv), f.roles)
                 val dialogTitle =
                     if (type == TYPE_EVENTS) R.string.manage_events else R.string.manage_feeds
                 AlertDialog.Builder(requireContext())
                     .setTitle(dialogTitle)
-                    .setView(box)
+                    .setView(dialogView)
                     .setPositiveButton(R.string.save_changes) { _, _ ->
                         feeds[position] = f.copy(
                             id = id.text.toString().toLongOrNull() ?: f.id,
@@ -314,7 +330,7 @@ class AdminListFragment : BaseFragment() {
                             summery = summary.text.toString().trim(),
                             imgurl = url.text.toString().trim(),
                             linkurl = link.text.toString().trim(),
-                            linktype = linkType.text.toString().trim(),
+                            linktype = AdminSuggestFields.storedLinkType(linkType.text.toString()),
                             roles = roles.text.toString().trim()
                         )
                         listAdapter.notifyItemChanged(position)
