@@ -12,7 +12,7 @@ import com.shreeramarchakaru.gysrayarmattapp.utils.LogUtils
 class RecordAdapter(
     private var records: MutableList<Record>,
     private val onItemClick: (Record) -> Unit,
-    private val onCallClickWA: (String) -> Unit,
+    private val onCallClickWA: (String, String) -> Unit,
     private val onCallClick: (String) -> Unit
 ) : RecyclerView.Adapter<RecordAdapter.ViewHolder>() {
 
@@ -45,7 +45,7 @@ class RecordAdapter(
 
         holder.btnWhatsapp.setOnClickListener {
             LogUtils.logE("", "button clicked phoneNo: ${record.phone}")
-            onCallClick(record.phone ?: "")
+            onCallClickWA(record.phone ?: "",record.name ?: "")
         }
 
         holder.btnCall.setOnClickListener {

@@ -57,8 +57,8 @@ class MainJapaTrackerActivity : AppCompatActivity() {
         adapter = RecordAdapter(
             mutableListOf(),
             { record -> showRecordDialog(record) },
-            { phoneNo -> launchDialPad(phoneNo) },
-            { phoneNo -> launchDialPadWA(phoneNo) }
+            { phoneNo, name -> launchDialPadWA(phoneNo, name) },
+            { phoneNo -> launchDialPad(phoneNo) }
         )
         recyclerView.layoutManager = LinearLayoutManager(this)
         recyclerView.adapter = adapter
@@ -344,12 +344,12 @@ class MainJapaTrackerActivity : AppCompatActivity() {
         }
     }
 
-    fun launchDialPadWA(phoneNo: String?) {
+    fun launchDialPadWA(phoneNo: String?,name: String?) {
         try {
 
 
             val phoneNumber = "91$phoneNo"
-            val message = "Hello! We’ve launched the Gayatri Japa app. Please install and start using it. Thank you! \n https://play.google.com/store/apps/details?id=com.shreeramarchakaru.gysrayarmattapp"
+            val message = "Hello! $name \n We’re excited to announce the launch of the Gayatri Japa app. Please install it and start using it.\nThank you! \n Shri Gayatri Yuva Sangh \nRaghavendra Swami Matha , Jewargi Colony, Kalaburagi\n \n https://drive.google.com/file/d/1vEvmyxz3r5-roPr0lYHQPXhBTjx5B3rL/view?usp=sharing \n\n In play Store Coming soon\n\n https://play.google.com/store/apps/details?id=com.shreeramarchakaru.gysrayarmattapp \n\n For guidance on how to use the app, please check the document \n\n https://drive.google.com/file/d/17q6bqnIm3df3H5WfxYjB0xYObm9dVv21/view?usp=sharing"
 
             val url = "https://wa.me/$phoneNumber?text=${Uri.encode(message)}"
 
