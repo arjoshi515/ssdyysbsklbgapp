@@ -1,138 +1,75 @@
-<?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools">
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <data>
+        <import type="android.view.View" />
+
         <variable
             name="japa"
-            type="com.shreeramarchakaru.gysrayarmattapp.data.models.Japa" />
+            type="com.shreeramarchakaru.gayatrijapa.data.models.Japa" />
     </data>
 
     <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="@dimen/margin_small"
-        android:layout_marginVertical="@dimen/margin_tiny"
-        app:cardBackgroundColor="@color/card_background"
-        app:cardCornerRadius="@dimen/card_corner_radius"
-        app:cardElevation="@dimen/card_elevation_low"
-        app:strokeWidth="0dp">
+        android:layout_marginVertical="4dp"
+        app:cardCornerRadius="8dp"
+        app:cardElevation="4dp">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:padding="@dimen/padding_medium">
+            android:padding="16dp">
 
-            <!-- Japa Name Title -->
             <TextView
                 android:id="@+id/tvJapaName"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="@dimen/margin_small"
-                android:ellipsize="end"
-                android:maxLines="1"
                 android:text="@{japa.name}"
-                android:textColor="@color/text_primary"
-                android:textSize="@dimen/text_size_large_title"
+                android:textColor="@color/primary_color"
+                android:textSize="16sp"
                 android:textStyle="bold"
                 app:layout_constraintEnd_toStartOf="@+id/tvTotalCount"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                tools:text="Gayatri Japa" />
+                app:layout_constraintTop_toTopOf="parent" />
 
-            <!-- Count Display Badge -->
             <TextView
                 android:id="@+id/tvTotalCount"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@{@string/label_count_format(japa.currentCount)}"
-                android:textColor="@color/primary_accent"
-                android:textSize="@dimen/text_size_medium"
+                android:text="@{String.valueOf(japa.currentCount)}"
+                android:textColor="@color/accent_color"
+                android:textSize="18sp"
                 android:textStyle="bold"
-                app:layout_constraintBottom_toBottomOf="@+id/tvJapaName"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="@+id/tvJapaName"
-                tools:text="1,008" />
+                app:layout_constraintTop_toTopOf="parent" />
 
-            <!-- Status Pill Badge -->
             <TextView
                 android:id="@+id/tvStatus"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/margin_tiny"
-                android:background="@{japa.isCompleted ? @drawable/bg_completed : @drawable/bg_badge_primary}"
-                android:paddingHorizontal="@dimen/padding_small"
-                android:paddingVertical="@dimen/padding_tiny"
-                android:text="@{japa.isCompleted ? @string/completed : @string/status_in_progress}"
-                android:textColor="@{japa.isCompleted ? @color/white : @color/primary_accent}"
-                android:textSize="@dimen/text_size_small"
-                android:textStyle="bold"
+                android:layout_marginTop="4dp"
+                android:background="@{japa.isCompleted ? @drawable/bg_completed : @drawable/bg_in_progress}"
+                android:padding="4dp"
+                android:text="@{japa.isCompleted ? `Completed` : `In Progress`}"
+                android:textColor="@color/white"
+                android:textSize="12sp"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/tvJapaName"
-                tools:text="In Progress" />
-
-            <!-- Add Remarks Clickable Action -->
-            <LinearLayout
-                android:id="@+id/llAddRemarks"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/margin_small"
-                android:background="?attr/selectableItemBackground"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingVertical="@dimen/padding_tiny"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/tvStatus">
-
-                <ImageView
-                    android:layout_width="@dimen/icon_size_small"
-                    android:layout_height="@dimen/icon_size_small"
-                    android:contentDescription="@null"
-                    android:src="@android:drawable/ic_menu_edit"
-                    app:tint="@color/text_secondary" />
-
-                <TextView
-                    android:id="@+id/tvClickToAddRemarks"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/margin_tiny"
-                    android:layout_weight="1"
-                    android:ellipsize="end"
-                    android:maxLines="1"
-                    android:text="@string/tap_to_add_remarks"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="@dimen/text_size_small"
-                    android:textStyle="italic" />
-
-                <ImageView
-                    android:layout_width="@dimen/icon_size_small"
-                    android:layout_height="@dimen/icon_size_small"
-                    android:contentDescription="@null"
-                    android:src="@drawable/ic_chevron_right"
-                    app:tint="@color/text_secondary" />
-
-            </LinearLayout>
+                app:layout_constraintTop_toBottomOf="@+id/tvJapaName" />
 
             <TextView
-                android:id="@+id/tvJapaTracked"
+                android:id="@+id/tvClickToAddRemarks"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/margin_tiny"
-                android:text="@string/japa_tracked"
-                android:textColor="@color/primary_accent"
-                android:textSize="@dimen/text_size_small"
-                android:textStyle="bold"
-                android:visibility="gone"
-                app:layout_constraintBottom_toBottomOf="parent"
+                android:layout_marginTop="8dp"
+                android:text="Tap to add remarks"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp"
+                android:textStyle="italic"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/llAddRemarks"
-                tools:text="Japa Tracked"
-                tools:visibility="visible" />
+                app:layout_constraintTop_toBottomOf="@+id/tvStatus" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
     </com.google.android.material.card.MaterialCardView>
-
 </layout>

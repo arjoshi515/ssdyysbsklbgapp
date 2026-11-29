@@ -1,14 +1,5 @@
 <resources>
-    <string name="app_name">GYS APP</string>
-    <string name="home">Home</string>
-    <string name="banner">Banner</string>
-    <string name="profile">Profile</string>
-    <string name="notifications">Notifications</string>
-    <string name="login_or_profile">Login / Profile</string>
-    <string name="browser">Browser</string>
-    <string name="pdf">PDF</string>
-    <string name="video_player">Video</string>
-    <string name="inbox_empty_placeholder">No notifications yet. Push inbox will list FCM messages here.</string>
+    <string name="app_name">Gayatri Japa App</string>
 
         <!-- Language Selection -->
         <string name="select_language">Select Language</string>
@@ -32,12 +23,13 @@
         <string name="close">Close</string>
 
         <!-- Login -->
-        <string name="welcome_message">Welcome</string>
+        <string name="welcome_message">Welcome to Gayatri Japa App</string>
         <string name="enter_name">Enter your full name</string>
         <string name="enter_mobile">Enter mobile number</string>
         <string name="login_register">Login / Register</string>
         <string name="full_name">Full Name</string>
         <string name="mobile_number">Mobile Number</string>
+
         <!-- Japa -->
         <string name="gayatri_mantra">Gayatri Mantra</string>
         <string name="add_custom_japa">Add Custom Japa</string>
@@ -48,16 +40,16 @@
         <string name="current_count">Current Count</string>
         <string name="complete_japa">Complete Japa</string>
         <string name="japa_completed">Japa Completed!</string>
-        <string name="tap_to_add">Tap to add %1$s</string>
-        <string name="japa_count">%1$s / %2$s</string>
+        <string name="tap_to_add">Tap to add %d</string>
+        <string name="japa_count">%d / %d</string>
         <string name="start_japa">Start Japa</string>
 
         <!-- Sankalp -->
         <string name="sankalp">Sankalp</string>
         <string name="sankalp_title">Sankalp</string>
-
+        <string name="sankalp_done">Sankalp Competed - Start Japa</string>
         <string name="sankalp_text">मैं आज से अपने जप का संकल्प लेता/लेती हूँ।\n\nभगवान की कृपा से मैं इस जप को पूर्ण करूंगा/करूंगी।\n\nयह जप मेरे मन की शुद्धता और आध्यात्मिक उन्नति के लिए है।\n\nॐ शांति शांति शांति:</string>
-        <string name="target_label">Target: %1$s times</string>
+        <string name="target_label">Target: %d times</string>
 
         <!-- History -->
         <string name="history">History</string>
@@ -66,7 +58,7 @@
         <string name="completed">Completed</string>
         <string name="in_progress">In Progress</string>
         <string name="japa_history">Japa History</string>
-        <string name="total_japas">Total: %1$s</string>
+        <string name="total_japas">Total: %d</string>
         <string name="track_journey">Track your spiritual journey and add remarks</string>
         <string name="no_history_found">No Japa History Found</string>
         <string name="start_journey">Start your spiritual journey by\nadding and completing japas</string>
@@ -87,7 +79,7 @@
         <string name="increment_value">Increment Value</string>
         <string name="increment_recommendation">Recommended: 1, 5, 10, or 108</string>
         <string name="language">Language</string>
-        <string name="change_language">ಕನ್ನಡ</string>
+        <string name="change_language">Change Language</string>
 
         <!-- Validation Messages -->
         <string name="please_enter_name">Please enter your name</string>
@@ -114,7 +106,7 @@
         <string name="count">Count</string>
         <string name="update">Update</string>
         <string name="add_remarks_for">Add Remarks for %s</string>
-        <string name="total_count_display">Total Count: %1$s / %2$s</string>
+        <string name="total_count_display">Total Count: %d / %d</string>
         <string name="add_your_remarks">Add your remarks</string>
 
         <!-- Navigation -->
@@ -159,140 +151,75 @@
     <string name="milestone_75_percent">75% complete! You\'re almost there!</string>
     <string name="milestone_90_percent">90% done! Just a little more!</string>
     <string name="daily_goal_reached">Daily goal reached! Well done!</string>
-    <string name="streak_message">%1$s days streak! Amazing dedication!</string>
+    <string name="streak_message">%d days streak! Amazing dedication!</string>
     <string name="first_japa_complete">Your first japa is complete! Congratulations!</string>
 
 
-    <string name="sankalpa_mantra"><![CDATA[
-<b>ಸಂಕಲ್ಪ :</b><br><br>
+    <string name="sankalpa_mantra">
+        <![CDATA[
+        <b>ಸಂಕಲ್ಪ :</b>
 
-ಶ್ರೀಗುರುಭ್ಯೋ ನಮಃ ಪರಮಗುರುಭ್ಯೋ ನಮಃ ಶ್ರೀಮದಾನಂದತೀರ್ಥ ಭಗವತ್ಪಾದಾಚಾರ್ಯ ಗುರುಭ್ಯೋ ನಮಃ
-<br><br>
+        ಶ್ರೀಗುರುಭೋ ನಮಃ ಪರಮ ಗುರುಭೋ ನಮಃ ಶ್ರೀಮದಾನಂದತೀರ್ಥ ಭಗವತ್ಪಾದಾಚಾರ್ಯ ಗುರುಭೋನಮಃ
 
-<b>ಅಥ ಆಚಮನಮ್ :</b><br><br>
+        <b>ಅಥ ಆಚಮನಮ್ :</b>
 
-1. ಓಂ ಕೇಶವಾಯ ಸ್ವಾಹಾ<br>
-2. ಓಂ ನಾರಾಯಣಾಯ ಸ್ವಾಹಾ<br>
-3. ಓಂ ಮಾಧವಾಯ ಸ್ವಾಹಾ<br>
-4. ಓಂ ಗೋವಿಂದಾಯ ನಮಃ<br>
-5. ಓಂ ವಿಷ್ಣವೇ ನಮಃ<br>
-6. ಓಂ ಮಧೂಸೂದನಾಯ ನಮಃ<br>
-7. ಓಂ ತ್ರಿವಿಕ್ರಮಾಯ ನಮಃ<br>
-8. ಓಂ ವಾಮನಾಯ ನಮಃ<br>
-9. ಓಂ ಶ್ರೀಧರಾಯ ನಮಃ<br>
-10. ಓಂ ಹೃಷೀಕೇಶಾಯ ನಮಃ<br>
-11. ಓಂ ಪದ್ಮನಾಭಾಯ ನಮಃ<br>
-12. ಓಂ ದಾಮೋದರಾಯ ನಮಃ<br>
-13. ಓಂ ಸಂಕರ್ಷಣಾಯ ನಮಃ<br>
-14. ಓಂ ವಾಸುದೇವಾಯ ನಮಃ<br>
-15. ಓಂ ಪ್ರದ್ಯುಮ್ನಾಯ ನಮಃ<br>
-16. ಓಂ ಅನಿರುದ್ಧಾಯ ನಮಃ<br>
-17. ಓಂ ಪುರುಷೋತ್ತಮಾಯ ನಮಃ<br>
-18. ಓಂ ಅಧೋಕ್ಷಜಾಯ ನಮಃ<br>
-19. ಓಂ ನಾರಸಿಂಹಾಯ ನಮಃ<br>
-20. ಓಂ ಅಚ್ಯುತಾಯ ನಮಃ<br>
-21. ಓಂ ಜನಾರ್ದನಾಯ ನಮಃ<br>
-22. ಓಂ ಉಪೇಂದ್ರಾಯ ನಮಃ<br>
-23. ಓಂ ಹರಯೇ ನಮಃ<br>
-24. ಓಂ ಶ್ರೀ ಕೃಷ್ಣಾಯ ನಮಃ
-<br><br>
+        1) ಓಂ ಕೇಶವಾಯ ಸ್ವಾಹಾ
 
-<b>ಪ್ರಾಣಾಯಾಮಃ :</b><br><br>
+        2) ಓಂ ನಾರಾಯಣಾಯ ಸ್ವಾಹಾ,
 
-ಪ್ರಣವಸ್ಯ ಪರಬ್ರಹ್ಮ ಋಷಿಃ ।<br>
-ಪರಮಾತ್ಮಾ ದೇವತಾ ।<br>
-ದೈವೀ ಗಾಯತ್ರೀ ಛಂದಃ ।<br>
-ಪ್ರಾಣಾಯಾಮೇ ವಿನಿಯೋಗಃ ॥<br><br>
+        3) ಓಂ ಮಾಧವಾಯ ಸ್ವಾಹಾ
 
-ಓಂ ಭೂಃ । ಓಂ ಭುವಃ । ಓಂ ಸ್ವಃ । ಓಂ ಮಹಃ । ಓಂ ಜನಃ । ಓಂ ತಪಃ । ಓಂ ಸತ್ಯಮ್ ।<br>
-ಓಂ ತತ್ಸವಿತುರ್ವರೇಣ್ಯಂ ಭರ್ಗೋ ದೇವಸ್ಯ ಧೀಮಹಿ ।<br>
-ಧಿಯೋ ಯೋ ನಃ ಪ್ರಚೋದಯಾತ್ ॥<br>
-ಓಂ ಆಪೋಜ್ಯೋತೀ ರಸೋ\'ಮೃತಂ ಬ್ರಹ್ಮ ಭೂರ್ಭುವಸ್ಸುವರೋಮ್॥
-<br><br>
+        4) ಓಂ ಗೋವಿಂದಾಯ ನಮಃ,
 
-<b>ಅಥ ಸಂಕಲ್ಪಃ :</b><br><br>
+        5) ಓಂ ವಿಷ್ಣವೇ ನಮಃ
 
-ಶ್ರೀಗೋವಿಂದ ಗೋವಿಂದ ಶ್ರೀಮದ್ಭಗವತೋ ಮಹಾಪುರುಷಸ್ಯ ಶ್ರೀವಿಷ್ಣೋರಾಜ್ಞಯಾ ಪ್ರವರ್ತಮಾನಸ್ಯ ಆದ್ಯಬ್ರಹ್ಮಣಃ ದ್ವಿತೀಯಪರಾರ್ಧೇ ಶ್ರೀಶ್ವೇತವರಾಹಕಲ್ಪೇ ವೈವಸ್ವತಮನ್ವಂತರೇ ಕಲಿಯುಗೇ ಪ್ರಥಮಚರಣೇ ಭರತವರ್ಷೇ ಭರತಖಂಡೇ ಜಂಬೂದ್ವೀಪೇ ದಂಡಕಾರಣ್ಯ ದೇಶೇ ಗೋದಾವರ್ಯಾಃ ದಕ್ಷಿಣೇ ತೀರೇ ಶಾಲಿವಾಹನಶಕೇ ಬೌದ್ಧಾವತಾರೇ ರಾಮಕ್ಷೇತ್ರೇ ಅಸ್ಮಿನ್ ವರ್ತಮಾನೇ ಚಾಂದ್ರಮಾನೇನ .... ನಾಮಸಂವತ್ಸರೇ .... ಆಯನೇ .... ಋತೌ .... ಮಾಸೇ .... ಪಕ್ಷೇ .... ತಿಥೌ .... ವಾಸರೇ .... ನಕ್ಷತ್ರೇ ಶುಭಯೋಗೇ ಶುಭಕರಣೇ ಏವಂಗುಣ ವಿಶೇಷಣ ವಿಶಿಷ್ಟಾಯಾಂ ಶುಭತಿಥೌ ಮಮ ಆತ್ಮನಃ ಸಕಲ ಶ್ರುತಿ-ಸ್ಮೃತಿ-ಪುರಾಣೋಕ್ತ ಫಲಪ್ರಾಪ್ತ್ಯರ್ಥಂ ಅಸ್ಮಾಕಂ ಸರ್ವೇಷಾಂ ಸಹಕುಟುಂಬಾನಾಂ ಕ್ಷೇಮ-ಸ್ಥೈರ್ಯ-ವಿಜಯ-ಆಯುಃ-ಆರೋಗ್ಯ-ಐಶ್ವರ್ಯಾಭಿವೃದ್ಧಿ-ಅರ್ಥಂ ವಿಶೇಷತಃ ಜ್ಞಾನ-ಭಕ್ತಿ-ವೈರಾಗ್ಯಾದಿ ಸಿದ್ಧ್ಯರ್ಥಂ ಭಾರತೀರಮಣ ಮುಖ್ಯಪ್ರಾಣಾಂತರ್ಗತ ಶ್ರೀಸೀತಾಪತಿ ಶ್ರೀಮನ್ಮೂಲರಾಮಚಂದ್ರ ಪ್ರೇರಣಯಾ ಶ್ರೀಸೀತಾಪತಿ ಶ್ರೀಮನ್ಮೂಲರಾಮಚಂದ್ರ ಪ್ರೀತ್ಯರ್ಥಂ .......... ಕರಿಷ್ಯೇ ।
-]]></string>
+        6) ಓಂ ಮಧೂಸೂದನಾಯ ನಮಃ,
 
-<!--    <string name="sankalpa_mantra"><![CDATA[
-    <b>Sankalpa:</b>
+        7) ಓಂ ತ್ರಿವಿಕ್ರಮಾಯ ನಮಃ
 
-    Salutations to the Guru. Salutations to the Supreme Guru. Salutations to Srimad Anandatirtha Bhagavatpadacharya.
+        8) ಓಂ ವಾಮನಾಯ ನಮಃ,
 
-    <b>Achamana:</b>
+        9) ಓಂ ಶ್ರೀಧರಾಯ ನಮಃ
 
-    1) Om Keshavaya Swaha
+        10) ಓಂ ಹೃಷೀಕೇಶಾಯ ನಮಃ
 
-    2) Om Narayanaya Swaha
+        11) ಓಂ ಪದ್ಮನಾಭಾಯ ನಮಃ
 
-    3) Om Madhavaya Swaha
+        12) ಓಂ ದಾಮೋದರಾಯ ನಮಃ
 
-    4) Om Govindaya Namaha
+        13) ಓಂ ಸಂಕರ್ಷಣಾಯ ನಮಃ
 
-    5) Om Vishnave Namaha
+        14) ಓಂ ವಾಸುದೇವಾಯ ನಮಃ
 
-    6) Om Madhusudanaya Namaha
+        15) ಓಂ ಪ್ರದ್ಯುಮ್ನಾಯ ನಮಃ
 
-    7) Om Trivikramaya Namaha
+        16) ಓಂ ಅನಿರುದ್ಧಾಯ ನಮಃ
 
-    8) Om Vamanaya Namaha
+        17) ಓಂ ಪುರುಷೋತ್ತಮಾಯ ನಮಃ
 
-    9) Om Sridharaya Namaha
+        18) ಓಂ ಅಧೋಕ್ಷಜಾಯ ನಮಃ
 
-    10) Om Hrishikesaya Namaha
+        19) ಓಂ ನಾರಸಿಂಹಾಯ ನಮಃ
 
-    11) Om Padmanabhaya Namaha
+        20) ಓಂ ಅಚ್ಯುತಾಯ ನಮಃ
 
-    12) Om Damodaraya Namaha
+        21) ಓಂ ಜನಾರ್ದನಾಯ ನಮಃ
 
-    13) Om Sankarshanaya Namaha
+        22) ಓಂ ಉಪೇಂದ್ರಾಯ ನಮಃ
 
-    14) Om Vasudevaya Namaha
+        23) ಓಂ ಹರಯೇ ನಮಃ
 
-    15) Om Pradyumnaya Namaha
+        24) ಓಂ ಶ್ರೀ ಕೃಷ್ಣಾಯ ನಮಃ
 
-    16) Om Aniruddhaya Namaha
+        <b>ಪ್ರಾಣಾಯಾಮ :-</b>
 
-    17) Om Purushottamaya Namaha
+        ಪ್ರಣವಸ್ಯ ಪರಬ್ರಹ್ಮ ಋಷಿಃ | ಪರಮಾತ್ಮಾ ದೇವತಾ | ದೈವೀ ಗಾಯಿತ್ರೀ ಛಂಧಃ | ಪ್ರಾಣಾಯಾಮೇ ವಿನಿಯೋಗಃ ॥ ಓಂ ಭೂಃ । ಓಂ ಭುವಃ । ಓಂ ಸ್ವಃ | ಓಂ ಮಹಃ । ಓಂ ಜನಃ | ಓಂ ತಪಃ। ಓಂ ಸತ್ಯಂ | ಓಂ ತತ್ಸವಿತುರ್ವರೇಣ್ಯಂ ಭರ್ಗೋ ದೇವಸ್ಯ ಧೀಮಹಿ | ಧೀಯೋ ಯೋ ನಃ ಪ್ರಚೋದಯಾತ್ || ಓಂ ಆಪೋಜ್ಯೋತಿ ರಸೋsಮೃತಂ ಬ್ರಹ್ಮ ಭುರ್ಭುವಸ್ವರೋಮ್ ॥
 
-    18) Om Adhokshajaya Namaha
+        <b>ಅಥ ಸಂಕಲ್ಪ :-</b>
 
-    19) Om Narasimhaya Namaha
-
-    20) Om Achyutaya Namaha
-
-    21) Om Janardanaya Namaha
-
-    22) Om Upendraya Namaha
-
-    23) Om Haraye Namaha
-
-    24) Om Sri Krishnaya Namaha
-
-    <b>Pranayama:</b>
-
-    For the Pranava (Om), the seer is Parabrahma, the deity is Paramatma, the meter is Divine Gayatri, and it is used for Pranayama.
-
-    Om Bhuh ।
-    Om Bhuvah ।
-    Om Svah ।
-    Om Mahah ।
-    Om Janah ।
-    Om Tapah ।
-    Om Satyam ।
-
-    Om Tat Savitur Varenyam
-    Bhargo Devasya Dheemahi
-    Dhiyo Yo Nah Prachodayat ॥
-
-    Om Apo Jyoti Raso’mritam Brahma Bhur Bhuvah Suvar Om ॥
-
-    <b>Sankalpa:</b>
-
-    By the command of Lord Vishnu, the Supreme Being, in the second half of Brahma’s lifetime, in the Shveta Varaha Kalpa, in the Vaivasvata Manvantara, in the Kali Yuga, in its first quarter, in Bharata Varsha, Bharata Khanda, Jambu Dvipa, in the Dandakaranya region, on the southern bank of the Godavari River, during the Shalivahana era, in the Buddha Avatar, at Rama Kshetra, in the current lunar year, __________ Samvatsara, __________ Ayana, __________ Ritu, __________ Masa, __________ Paksha, __________ Tithi, __________ Vasara, under __________ Nakshatra, with the auspicious Yoga and Karana, for the attainment of all the fruits described in the Vedas, Smritis, and Puranas, for the welfare, stability, victory, long life, health, prosperity, and spiritual upliftment of myself and my entire family, especially for the attainment of knowledge, devotion, detachment, and liberation, inspired by Sri Sitaapati Srimad Moola Ramachandra, who resides in Bharati Ramana Mukhya Prana, and for the pleasure of Sri Sitaapati Srimad Moola Ramachandra, I now undertake this sacred observance.
-    ]]></string>-->
-
+        ಶ್ರೀಗೋವಿಂದಗೋವಿಂದ ಶ್ರೀಮದ್ಭಗವತೋ ಮಹಾಪುರುಷಸ್ಯ ಶ್ರೀವಿಷ್ಟೋರಾಜ್ಞಯಾ ಪ್ರವರ್ತಮಾನಸ್ಯ ಆದ್ಯಬ್ರಹ್ಮಣಃ ದ್ವಿತೀಯಪರಾರ್ಧೆ ಶ್ರೀಶ್ವೇತವರಾಹಕಲೇ ವೈವಸ್ವತಮನ್ವಂತರೇ ಕಲಿಯುಗೇ ಪ್ರಥಮಚರಣೇ ಭರತವರ್ಷೇ ಭರತಖಂಡೇ ಜಂಬೂದ್ವೀಪೇ ದಂಡಕಾರಣ್ಯ ದೇಶೇ ಗೋದಾವರ್ಯಾಃ ದಕ್ಷಿಣೇ ತೀರೇ ಶಾಲಿವಾಹನಶಕೇ ಬೌದ್ಧಾವತಾರೇ ರಾಮಕ್ಷೇತ್ರೇ ಅಸ್ಮಿನ್ ವರ್ತಮಾನೇ ಚಾಂದ್ರಮಾನೇ.... ನಾಮಸಂವತ್ಸರೇ....ಆಯನೇ ....ಋತೌ ....ಮಾಸೇ ....ಪಕ್ಷೇ....ತಿಥ್‌....ವಾಸರೇ...ನಕ್ಷತೇ ಶುಭಯೋಗೇ ಶುಭಕರಣೇ ಏವಂಗುಣ ವಿಶೇಷಣ ವಿಶಿಷ್ಟಾಯಾಂ ಶುಭತಿಥ್ ಮಮ ಆತ್ಮನಃ ಸಕಲಶ್ರುತಿ-ಸ್ಮೃತಿಪುರಾಣೋಕ್ತ ಫಲಪ್ರಾಪ್ತರ್ಥಂ ಅಸ್ಮಾಕಂ ಸರ್ವೇಷಾಂ ಸಹಕುಟುಂಬಾನಾಂ ಕ್ಷೇಮ-ಸ್ಥೆರ್ಯ-ವಿಜಯ ಆಯುಃ-ಆರೋಗ್ಯ-ಐಶ್ವರ್ಯಾಭಿವೃದ್ಧರ್ಥಂ ವಿಶೇಷತಃ ಜ್ಞಾನ-ಭಕ್ತಿ-ವೈರಾಗ್ಯಾದಿ ಸಿದ್ಧರ್ಥಂ ಭಾರತೀರಮಣ ಮುಖ್ಯಪ್ರಾಣಾಂತರ್ಗತ ಶ್ರೀಸೀತಾಪತಿ ಶ್ರೀಮನ್ಮೂಲರಾಮಚಂದ್ರ ಪ್ರೇರಣಯಾ ಶ್ರೀಸೀತಾಪತಿ ಶ್ರೀಮನ್ಮೂಲರಾಮಚಂದ್ರ ಪ್ರೀತ್ಯರ್ಥಂ .......... ಕರಿಷ್ಟೇ |
+        ]]>
+    </string>
     <string name="gayatri_java_text">gayatri Japa</string>
     <string name="gayatri_mantra_text">
         <![CDATA[ <b>ಓಂ (Om)
@@ -301,194 +228,4 @@
                   ಭರ್ಗೋ ದೇವಸ್ಯ ಧೀಮಹಿ (Bhargo Devasya Dheemahi)
                   ಧಿಯೋ ಯೋ ನಃ ಪ್ರಚೋದಯಾತ್ ||(Dhiyo Yo Nah Prachodayat) </b>]]>
     </string>
-
-    <string name="yshbe">Your Session has been expired</string>
-    <string name="confirmation">Confirmation</string>
-    <string name="ayswtlya"><![CDATA[Are you sure want to <b>Logout</b> your account?]]></string>
-    <string name="yes">Yes</string>
-    <string name="no">No</string>
-
-    <string name="label_total_japa_count">Total Japa Count</string>
-    <string name="label_total_records">Total Records</string>
-    <string name="default_count">0</string>
-    <string name="hint_search">Search by name, phone or slot no</string>
-
-    <!-- Accessibility Descriptions -->
-    <string name="cd_filter">Filter search results</string>
-    <string name="cd_add_entry">Add new record</string>
-
-    <string name="hint_slot_number">Slot Number</string>
-    <string name="hint_date">Date (e.g. 24-Jul-2026)</string>
-    <string name="hint_name">Name</string>
-    <string name="hint_phone">Phone number</string>
-    <string name="hint_age">Age</string>
-    <string name="hint_slot_time">Slot Time (e.g. 7:30 AM - 9:30 AM)</string>
-    <string name="hint_japa_count">Japa Count</string>
-    <string name="cd_call">Call contact</string>
-    <string name="msg_please_wait">Please wait…</string>
-    <string name="msg_no_data">No records found</string>
-
-    <string name="menu">Quick Access</string>
-    <string name="feeds">Feeds &amp; Updates</string>
-    <string name="content_details">Details</string>
-    <string name="content_load_failed">Unable to load content</string>
-    <string name="action_see_all">See All</string>
-
-    <string name="cd_back">Navigate back</string>
-    <string name="cd_menu">Open menu</string>
-    <string name="cd_notifications">Notifications</string>
-    <string name="cd_history">History</string>
-    <string name="cd_profile">Profile</string>
-
-    <string name="language_settings">Language Settings</string>
-    <string name="app_version_format">Version %1$s</string>
-    <string name="developer_name">Designed &amp; Developed by GYS</string>
-    <string name="add_japa">Add Japa</string>
-    <string name="completed_with_check">Completed ✓</string>
-    <string name="tap_to_restart_or_view_history">Tap to restart or view history</string>
-    <string name="congratulations_banner">🎉 Congratulations! 🎉</string>
-    <string name="what_would_you_like_next">What would you like to do next?</string>
-    <string name="complete_japa_confirm_message">Are you sure you want to complete this japa? This action cannot be undone.</string>
-    <string name="yes_complete">Yes, Complete</string>
-    <string name="japa_name_completed">%1$s Completed!</string>
-    <string name="email">Email</string>
-    <string name="password">Password</string>
-    <string name="login">Login</string>
-    <string name="register">Register</string>
-    <string name="create_account">Create account</string>
-    <string name="back_to_login">Back to login</string>
-    <string name="auth_role_hint">New accounts start as User. Super Admin assigns Admin / Super Admin roles.</string>
-    <string name="admin">Admin</string>
-    <string name="admin_hub">Admin</string>
-    <string name="manage_users">Manage users</string>
-    <string name="manage_hero">First section (Hero)</string>
-    <string name="manage_banners">Second section (Banners)</string>
-    <string name="manage_quick_menu">Third section (Quick menu)</string>
-    <string name="manage_side_menu">Side menu</string>
-    <string name="manage_feeds">Feeds</string>
-    <string name="manage_events">Upcoming events</string>
-    <string name="manage_popup">Popup banner</string>
-    <string name="manage_push">Push queue</string>
-    <string name="manage_inbox">Notification inbox</string>
-    <string name="manage_force_update">Force update</string>
-    <string name="min_version_code">Min version code (e.g. 2)</string>
-    <string name="force_update_tf">Force update (T/F)</string>
-    <string name="force_update_description">Update message</string>
-    <string name="update_button_text">Update button text</string>
-    <string name="skip_button_text">Skip button text</string>
-    <string name="force_update_current_version">This app build: versionCode %1$d (%2$s). Dialog shows only when min_version_code is higher than this.</string>
-    <string name="force_update_min_bumped">min_version_code was raised to %1$d so this build will show the update dialog</string>
-    <string name="invalid_min_version">Enter a valid min version code</string>
-    <string name="save_changes">Save</string>
-    <string name="assign_role">Assign role</string>
-    <string name="create_user">Create user</string>
-    <string name="role_user">User</string>
-    <string name="role_admin">Admin</string>
-    <string name="role_superadmin">Super Admin</string>
-    <string name="push_title">Title</string>
-    <string name="push_message">Message</string>
-    <string name="push_notifytype">notifytype (e.g. update)</string>
-    <string name="push_notifyid">notifyid (blank = auto)</string>
-    <string name="push_imagepath">imagepath (URL)</string>
-    <string name="push_code">code (e.g. adminconfig)</string>
-    <string name="push_type">type (image or text)</string>
-    <string name="push_enqueue">Enqueue push</string>
-    <string name="push_required_fields">Title and message are required</string>
-    <string name="push_audience_all">Sent to all application users. No role filter. Devices subscribe to FCM topic all_users.</string>
-    <string name="push_select_user">Target user (Firebase Auth UID)</string>
-    <string name="push_select_user_hint">Select a user…</string>
-    <string name="push_select_user_required">Please select a target user</string>
-    <string name="push_no_users">No users found under RTDB users/. Create users in Admin → Manage users first.</string>
-    <string name="push_when">When to send</string>
-    <string name="push_send_now">Send now</string>
-    <string name="push_schedule_later">Schedule for later</string>
-    <string name="push_pick_datetime">Pick date &amp; time</string>
-    <string name="push_schedule_not_set">No date/time selected</string>
-    <string name="push_schedule_at">Scheduled: %1$s</string>
-    <string name="push_schedule_required">Pick a future date and time</string>
-    <string name="push_schedule_future">Please choose a future date and time</string>
-    <string name="push_queued">Saved to push_queue for all users (topic all_users). Send now also writes the shared inbox. Copy fields to Firebase Console Messaging targeting topic all_users, or drain push_queue with a Cloud Function.</string>
-    <string name="push_queued_now">Queued for all users (+ shared inbox). Target FCM topic all_users in Console, or drain with a Cloud Function.</string>
-    <string name="push_queued_scheduled">Scheduled for %1$s (status=scheduled). A Cloud Function should send to topic all_users at that time.</string>
-    <string name="admin_saved">Saved</string>
-    <string name="admin_only">Admin access required</string>
-    <string name="add_item">Add item</string>
-    <string name="delete_item">Delete</string>
-    <string name="image_url">Image URL</string>
-    <string name="link_url">Link URL</string>
-    <string name="link_type">Link type (1-5)</string>
-    <string name="link_type_in_app">1 — In-app (ALL##REDIRECT##…)</string>
-    <string name="link_type_webview">2 — WebView</string>
-    <string name="link_type_external">3 — External browser</string>
-    <string name="link_type_pdf">4 — PDF</string>
-    <string name="link_type_video">5 — YouTube / Instagram Reel</string>
-    <string name="tf_true">T</string>
-    <string name="tf_false">F</string>
-    <string name="popup_banner_id">Banner ID</string>
-    <string name="popup_close_btn">Close button (T/F)</string>
-    <string name="add_notification">Add notification</string>
-    <string name="edit_notification">Edit notification</string>
-    <string name="delete_notification">Delete notification</string>
-    <string name="delete_notification_confirm">Delete this notification from the shared inbox?</string>
-    <string name="inbox_status">Status (1 unread / 2 read)</string>
-    <string name="inbox_required">Title and message are required</string>
-    <string name="roles_csv">Roles (comma: user,admin,superadmin) empty=all</string>
-    <string name="order">Order</string>
-    <string name="interval_sec">Interval</string>
-    <string name="show_popup">Show popup (T/F)</string>
-    <string name="target_userid">Target user id (Auth UID)</string>
-    <string name="feed_title">Feed title</string>
-    <string name="feed_desc">Description</string>
-    <string name="feed_summary">Summary HTML</string>
-    <string name="change_photo">Photo</string>
-    <string name="admin_profile_subtitle">Manage content, users and push queue</string>
-    <string name="role_label">Role: %1$s</string>
-    <string name="photo_updated">Profile photo updated</string>
-    <string name="photo_upload_failed">Could not upload photo</string>
-    <string name="restart_this_japa">Restart This Japa</string>
-    <string name="acuiafyaycutawtuppwtu">An update is available for your app. You cannot use the app without this update. Please proceed with the update. \n Note: Download will start automatically. Please click on the downloaded file to install the new App</string>
-    <string name="new_version_available">New Version Available</string>
-    <string name="skip_text">Skip ></string>
-    <string name="cd_close">Close</string>
-    <string name="start_japa_phone_title">Start Japa</string>
-    <string name="start_japa_phone_hint"><![CDATA[Please enter your mobile number to start Japa. Once submitted, your Japa activity will be tracked automatically, and your total Japa count will be updated.<br><br> This popup will remain open until you submit your number.. <br><br> ಜಪವನ್ನು ಪ್ರಾರಂಭಿಸಲು ದಯವಿಟ್ಟು ನಿಮ್ಮ ಮೊಬೈಲ್ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ. ನೀವು ಸಂಖ್ಯೆಯನ್ನು ಸಲ್ಲಿಸಿದ ನಂತರ, ನಿಮ್ಮ ಜಪದ ಚಟುವಟಿಕೆಯನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ದಾಖಲಿಸಲಾಗುತ್ತದೆ ಮತ್ತು ನಿಮ್ಮ ಒಟ್ಟು ಜಪದ ಸಂಖ್ಯೆಯನ್ನು ನವೀಕರಿಸಲಾಗುತ್ತದೆ. <br><br> ಈ ಪಾಪ್‌ಅಪ್‌ನ್ನು ನೀವು ನಿಮ್ಮ ಸಂಖ್ಯೆಯನ್ನು ಸಲ್ಲಿಸುವವರೆಗೆ ಮುಚ್ಚಲಾಗುವುದಿಲ್ಲ.]]></string>
-    <string name="continue_label">Continue</string>
-    <string name="submit">Submit</string>
-    <string name="force_japa_submit_title">Confirm Japa submission</string>
-    <string name="japa_count_label">Japa count: %1$d</string>
-    <string name="force_japa_success_message">Thank you for submitting Japa through GYS APP!</string>
-    <string name="update_now">Update</string>
-    <string name="update_later">Later</string>
-
-
-    <string name="title_add_japa">Create Japa Target</string>
-    <string name="hint_mantra">Mantra Chanting Text</string>
-    <string name="default_target_count">1008</string>
-    <string name="action_save">Save Japa</string>
-    <string name="cd_gayatri_banner">Gayatri Mantra Banner</string>
-    <string name="status_in_progress">In Progress</string>
-    <string name="msg_japa_completed">Japa Completed!</string>
-    <string name="action_complete_japa">Complete Japa</string>
-    <string name="action_view_history">View History</string>
-    <string name="label_slash_target_format">/ %1$d</string>
-    <string name="label_progress_fraction">%1$d / %2$d</string>
-    <string name="label_tap_increment_format">Tap to add %1$d</string>
-
-    <string name="status_completed">Completed</string>
-    <string name="status_not_started">Not Started</string>
-    <string name="hint_tap_to_continue">Tap to continue</string>
-    <string name="hint_tap_to_start">Tap to start</string>
-    <string name="japa_tracked">Japa Tracked</string>
-    <string name="hint_completed">View Details</string>
-    <string name="label_count_format">%1$d</string>
-    <string name="label_total_count_format">Total: %1$s</string>
-
-    <string name="sankalp_done">Accept &amp; Begin Japa</string>
-    <string name="label_target_count_format">Target: %1$d times</string>
-
-    <string name="title_change_increment">Change Counter Increment</string>
-    <string name="default_increment_value">10</string>
-
-        <string name="inbox_empty_title">No Notifications Yet</string>
-        <string name="inbox_empty_subtitle">When you receive announcements or updates, they will appear here.</string>
 </resources>

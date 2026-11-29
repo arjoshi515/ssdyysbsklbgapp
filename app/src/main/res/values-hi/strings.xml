@@ -1,16 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">GYS APP</string>
-    <string name="home">होम</string>
-    <string name="banner">बैनर</string>
-    <string name="profile">प्रोफ़ाइल</string>
-    <string name="notifications">सूचनाएँ</string>
-    <string name="login_or_profile">लॉगिन / प्रोफ़ाइल</string>
-    <string name="browser">ब्राउज़र</string>
+    <string name="app_name">गायत्री जप ऐप</string>
 
-    <string name="pdf">पीडीएफ</string>
-    <string name="video_player">वीडियो</string>
-    <string name="inbox_empty_placeholder">अभी तक कोई सूचना नहीं है। पुश इनबॉक्स में यहाँ FCM संदेश दिखाई देंगे।</string>
     <!-- Language Selection -->
     <string name="select_language">भाषा चुनें</string>
     <string name="english">English</string>
@@ -50,15 +41,16 @@
     <string name="current_count">वर्तमान संख्या</string>
     <string name="complete_japa">जप पूर्ण करें</string>
     <string name="japa_completed">जप पूर्ण हुआ!</string>
-    <string name="tap_to_add">%1$s जोड़ने के लिए टैप करें</string>
-    <string name="japa_count">%1$s / %2$s</string>
+    <string name="tap_to_add">%d जोड़ने के लिए टैप करें</string>
+    <string name="japa_count">%d / %d</string>
     <string name="start_japa">जप प्रारंभ करें</string>
 
     <!-- Sankalp -->
     <string name="sankalp">संकल्प</string>
     <string name="sankalp_title">संकल्प</string>
+    <string name="sankalp_done">संकल्प पूर्ण - जप प्रारंभ करें</string>
     <string name="sankalp_text">मैं आज से अपने जप का संकल्प लेता/लेती हूँ।\n\nभगवान की कृपा से मैं इस जप को पूर्ण करूंगा/करूंगी।\n\nयह जप मेरे मन की शुद्धता और आध्यात्मिक उन्नति के लिए है।\n\nॐ शांति शांति शांति:</string>
-    <string name="target_label">लक्ष्य: %1$s बार</string>
+    <string name="target_label">लक्ष्य: %d बार</string>
 
     <!-- History -->
     <string name="history">इतिहास</string>
@@ -67,7 +59,7 @@
     <string name="completed">पूर्ण</string>
     <string name="in_progress">प्रगति में</string>
     <string name="japa_history">जप इतिहास</string>
-    <string name="total_japas">कुल: %1$s</string>
+    <string name="total_japas">कुल: %d</string>
     <string name="track_journey">अपनी आध्यात्मिक यात्रा को ट्रैक करें और टिप्पणी जोड़ें</string>
     <string name="no_history_found">कोई जप इतिहास नहीं मिला</string>
     <string name="start_journey">जप जोड़कर और पूरा करके\nअपनी आध्यात्मिक यात्रा शुरू करें</string>
@@ -88,7 +80,7 @@
     <string name="increment_value">वृद्धि मान</string>
     <string name="increment_recommendation">सुझाव: 1, 5, 10, या 108</string>
     <string name="language">भाषा</string>
-    <string name="change_language">English</string>
+    <string name="change_language">भाषा बदलें</string>
 
     <!-- Validation Messages -->
     <string name="please_enter_name">कृपया अपना नाम दर्ज करें</string>
@@ -115,7 +107,7 @@
     <string name="count">संख्या</string>
     <string name="update">अपडेट करें</string>
     <string name="add_remarks_for">%s के लिए टिप्पणी जोड़ें</string>
-    <string name="total_count_display">कुल संख्या: %1$s / %2$s</string>
+    <string name="total_count_display">कुल संख्या: %d / %d</string>
     <string name="add_your_remarks">अपनी टिप्पणी जोड़ें</string>
 
     <!-- Navigation -->
@@ -159,7 +151,7 @@
     <string name="milestone_75_percent">75% पूरा! आप लगभग पहुंच गए!</string>
     <string name="milestone_90_percent">90% हो गया! बस थोड़ा और!</string>
     <string name="daily_goal_reached">दैनिक लक्ष्य पूरा! बहुत बढ़िया!</string>
-    <string name="streak_message">%1$s दिन की लगातार साधना! अद्भुत समर्पण!</string>
+    <string name="streak_message">%d दिन की लगातार साधना! अद्भुत समर्पण!</string>
     <string name="first_japa_complete">आपका पहला जप पूरा हुआ! बधाई हो!</string>
 
     <string name="sankalpa_mantra">
@@ -229,212 +221,10 @@
     <string name="gayatri_java_text">gayatri Japa</string>
 
     <string name="gayatri_mantra_text">
-    <![CDATA[
-    <b>ॐ
-    भूर्भुवः स्वः
-    तत्सवितुर्वरेण्यं
-    भर्गो देवस्य धीमहि
-    धियो यो नः प्रचोदयात् ॥</b>
-    ]]>
-</string>
-
-    <string name="yshbe">आपका सत्र समाप्त हो गया है</string>
-    <string name="confirmation">पुष्टिकरण</string>
-    <string name="ayswtlya"><![CDATA[क्या आप वाकई अपने खाते से <b>लॉग आउट</b> करना चाहते हैं?]]></string>
-    <string name="yes">हाँ</string>
-    <string name="no">नहीं</string>
-
-    <string name="label_total_japa_count">कुल जप संख्या</string>
-    <string name="label_total_records">कुल रिकॉर्ड</string>
-    <string name="default_count">0</string>
-    <string name="hint_search">नाम, फ़ोन या स्लॉट नंबर से खोजें</string>
-
-    <!-- Accessibility Descriptions -->
-    <string name="cd_filter">खोज परिणाम फ़िल्टर करें</string>
-    <string name="cd_add_entry">नई प्रविष्टि जोड़ें</string>
-
-    <string name="hint_slot_number">स्लॉट नंबर</string>
-    <string name="hint_date">तारीख (उदा. 24-Jul-2026)</string>
-    <string name="hint_name">नाम</string>
-    <string name="hint_phone">फ़ोन नंबर</string>
-    <string name="hint_age">आयु</string>
-    <string name="hint_slot_time">स्लॉट समय (उदा. 7:30 AM - 9:30 AM)</string>
-    <string name="hint_japa_count">जप संख्या</string>
-    <string name="cd_call">संपर्क को कॉल करें</string>
-    <string name="msg_please_wait">कृपया प्रतीक्षा करें…</string>
-    <string name="msg_no_data">कोई रिकॉर्ड नहीं मिला</string>
-
-    <string name="menu">त्वरित पहुँच</string>
-    <string name="feeds">समाचार एवं अपडेट</string>
-    <string name="content_details">विवरण</string>
-    <string name="content_load_failed">सामग्री लोड नहीं हो सकी</string>
-    <string name="action_see_all">सभी देखें</string>
-
-    <string name="cd_back">वापस जाएँ</string>
-    <string name="cd_menu">मेनू खोलें</string>
-    <string name="cd_notifications">सूचनाएँ</string>
-    <string name="cd_history">इतिहास</string>
-    <string name="cd_profile">प्रोफ़ाइल</string>
-
-    <string name="language_settings">भाषा सेटिंग्स</string>
-    <string name="app_version_format">संस्करण %1$s</string>
-    <string name="developer_name">GYS</string>
-    <string name="add_japa">जप जोड़ें</string>
-    <string name="completed_with_check">पूर्ण ✓</string>
-    <string name="tap_to_restart_or_view_history">पुनः आरंभ या इतिहास देखने के लिए टैप करें</string>
-    <string name="congratulations_banner">🎉 बधाई हो! 🎉</string>
-    <string name="what_would_you_like_next">आगे आप क्या करना चाहेंगे?</string>
-    <string name="complete_japa_confirm_message">क्या आप वाकई इस जप को पूर्ण करना चाहते हैं? यह क्रिया पूर्ववत नहीं की जा सकती।</string>
-    <string name="yes_complete">हाँ, पूर्ण करें</string>
-    <string name="japa_name_completed">%1$s पूर्ण!</string>
-    <string name="email">ईमेल</string>
-    <string name="password">पासवर्ड</string>
-    <string name="login">लॉगिन</string>
-    <string name="register">पंजीकरण</string>
-    <string name="create_account">खाता बनाएँ</string>
-    <string name="back_to_login">लॉगिन पर वापस जाएँ</string>
-    <string name="auth_role_hint">नए खाते उपयोगकर्ता भूमिका से शुरू होते हैं। एडमिन या सुपर एडमिन की भूमिका केवल सुपर एडमिन द्वारा दी जा सकती है।</string>
-
-    <string name="admin">एडमिन</string>
-    <string name="admin_hub">एडमिन</string>
-    <string name="manage_users">उपयोगकर्ताओं का प्रबंधन करें</string>
-    <string name="manage_hero">पहला अनुभाग (हीरो)</string>
-    <string name="manage_banners">दूसरा अनुभाग (बैनर)</string>
-    <string name="manage_quick_menu">तीसरा अनुभाग (त्वरित मेनू)</string>
-    <string name="manage_side_menu">साइड मेनू</string>
-    <string name="manage_feeds">फ़ीड्स</string>
-    <string name="manage_events">आगामी कार्यक्रम</string>
-    <string name="manage_popup">पॉप-अप बैनर</string>
-    <string name="manage_push">पुश कतार</string>
-    <string name="manage_inbox">सूचना इनबॉक्स</string>
-    <string name="manage_force_update">अनिवार्य अपडेट</string>
-    <string name="min_version_code">न्यूनतम संस्करण कोड (उदाहरण: 2)</string>
-    <string name="force_update_tf">अनिवार्य अपडेट (T/F)</string>
-    <string name="force_update_description">अपडेट संदेश</string>
-    <string name="update_button_text">अपडेट बटन का पाठ</string>
-    <string name="skip_button_text">छोड़ें बटन का पाठ</string>
-    <string name="force_update_current_version">यह ऐप बिल्ड: versionCode %1$d (%2$s)। अपडेट डायलॉग केवल तभी दिखेगा जब min_version_code इससे अधिक होगा।</string>
-    <string name="force_update_min_bumped">min_version_code को %1$d तक बढ़ा दिया गया है, इसलिए यह बिल्ड अपडेट डायलॉग दिखाएगा।</string>
-    <string name="invalid_min_version">कृपया मान्य न्यूनतम संस्करण कोड दर्ज करें।</string>
-    <string name="save_changes">सहेजें</string>
-    <string name="assign_role">भूमिका सौंपें</string>
-    <string name="create_user">उपयोगकर्ता बनाएँ</string>
-
-    <string name="role_user">उपयोगकर्ता</string>
-    <string name="role_admin">एडमिन</string>
-    <string name="role_superadmin">सुपर एडमिन</string>
-
-    <string name="push_title">शीर्षक</string>
-    <string name="push_message">संदेश</string>
-    <string name="push_notifytype">notifytype (उदा. update)</string>
-    <string name="push_notifyid">notifyid (खाली = स्वचालित)</string>
-    <string name="push_imagepath">imagepath (URL)</string>
-    <string name="push_code">code (उदा. adminconfig)</string>
-    <string name="push_type">type (image या text)</string>
-    <string name="push_enqueue">पुश कतार में जोड़ें</string>
-    <string name="push_required_fields">शीर्षक और संदेश आवश्यक हैं</string>
-    <string name="push_audience_all">सभी ऐप उपयोगकर्ताओं को भेजा जाता है। कोई भूमिका फ़िल्टर नहीं। डिवाइस FCM विषय all_users से जुड़ते हैं।</string>
-    <string name="push_select_user">लक्षित उपयोगकर्ता (Firebase Auth UID)</string>
-    <string name="push_select_user_hint">उपयोगकर्ता चुनें…</string>
-    <string name="push_select_user_required">कृपया लक्षित उपयोगकर्ता चुनें</string>
-    <string name="push_no_users">RTDB users/ में कोई उपयोगकर्ता नहीं। पहले Admin → Manage users से बनाएँ।</string>
-    <string name="push_when">कब भेजें</string>
-    <string name="push_send_now">अभी भेजें</string>
-    <string name="push_schedule_later">बाद के लिए निर्धारित करें</string>
-    <string name="push_pick_datetime">दिनांक और समय चुनें</string>
-    <string name="push_schedule_not_set">दिनांक/समय चयनित नहीं</string>
-    <string name="push_schedule_at">निर्धारित: %1$s</string>
-    <string name="push_schedule_required">भविष्य का दिनांक और समय चुनें</string>
-    <string name="push_schedule_future">कृपया भविष्य का दिनांक और समय चुनें</string>
-    <string name="push_queued">सभी उपयोगकर्ताओं के लिए push_queue में सहेजा गया (विषय all_users)। अभी भेजें साझा inbox भी लिखता है। Firebase Console Messaging में विषय all_users चुनें, या Cloud Function से भेजें।</string>
-    <string name="push_queued_now">सभी उपयोगकर्ताओं के लिए कतारबद्ध (+ साझा inbox)। Console में विषय all_users चुनें, या Cloud Function से भेजें।</string>
-    <string name="push_queued_scheduled">%1$s के लिए निर्धारित (status=scheduled)। Cloud Function उस समय विषय all_users पर भेजे।</string>
-
-    <string name="admin_saved">सहेजा गया</string>
-    <string name="admin_only">केवल एडमिन को अनुमति है</string>
-
-    <string name="add_item">आइटम जोड़ें</string>
-    <string name="delete_item">हटाएँ</string>
-
-    <string name="image_url">चित्र URL</string>
-    <string name="link_url">लिंक URL</string>
-    <string name="link_type">लिंक प्रकार (1-5)</string>
-    <string name="link_type_in_app">1 — इन-ऐप (ALL##REDIRECT##…)</string>
-    <string name="link_type_webview">2 — वेबव्यू</string>
-    <string name="link_type_external">3 — बाहरी ब्राउज़र</string>
-    <string name="link_type_pdf">4 — PDF</string>
-    <string name="link_type_video">5 — YouTube / Instagram Reel</string>
-    <string name="tf_true">T</string>
-    <string name="tf_false">F</string>
-    <string name="popup_banner_id">बैनर ID</string>
-    <string name="popup_close_btn">बंद बटन (T/F)</string>
-    <string name="add_notification">सूचना जोड़ें</string>
-    <string name="edit_notification">सूचना संपादित करें</string>
-    <string name="delete_notification">सूचना हटाएँ</string>
-    <string name="delete_notification_confirm">इस सूचना को साझा इनबॉक्स से हटाएँ?</string>
-    <string name="inbox_status">स्थिति (1 अपठित / 2 पठित)</string>
-    <string name="inbox_required">शीर्षक और संदेश आवश्यक हैं</string>
-    <string name="roles_csv">भूमिकाएँ (कॉमा से अलग करें: user, admin, superadmin) खाली = सभी</string>
-
-    <string name="order">क्रम</string>
-    <string name="interval_sec">अंतराल</string>
-    <string name="show_popup">पॉप-अप दिखाएँ (T/F)</string>
-    <string name="target_userid">लक्षित उपयोगकर्ता ID (Auth UID)</string>
-
-    <string name="feed_title">फ़ीड शीर्षक</string>
-    <string name="feed_desc">विवरण</string>
-    <string name="feed_summary">सारांश (HTML)</string>
-
-    <string name="change_photo">फ़ोटो</string>
-    <string name="admin_profile_subtitle">सामग्री, उपयोगकर्ताओं और पुश कतार का प्रबंधन करें</string>
-
-    <string name="role_label">भूमिका: %1$s</string>
-
-    <string name="photo_updated">प्रोफ़ाइल फ़ोटो सफलतापूर्वक अपडेट की गई</string>
-    <string name="photo_upload_failed">प्रोफ़ाइल फ़ोटो अपलोड नहीं की जा सकी</string>
-    <string name="restart_this_japa">इस जप को पुनः आरंभ करें</string>
-    <string name="acuiafyaycutawtuppwtu">आपके ऐप के लिए एक नया अपडेट उपलब्ध है। इस अपडेट के बिना आप ऐप का उपयोग नहीं कर सकते। कृपया अपडेट जारी रखें।\n\nनोट: डाउनलोड स्वचालित रूप से शुरू हो जाएगा। नया ऐप इंस्टॉल करने के लिए कृपया डाउनलोड की गई फ़ाइल पर क्लिक करें।</string>
-
-    <string name="new_version_available">नया संस्करण उपलब्ध है</string>
-
-    <string name="skip_text">छोड़ें &gt;</string>
-
-    <string name="cd_close">बंद करें</string>
-    <string name="start_japa_phone_title">जप प्रारंभ करें</string>
-    <string name="start_japa_phone_hint">जारी रखने के लिए मोबाइल नंबर दर्ज करें। सबमिट करने तक यह डायलॉग खुला रहेगा।</string>
-    <string name="continue_label">जारी रखें</string>
-    <string name="submit">सबमिट करें</string>
-    <string name="force_japa_submit_title">जप सबमिशन की पुष्टि करें</string>
-    <string name="japa_count_label">जप की संख्या: %1$d</string>
-    <string name="force_japa_success_message">GYS के माध्यम से जप सबमिट करने के लिए धन्यवाद!</string>
-    <string name="update_now">अभी अपडेट करें</string>
-    <string name="update_later">बाद में</string>
-
-    <string name="title_add_japa">जप लक्ष्य बनाएं</string>
-    <string name="hint_mantra">मंत्र / जप पाठ</string>
-    <string name="default_target_count">1008</string>
-    <string name="action_save">जप सहेजें</string>
-    <string name="cd_gayatri_banner">गायत्री मंत्र बैनर</string>
-    <string name="status_in_progress">प्रगति में</string>
-    <string name="msg_japa_completed">जप पूर्ण हुआ!</string>
-    <string name="action_complete_japa">जप पूर्ण करें</string>
-    <string name="action_view_history">इतिहास देखें</string>
-    <string name="label_slash_target_format">/ %1$d</string>
-    <string name="label_progress_fraction">%1$d / %2$d</string>
-    <string name="label_tap_increment_format">%1$d जोड़ने के लिए टैप करें</string>
-
-    <string name="status_completed">पूर्ण</string>
-    <string name="status_not_started">शुरू नहीं हुआ</string>
-    <string name="hint_tap_to_continue">जारी रखने के लिए टैप करें</string>
-    <string name="japa_tracked">जप ट्रैक किया गया</string>
-    <string name="hint_tap_to_start">शुरू करने के लिए टैप करें</string>
-    <string name="hint_completed">विवरण देखें</string>
-    <string name="label_count_format">%1$d</string>
-    <string name="label_total_count_format">कुल: %1$s</string>
-
-    <string name="sankalp_done">स्वीकार करें और जप प्रारंभ करें</string>
-    <string name="label_target_count_format">लक्ष्य: %1$d बार</string>
-
-    <string name="title_change_increment">काउंटर वृद्धि बदलें</string>
-    <string name="default_increment_value">10</string>
+        <![CDATA[ <b>ॐ (Om)
+                  भूर्भुवः स्वः (Bhur Bhuvah Svah)
+                  तत्सवितुर्वरेण्यं (Tatsaviturvarenyam)
+                  भर्गो देवस्य धीमहि (Bhargo Devasya Dheemahi)
+                  धियो यो नः प्रचोदयात् ||(Dhiyo Yo Nah Prachodayat) </b>]]>
+    </string>
 </resources>

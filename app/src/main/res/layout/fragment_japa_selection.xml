@@ -1,141 +1,91 @@
-<?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools">
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <data>
         <variable
             name="viewModel"
-            type="com.shreeramarchakaru.gysrayarmattapp.ui.selection.JapaSelectionViewModel" />
+            type="com.shreeramarchakaru.gayatrijapa.ui.selection.JapaSelectionViewModel" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:padding="@dimen/padding_medium">
+        android:padding="16dp">
 
-        <!-- History Icon Action -->
-        <ImageView
-            android:id="@+id/ivHistory"
-            android:layout_width="@dimen/topbar_icon_touch_size"
-            android:layout_height="@dimen/topbar_icon_touch_size"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="@string/cd_history"
-            android:padding="@dimen/padding_small"
-            android:src="@drawable/ic_history"
-            android:visibility="gone"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:tint="@color/primary_accent"
-            tools:visibility="visible" />
-
-        <!-- Gayatri Hero Banner Card -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardGayatri"
             android:layout_width="0dp"
-            android:layout_height="@dimen/hero_card_height"
-            android:layout_marginTop="@dimen/margin_small"
-            app:cardBackgroundColor="@color/card_background"
-            app:cardCornerRadius="@dimen/card_corner_radius"
-            app:cardElevation="@dimen/card_elevation_low"
-            app:strokeWidth="0dp"
+            android:layout_height="200dp"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="8dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/ivHistory">
+            app:layout_constraintTop_toTopOf="parent">
 
-            <FrameLayout
+            <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent">
+                android:layout_height="match_parent"
+                android:background="@drawable/gayatri_half">
 
                 <ImageView
                     android:id="@+id/ivGayatri"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:contentDescription="@string/cd_gayatri_banner"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/gayatri_half" />
+                    android:src="@drawable/gayatri_half"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
 
-                <!-- Soft Gradient Shadow Overlay -->
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:background="@drawable/bg_hero_gradient" />
 
-            </FrameLayout>
+            </androidx.constraintlayout.widget.ConstraintLayout>
 
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Action Buttons Container -->
-        <LinearLayout
-            android:id="@+id/llActionButtons"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/margin_medium"
-            android:orientation="horizontal"
-            app:layout_constraintEnd_toEndOf="parent"
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnGayatriJapa"
+            android:layout_width="wrap_content"
+            android:layout_height="56dp"
+            android:layout_marginTop="14dp"
+            android:text="@string/gayatri_java_text"
+            android:textSize="18sp"
+            android:layout_marginLeft="15dp"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/cardGayatri">
+            app:layout_constraintTop_toBottomOf="@+id/cardGayatri" />
 
-            <!-- Primary Gayatri Japa Button -->
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnGayatriJapa"
-                android:layout_width="0dp"
-                android:layout_height="@dimen/button_height"
-                android:layout_marginEnd="@dimen/margin_tiny"
-                android:layout_weight="1"
-                android:text="@string/gayatri_java_text"
-                android:textColor="@color/white"
-                android:textSize="@dimen/text_size_button"
-                android:textStyle="bold"
-                app:backgroundTint="@color/primary_accent"
-                app:cornerRadius="@dimen/button_corner_radius" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAddCustomJapa"
+            android:layout_width="wrap_content"
+            android:layout_height="56dp"
+            android:layout_marginTop="14dp"
+            android:text="Add Japa"
+            android:textSize="18sp"
+            app:icon="@drawable/ic_add"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/btnGayatriJapa"
+            app:layout_constraintTop_toBottomOf="@+id/cardGayatri" />
 
-            <!-- Add Custom Japa Button -->
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnAddCustomJapa"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                android:layout_width="0dp"
-                android:layout_height="@dimen/button_height"
-                android:layout_marginStart="@dimen/margin_tiny"
-                android:layout_weight="1"
-                android:text="@string/add_japa"
-                android:textColor="@color/primary_accent"
-                android:textSize="@dimen/text_size_button"
-                android:textStyle="bold"
-                app:cornerRadius="@dimen/button_corner_radius"
-                app:icon="@drawable/ic_add"
-                app:iconTint="@color/primary_accent"
-                app:strokeColor="@color/primary_accent" />
-
-        </LinearLayout>
-
-        <!-- Section Title: My Japas -->
         <TextView
             android:id="@+id/tvMyJapas"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/margin_extra_large"
-            android:text="@string/my_japas"
-            android:textColor="@color/primary_accent"
-            android:textSize="@dimen/text_size_section_title"
+            android:layout_marginTop="14dp"
+            android:text="My Japas"
+            android:textColor="@color/primary_color"
+            android:textSize="18sp"
             android:textStyle="bold"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/llActionButtons" />
+            app:layout_constraintTop_toBottomOf="@+id/btnAddCustomJapa" />
 
-        <!-- List of Japas -->
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvJapas"
             android:layout_width="0dp"
             android:layout_height="0dp"
-            android:layout_marginTop="@dimen/margin_small"
-            android:clipToPadding="false"
-            android:paddingBottom="@dimen/padding_medium"
+            android:layout_marginTop="12dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tvMyJapas"
-            tools:listitem="@android:layout/simple_list_item_2" />
+            app:layout_constraintTop_toBottomOf="@+id/tvMyJapas" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
-
 </layout>

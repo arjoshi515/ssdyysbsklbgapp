@@ -1,12 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools">
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <data>
         <variable
             name="viewModel"
-            type="com.shreeramarchakaru.gysrayarmattapp.ui.settings.SettingsViewModel" />
+            type="com.shreeramarchakaru.gayatrijapa.ui.settings.SettingsViewModel" />
     </data>
 
     <ScrollView
@@ -17,17 +15,15 @@
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:padding="@dimen/padding_medium">
+            android:padding="16dp">
 
-            <!-- User Info Header Card -->
+            <!-- User Info Card -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardUserInfo"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                app:cardBackgroundColor="@color/card_background"
-                app:cardCornerRadius="@dimen/card_corner_radius"
-                app:cardElevation="@dimen/card_elevation_low"
-                app:strokeWidth="0dp"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="6dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent">
@@ -35,125 +31,55 @@
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:padding="@dimen/padding_medium">
+                    android:padding="16dp">
 
-                    <!-- Profile Image Avatar -->
-                    <FrameLayout
-                        android:id="@+id/flProfilePhoto"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:background="?attr/selectableItemBackgroundBorderless"
-                        android:clickable="true"
-                        android:focusable="true"
-                        app:layout_constraintBottom_toBottomOf="parent"
+                    <ImageView
+                        android:id="@+id/ivProfile"
+                        android:layout_width="60dp"
+                        android:layout_height="60dp"
+                        android:src="@drawable/ic_person"
                         app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent">
+                        app:layout_constraintTop_toTopOf="parent" />
 
-                        <com.google.android.material.imageview.ShapeableImageView
-                            android:id="@+id/ivProfile"
-                            android:layout_width="@dimen/profile_avatar_size"
-                            android:layout_height="@dimen/profile_avatar_size"
-                            android:contentDescription="@string/cd_profile"
-                            android:scaleType="centerCrop"
-                            android:src="@drawable/ic_person"
-                            app:shapeAppearanceOverlay="@style/ShapeAppearance.App.Circle"
-                            app:strokeColor="@color/divider_color"
-                            app:strokeWidth="1dp" />
-
-                        <TextView
-                            android:id="@+id/tvChangePhoto"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="bottom|center_horizontal"
-                            android:background="@color/primary_accent"
-                            android:paddingHorizontal="6dp"
-                            android:paddingVertical="2dp"
-                            android:text="@string/change_photo"
-                            android:textColor="@color/white"
-                            android:textSize="10sp" />
-                    </FrameLayout>
-
-                    <!-- User Name -->
                     <TextView
                         android:id="@+id/tvUserName"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/margin_medium"
-                        android:ellipsize="end"
-                        android:maxLines="1"
-                        android:text="@{viewModel.profileName}"
-                        android:textColor="@color/text_primary"
-                        android:textSize="@dimen/text_size_large_title"
+                        android:layout_marginStart="16dp"
+                        android:text="@{viewModel.user.name}"
+                        android:textColor="@color/primary_color"
+                        android:textSize="18sp"
                         android:textStyle="bold"
                         app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toEndOf="@+id/flProfilePhoto"
-                        app:layout_constraintTop_toTopOf="@+id/flProfilePhoto"
-                        tools:text="Ramesh Kumar" />
+                        app:layout_constraintStart_toEndOf="@+id/ivProfile"
+                        app:layout_constraintTop_toTopOf="@+id/ivProfile" />
 
-                    <!-- User Mobile -->
                     <TextView
                         android:id="@+id/tvUserMobile"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/margin_medium"
-                        android:layout_marginTop="@dimen/margin_tiny"
-                        android:ellipsize="end"
-                        android:maxLines="1"
-                        android:text="@{viewModel.profileMobile}"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginTop="4dp"
+                        android:text="@{viewModel.user.mobileNumber}"
                         android:textColor="@color/text_secondary"
-                        android:textSize="@dimen/text_size_medium"
+                        android:textSize="14sp"
                         app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toEndOf="@+id/flProfilePhoto"
-                        app:layout_constraintTop_toBottomOf="@+id/tvUserName"
-                        tools:text="+91 98765 43210" />
-
-                    <TextView
-                        android:id="@+id/tvUserEmail"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/margin_medium"
-                        android:layout_marginTop="@dimen/margin_tiny"
-                        android:ellipsize="end"
-                        android:maxLines="1"
-                        android:text="@{viewModel.profileEmail}"
-                        android:textColor="@color/text_secondary"
-                        android:textSize="@dimen/text_size_small"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toEndOf="@+id/flProfilePhoto"
-                        app:layout_constraintTop_toBottomOf="@+id/tvUserMobile"
-                        tools:text="user@example.com" />
-
-                    <TextView
-                        android:id="@+id/tvUserRole"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/margin_medium"
-                        android:layout_marginTop="@dimen/margin_tiny"
-                        android:ellipsize="end"
-                        android:maxLines="1"
-                        android:text="@{viewModel.profileRoleLabel}"
-                        android:textColor="@color/primary_accent"
-                        android:textSize="@dimen/text_size_small"
-                        android:textStyle="bold"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toEndOf="@+id/flProfilePhoto"
-                        app:layout_constraintTop_toBottomOf="@+id/tvUserEmail"
-                        tools:text="Role: user" />
+                        app:layout_constraintStart_toEndOf="@+id/ivProfile"
+                        app:layout_constraintTop_toBottomOf="@+id/tvUserName" />
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Settings Section Header -->
+            <!-- Settings Title -->
             <TextView
                 android:id="@+id/tvSettingsTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/margin_tiny"
-                android:layout_marginTop="@dimen/margin_extra_large"
+                android:layout_marginTop="24dp"
                 android:text="@string/settings"
-                android:textColor="@color/primary_accent"
-                android:textSize="@dimen/text_size_section_title"
+                android:textColor="@color/primary_color"
+                android:textSize="20sp"
                 android:textStyle="bold"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/cardUserInfo" />
@@ -163,76 +89,61 @@
                 android:id="@+id/cardLanguageSettings"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/margin_small"
-                app:cardBackgroundColor="@color/card_background"
-                app:cardCornerRadius="@dimen/card_corner_radius"
-                app:cardElevation="@dimen/card_elevation_low"
-                app:strokeWidth="0dp"
-                android:visibility="gone"
+                android:layout_marginTop="16dp"
+                app:cardCornerRadius="8dp"
+                app:cardElevation="4dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/tvSettingsTitle">
 
                 <LinearLayout
-                    android:id="@+id/btnChangeLanguage"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="?attr/selectableItemBackground"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:padding="@dimen/padding_medium">
+                    android:orientation="vertical"
+                    android:padding="16dp">
 
-                    <ImageView
-                        android:layout_width="@dimen/icon_size_medium"
-                        android:layout_height="@dimen/icon_size_medium"
-                        android:contentDescription="@string/language"
-                        android:src="@drawable/ic_language"
-                        app:tint="@color/primary_accent" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/language"
+                        android:textColor="@color/primary_color"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
 
                     <LinearLayout
-                        android:layout_width="0dp"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/margin_medium"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
+                        android:layout_marginTop="12dp"
+                        android:orientation="horizontal">
 
                         <TextView
-                            android:layout_width="wrap_content"
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:text="@string/language"
-                            android:textColor="@color/text_primary"
-                            android:textSize="@dimen/text_size_medium"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/margin_tiny"
+                            android:layout_weight="1"
                             android:text="@string/change_language"
-                            android:textColor="@color/text_secondary"
-                            android:textSize="@dimen/text_size_small" />
+                            android:textColor="@color/text_primary"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:id="@+id/tvCurrentLanguage"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@{viewModel.currentLanguage}"
+                            android:textColor="@color/accent_color"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
 
                     </LinearLayout>
 
-                    <TextView
-                        android:id="@+id/tvCurrentLanguage"
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnChangeLanguage"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginEnd="@dimen/margin_small"
-                        android:text="@{viewModel.currentLanguage}"
-                        android:textColor="@color/primary_accent"
-                        android:textSize="@dimen/text_size_medium"
-                        android:textStyle="bold"
-                        tools:text="English" />
-
-                    <ImageView
-                        android:layout_width="@dimen/icon_size_small"
-                        android:layout_height="@dimen/icon_size_small"
-                        android:contentDescription="@null"
-                        android:src="@drawable/ic_chevron_right"
-                        app:tint="@color/text_secondary" />
+                        android:layout_marginTop="8dp"
+                        android:text="@string/change"
+                        android:textSize="12sp"
+                        app:icon="@drawable/ic_language" />
 
                 </LinearLayout>
 
@@ -243,167 +154,79 @@
                 android:id="@+id/cardJapaSettings"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/margin_medium"
-                app:cardBackgroundColor="@color/card_background"
-                app:cardCornerRadius="@dimen/card_corner_radius"
-                app:cardElevation="@dimen/card_elevation_low"
-                app:strokeWidth="0dp"
+                android:layout_marginTop="16dp"
+                app:cardCornerRadius="8dp"
+                app:cardElevation="4dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/cardLanguageSettings">
 
                 <LinearLayout
-                    android:id="@+id/btnChangeIncrement"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="?attr/selectableItemBackground"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:padding="@dimen/padding_medium">
-
-                    <ImageView
-                        android:layout_width="@dimen/icon_size_medium"
-                        android:layout_height="@dimen/icon_size_medium"
-                        android:contentDescription="@string/japa_settings"
-                        android:src="@android:drawable/ic_menu_preferences"
-                        app:tint="@color/primary_accent" />
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/margin_medium"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/japa_settings"
-                            android:textColor="@color/text_primary"
-                            android:textSize="@dimen/text_size_medium"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/margin_tiny"
-                            android:text="@string/increment_per_tap"
-                            android:textColor="@color/text_secondary"
-                            android:textSize="@dimen/text_size_small" />
-
-                    </LinearLayout>
+                    android:orientation="vertical"
+                    android:padding="16dp">
 
                     <TextView
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginEnd="@dimen/margin_small"
-                        android:text="@{String.valueOf(viewModel.japaIncrement)}"
-                        android:textColor="@color/primary_accent"
-                        android:textSize="@dimen/text_size_medium"
-                        android:textStyle="bold"
-                        tools:text="108" />
-
-                    <ImageView
-                        android:layout_width="@dimen/icon_size_small"
-                        android:layout_height="@dimen/icon_size_small"
-                        android:contentDescription="@null"
-                        android:src="@drawable/ic_chevron_right"
-                        app:tint="@color/text_secondary" />
-
-                </LinearLayout>
-
-            </com.google.android.material.card.MaterialCardView>
-
-            <!-- Admin Card -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardAdmin"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/margin_medium"
-                android:visibility="gone"
-                app:cardBackgroundColor="@color/card_background"
-                app:cardCornerRadius="@dimen/card_corner_radius"
-                app:cardElevation="@dimen/card_elevation_low"
-                app:strokeWidth="0dp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/cardJapaSettings"
-                tools:visibility="visible">
-
-                <LinearLayout
-                    android:id="@+id/btnAdmin"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="?attr/selectableItemBackground"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:padding="@dimen/padding_medium">
-
-                    <ImageView
-                        android:layout_width="@dimen/icon_size_medium"
-                        android:layout_height="@dimen/icon_size_medium"
-                        android:contentDescription="@string/admin_hub"
-                        android:src="@android:drawable/ic_menu_manage"
-                        app:tint="@color/primary_accent" />
+                        android:text="@string/japa_settings"
+                        android:textColor="@color/primary_color"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
 
                     <LinearLayout
-                        android:layout_width="0dp"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/margin_medium"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
+                        android:layout_marginTop="12dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/increment_per_tap"
+                            android:textColor="@color/text_primary"
+                            android:textSize="14sp" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/admin_hub"
-                            android:textColor="@color/text_primary"
-                            android:textSize="@dimen/text_size_medium"
+                            android:text="@{String.valueOf(viewModel.japaIncrement)}"
+                            android:textColor="@color/accent_color"
+                            android:textSize="14sp"
                             android:textStyle="bold" />
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/margin_tiny"
-                            android:text="@string/admin_profile_subtitle"
-                            android:textColor="@color/text_secondary"
-                            android:textSize="@dimen/text_size_small" />
                     </LinearLayout>
 
-                    <ImageView
-                        android:layout_width="@dimen/icon_size_small"
-                        android:layout_height="@dimen/icon_size_small"
-                        android:contentDescription="@null"
-                        android:src="@drawable/ic_chevron_right"
-                        app:tint="@color/text_secondary" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnChangeIncrement"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/change"
+                        android:textSize="12sp" />
+
                 </LinearLayout>
+
             </com.google.android.material.card.MaterialCardView>
 
             <!-- Logout Button -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnLogout"
                 android:layout_width="0dp"
-                android:layout_height="@dimen/button_height"
-                android:layout_marginTop="@dimen/margin_extra_large"
+                android:layout_height="56dp"
+                android:layout_marginTop="32dp"
+                android:backgroundTint="@color/error_color"
                 android:text="@string/logout"
                 android:textColor="@color/white"
-                android:textSize="@dimen/text_size_button"
-                android:textStyle="bold"
-                app:backgroundTint="@color/error_color"
-                app:cornerRadius="@dimen/button_corner_radius"
-                app:icon="@android:drawable/ic_lock_power_off"
-                app:iconGravity="textStart"
-                app:iconTint="@color/white"
+                android:textSize="16sp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/cardAdmin" />
+                app:layout_constraintTop_toBottomOf="@+id/cardJapaSettings" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
     </ScrollView>
-
 </layout>

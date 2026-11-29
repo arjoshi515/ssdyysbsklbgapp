@@ -1,43 +1,25 @@
-<?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools">
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <data>
         <import type="android.view.View" />
         <variable
             name="viewModel"
-            type="com.shreeramarchakaru.gysrayarmattapp.ui.splash.SplashViewModel" />
+            type="com.shreeramarchakaru.gayatrijapa.ui.splash.SplashViewModel" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/main"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@drawable/splash_screen">
+        android:background="@drawable/japa_background">
 
-        <!-- Central Hero Logo -->
         <ImageView
             android:id="@+id/ivLogo"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:scaleType="fitXY"
-            android:src="@drawable/splash_screen"
-            android:visibility="visible"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-        <!-- App Name Header -->
-        <TextView
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:text="श्री राम श्री"
-            android:textColor="@color/white"
-            android:textSize="15dp"
-            android:textStyle="bold"
+            android:layout_height="400dp"
+            android:src="@drawable/gayatri"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
@@ -46,34 +28,23 @@
             android:id="@+id/tvAppName"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/margin_extra_large"
-            android:gravity="center"
+            android:layout_marginTop="24dp"
             android:text="@string/app_name"
             android:textColor="@color/primary_variant"
-            android:textSize="@dimen/text_size_splash_title"
+            android:textSize="28sp"
             android:textStyle="bold"
-            android:visibility="gone"
-            app:layout_constraintBottom_toTopOf="@+id/progressBar"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toBottomOf="@+id/ivLogo" />
 
-        <!-- Progress Indicator -->
-        <com.google.android.material.progressindicator.CircularProgressIndicator
-            android:id="@+id/progressBar"
+        <ProgressBar
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/margin_extra_large24"
-            android:indeterminate="true"
+            android:layout_marginTop="32dp"
             android:visibility="@{viewModel.isLoading ? View.VISIBLE : View.GONE}"
-            app:indicatorColor="@color/primary_accent"
-            app:indicatorSize="@dimen/progress_size"
-            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tvAppName"
-            tools:visibility="visible" />
+            app:layout_constraintTop_toBottomOf="@+id/tvAppName" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
-
 </layout>

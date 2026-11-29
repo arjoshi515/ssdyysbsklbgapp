@@ -1,115 +1,53 @@
-<?xml version="1.0" encoding="utf-8"?>
-<layout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools">
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="@dimen/padding_medium">
+        android:padding="16dp">
 
-<!--
-        &lt;!&ndash; Form Title &ndash;&gt;
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="@dimen/margin_medium"
-            android:text="@string/title_add_japa"
-            android:textColor="@color/text_primary"
-            android:textSize="@dimen/text_size_large_title"
-            android:textStyle="bold" />
--->
-
-        <!-- Japa Name Input -->
         <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/tilJapaName"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="@string/japa_name"
-            app:boxCornerRadiusBottomEnd="@dimen/input_corner_radius"
-            app:boxCornerRadiusBottomStart="@dimen/input_corner_radius"
-            app:boxCornerRadiusTopEnd="@dimen/input_corner_radius"
-            app:boxCornerRadiusTopStart="@dimen/input_corner_radius"
-            app:startIconDrawable="@drawable/ic_pr_user"
-            app:startIconTint="@color/text_secondary">
+            android:hint="Japa Name">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etJapaName"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:inputType="textCapWords"
-                android:textColor="@color/text_primary"
-                android:textSize="@dimen/text_size_medium" />
+                android:inputType="text" />
 
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Mantra Input -->
         <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/tilMantra"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/margin_medium"
-            android:hint="@string/hint_mantra"
-            app:boxCornerRadiusBottomEnd="@dimen/input_corner_radius"
-            app:boxCornerRadiusBottomStart="@dimen/input_corner_radius"
-            app:boxCornerRadiusTopEnd="@dimen/input_corner_radius"
-            app:boxCornerRadiusTopStart="@dimen/input_corner_radius"
-            app:startIconDrawable="@android:drawable/ic_menu_edit"
-            app:startIconTint="@color/text_secondary">
+            android:layout_marginTop="16dp"
+            android:hint="Mantra">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etMantra"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="top"
                 android:inputType="textMultiLine"
-                android:minLines="3"
-                android:textColor="@color/text_primary"
-                android:textSize="@dimen/text_size_medium" />
+                android:lines="3" />
 
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Target Count Input -->
         <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/tilTargetCount"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/margin_medium"
-            android:hint="@string/target_count"
-            app:boxCornerRadiusBottomEnd="@dimen/input_corner_radius"
-            app:boxCornerRadiusBottomStart="@dimen/input_corner_radius"
-            app:boxCornerRadiusTopEnd="@dimen/input_corner_radius"
-            app:boxCornerRadiusTopStart="@dimen/input_corner_radius"
-            app:startIconDrawable="@android:drawable/ic_menu_sort_by_size"
-            app:startIconTint="@color/text_secondary">
+            android:layout_marginTop="16dp"
+            android:hint="Target Count">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etTargetCount"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:inputType="number"
-                android:text="@string/default_target_count"
-                android:textColor="@color/text_primary"
-                android:textSize="@dimen/text_size_medium" />
+                android:text="1008" />
 
         </com.google.android.material.textfield.TextInputLayout>
-
-        <!-- Save Action Button -->
-<!--        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnSave"
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/button_height"
-            android:layout_marginTop="@dimen/margin_extra_large"
-            android:text="@string/action_save"
-            android:textColor="@color/white"
-            android:textSize="@dimen/text_size_button"
-            android:textStyle="bold"
-            app:backgroundTint="@color/primary_accent"
-            app:cornerRadius="@dimen/button_corner_radius" />-->
 
     </LinearLayout>
 </layout>

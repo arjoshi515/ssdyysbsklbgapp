@@ -4,9 +4,10 @@
     android:id="@+id/nav_graph"
     app:startDestination="@id/japaSelectionFragment">
 
+
     <fragment
         android:id="@+id/japaSelectionFragment"
-        android:name="com.shreeramarchakaru.gysrayarmattapp.ui.selection.JapaSelectionFragment"
+        android:name="com.shreeramarchakaru.gayatrijapa.ui.selection.JapaSelectionFragment"
         android:label="Japa Selection">
         <action
             android:id="@+id/action_selection_to_sankalp"
@@ -14,18 +15,16 @@
         <action
             android:id="@+id/action_selection_to_japa"
             app:destination="@id/japaFragment" />
-        <action
-            android:id="@+id/action_selection_to_history"
-            app:destination="@id/historyFragment" />
     </fragment>
 
     <fragment
         android:id="@+id/sankalpFragment"
-        android:name="com.shreeramarchakaru.gysrayarmattapp.ui.selection.sankalp.SankalpFragment"
+        android:name="com.shreeramarchakaru.gayatrijapa.ui.selection.sankalp.SankalpFragment"
         android:label="Sankalp">
         <action
             android:id="@+id/action_sankalp_to_japa"
             app:destination="@id/japaFragment" />
+        <!-- Remove app:nullable="true" and use default value -->
         <argument
             android:name="japaId"
             app:argType="long"
@@ -34,20 +33,23 @@
 
     <fragment
         android:id="@+id/japaFragment"
-        android:name="com.shreeramarchakaru.gysrayarmattapp.ui.japa.JapaFragment"
+        android:name="com.shreeramarchakaru.gayatrijapa.ui.japa.JapaFragment"
         android:label="Japa">
+        <!-- Remove app:nullable="true" and use default value -->
         <argument
             android:name="japaId"
             app:argType="long"
             android:defaultValue="1L" />
-        <action
-            android:id="@+id/action_japa_to_history"
-            app:destination="@id/historyFragment" />
     </fragment>
 
     <fragment
         android:id="@+id/historyFragment"
-        android:name="com.shreeramarchakaru.gysrayarmattapp.ui.history.HistoryFragment"
+        android:name="com.shreeramarchakaru.gayatrijapa.ui.history.HistoryFragment"
         android:label="History" />
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.shreeramarchakaru.gayatrijapa.ui.settings.SettingsFragment"
+        android:label="Settings" />
 
 </navigation>

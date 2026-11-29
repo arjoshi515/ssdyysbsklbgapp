@@ -1,31 +1,26 @@
-<?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools">
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <data>
         <import type="android.view.View" />
         <variable
             name="viewModel"
-            type="com.shreeramarchakaru.gysrayarmattapp.ui.history.HistoryViewModel" />
+            type="com.shreeramarchakaru.gayatrijapa.ui.history.HistoryViewModel" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        android:background="@color/background_color">
 
-        <!-- Top Header Card -->
+        <!-- Header Section -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardHeader"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/margin_medium"
-            android:layout_marginTop="@dimen/margin_medium"
-            android:layout_marginEnd="@dimen/margin_medium"
-            app:cardBackgroundColor="@color/card_background"
-            app:cardCornerRadius="@dimen/card_corner_radius"
-            app:cardElevation="@dimen/card_elevation_low"
-            app:strokeWidth="0dp"
+            android:layout_margin="16dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="6dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
@@ -33,46 +28,39 @@
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:padding="@dimen/padding_medium">
+                android:padding="16dp">
 
                 <TextView
                     android:id="@+id/tvHistoryTitle"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:ellipsize="end"
-                    android:maxLines="1"
-                    android:text="@string/japa_history"
-                    android:textColor="@color/text_primary"
-                    android:textSize="@dimen/text_size_section_title"
+                    android:text="Japa History"
+                    android:textColor="@color/primary_color"
+                    android:textSize="20sp"
                     android:textStyle="bold"
                     app:layout_constraintEnd_toStartOf="@+id/tvTotalJapas"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
-                <!-- Total Count Badge -->
                 <TextView
                     android:id="@+id/tvTotalJapas"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/bg_badge_primary"
-                    android:paddingHorizontal="@dimen/padding_small"
-                    android:paddingVertical="@dimen/padding_tiny"
-                    android:text="@{@string/label_total_count_format(viewModel.totalJapas)}"
-                    android:textColor="@color/primary_accent"
-                    android:textSize="@dimen/text_size_small"
+                    android:text="@{`Total: ` + viewModel.totalJapas}"
+                    android:textColor="@color/accent_color"
+                    android:textSize="16sp"
                     android:textStyle="bold"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    tools:text="Total: 42" />
+                    app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView
                     android:id="@+id/tvSubtitle"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/margin_tiny"
-                    android:text="@string/track_journey"
+                    android:layout_marginTop="4dp"
+                    android:text="Track your spiritual journey and add remarks"
                     android:textColor="@color/text_secondary"
-                    android:textSize="@dimen/text_size_small"
+                    android:textSize="14sp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/tvHistoryTitle" />
@@ -81,160 +69,141 @@
 
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Filter Chips Bar -->
-        <HorizontalScrollView
-            android:id="@+id/svFilterSection"
+        <!-- Filter Section -->
+        <LinearLayout
+            android:id="@+id/llFilterSection"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/margin_small"
-            android:clipToPadding="false"
-            android:paddingHorizontal="@dimen/padding_medium"
-            android:scrollbars="none"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal"
             android:visibility="gone"
-            app:layout_constraintEnd_toStartOf="@+id/fabFilter"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/cardHeader"
-            tools:visibility="visible">
+            app:layout_constraintTop_toBottomOf="@+id/cardHeader">
 
-            <com.google.android.material.chip.ChipGroup
-                android:id="@+id/chipGroupFilter"
-                android:layout_width="wrap_content"
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnFilterAll"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                app:singleLine="true"
-                app:singleSelection="true">
+                android:layout_marginEnd="4dp"
+                android:layout_weight="1"
+                android:text="All"
+                android:textSize="12sp" />
 
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/btnFilterAll"
-                    style="@style/Widget.MaterialComponents.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:checked="true"
-                    android:text="@string/all" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnFilterCompleted"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="4dp"
+                android:layout_weight="1"
+                android:text="Completed"
+                android:textSize="12sp" />
 
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/btnFilterCompleted"
-                    style="@style/Widget.MaterialComponents.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/completed" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnFilterInProgress"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1"
+                android:text="In Progress"
+                android:textSize="12sp" />
 
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/btnFilterInProgress"
-                    style="@style/Widget.MaterialComponents.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/in_progress" />
+        </LinearLayout>
 
-            </com.google.android.material.chip.ChipGroup>
-
-        </HorizontalScrollView>
-
-        <!-- Filter Toggle FAB -->
+        <!-- Filter Toggle Button -->
         <com.google.android.material.floatingactionbutton.FloatingActionButton
             android:id="@+id/fabFilter"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="@dimen/margin_medium"
-            android:contentDescription="@string/cd_filter"
+            android:layout_margin="16dp"
             android:src="@drawable/ic_filter"
-            app:fabCustomSize="@dimen/fab_mini_size"
-            app:layout_constraintBottom_toBottomOf="@+id/svFilterSection"
+            app:fabSize="mini"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@+id/svFilterSection" />
+            app:layout_constraintTop_toBottomOf="@+id/cardHeader" />
 
-        <!-- History RecyclerView with Pull-to-Refresh -->
+        <!-- RecyclerView for History List -->
         <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
             android:id="@+id/swipeRefreshLayout"
             android:layout_width="0dp"
             android:layout_height="0dp"
-            android:layout_marginTop="@dimen/margin_small"
+            android:layout_marginTop="8dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/svFilterSection">
+            app:layout_constraintTop_toBottomOf="@+id/llFilterSection">
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvHistory"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:clipToPadding="false"
-                android:paddingHorizontal="@dimen/padding_medium"
-                android:paddingBottom="@dimen/padding_medium"
-                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-                tools:listitem="@android:layout/simple_list_item_2" />
+                android:paddingHorizontal="16dp"
+                android:paddingBottom="16dp"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
 
         </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
-        <!-- Empty State Container -->
+        <!-- Empty State -->
         <LinearLayout
             android:id="@+id/llEmptyState"
-            android:layout_width="0dp"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:gravity="center"
             android:orientation="vertical"
-            android:padding="@dimen/padding_large"
             android:visibility="@{viewModel.isHistoryEmpty ? View.VISIBLE : View.GONE}"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/cardHeader"
-            tools:visibility="gone">
+            app:layout_constraintTop_toBottomOf="@+id/cardHeader">
 
             <ImageView
-                android:layout_width="@dimen/empty_state_icon_size"
-                android:layout_height="@dimen/empty_state_icon_size"
-                android:importantForAccessibility="no"
-                android:src="@drawable/ic_empty_history"
-                app:tint="@color/text_hint" />
+                android:layout_width="120dp"
+                android:layout_height="120dp"
+                android:alpha="0.5"
+                android:src="@drawable/ic_empty_history" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/margin_medium"
-                android:gravity="center"
-                android:text="@string/no_history_found"
-                android:textColor="@color/text_primary"
-                android:textSize="@dimen/text_size_section_title"
+                android:layout_marginTop="16dp"
+                android:text="No Japa History Found"
+                android:textColor="@color/text_secondary"
+                android:textSize="18sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/margin_tiny"
+                android:layout_marginTop="8dp"
                 android:gravity="center"
-                android:text="@string/start_journey"
+                android:text="Start your spiritual journey by\nadding and completing japas"
                 android:textColor="@color/text_secondary"
-                android:textSize="@dimen/text_size_medium" />
+                android:textSize="14sp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnStartJapa"
                 android:layout_width="wrap_content"
-                android:layout_height="@dimen/button_height"
-                android:layout_marginTop="@dimen/margin_medium"
-                android:text="@string/start_first_japa"
-                android:textColor="@color/white"
-                android:textSize="@dimen/text_size_button"
-                android:textStyle="bold"
-                app:backgroundTint="@color/primary_accent"
-                app:cornerRadius="@dimen/button_corner_radius" />
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Start Your First Japa"
+                android:textSize="14sp" />
 
         </LinearLayout>
 
-        <!-- Loading State Indicator -->
-        <com.google.android.material.progressindicator.CircularProgressIndicator
+        <!-- Loading State -->
+        <ProgressBar
             android:id="@+id/progressBar"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:indeterminate="true"
             android:visibility="@{viewModel.isLoading ? View.VISIBLE : View.GONE}"
-            app:indicatorColor="@color/primary_accent"
-            app:indicatorSize="@dimen/progress_size"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/cardHeader"
-            tools:visibility="gone" />
+            app:layout_constraintTop_toBottomOf="@+id/cardHeader" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
-
 </layout>

@@ -1,303 +1,211 @@
-<?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools">
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <data>
         <import type="android.view.View" />
 
         <variable
             name="viewModel"
-            type="com.shreeramarchakaru.gysrayarmattapp.ui.japa.JapaViewModel" />
+            type="com.shreeramarchakaru.gayatrijapa.ui.japa.JapaViewModel" />
     </data>
-
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:fillViewport="true">
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/japa_background"
+        android:padding="16dp">
 
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="match_parent"
+        <TextView
+            android:id="@+id/tvJapaName"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:padding="@dimen/padding_medium">
+            android:gravity="center"
+            android:text="@{viewModel.japa.name}"
+            android:textColor="@color/primary_color"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
-            <!-- Title & Settings Bar -->
-            <TextView
-                android:id="@+id/tvJapaName"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:ellipsize="end"
-                android:layout_marginStart="@dimen/topbar_icon_touch_size"
-                android:gravity="center"
-                android:maxLines="1"
-                android:text="@{viewModel.japa.name}"
-                android:textColor="@color/text_primary"
-                android:textSize="@dimen/text_size_header_title"
-                android:textStyle="bold"
-                app:layout_constraintEnd_toStartOf="@+id/ivIncrementSettings"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                tools:text="Gayatri Japa" />
+        <!-- Status indicator -->
+        <TextView
+            android:id="@+id/tvJapaStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@{viewModel.isJapaCompleted ? @drawable/bg_completed : @drawable/bg_in_progress}"
+            android:padding="6dp"
+            android:text="@{viewModel.isJapaCompleted ? `Completed` : `In Progress`}"
+            android:textColor="@color/white"
+            android:textSize="12sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tvJapaName" />
 
-            <ImageView
-                android:id="@+id/ivIncrementSettings"
-                android:layout_width="@dimen/topbar_icon_touch_size"
-                android:layout_height="@dimen/topbar_icon_touch_size"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="@string/change_increment"
-                android:padding="@dimen/padding_small"
-                android:src="@android:drawable/ic_menu_manage"
-                app:layout_constraintBottom_toBottomOf="@+id/tvJapaName"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="@+id/tvJapaName"
-                app:tint="@color/primary_accent" />
+        <TextView
+            android:id="@+id/tvCurrentCount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@{String.valueOf(viewModel.currentCount)}"
+            android:textColor="@color/accent_color"
+            android:textSize="48sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tvJapaStatus" />
 
-            <!-- Status Badge -->
-            <TextView
-                android:id="@+id/tvJapaStatus"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/margin_small"
-                android:background="@{viewModel.isJapaCompleted ? @drawable/bg_completed : @drawable/bg_in_progress}"
-                android:paddingHorizontal="@dimen/padding_medium"
-                android:paddingVertical="@dimen/padding_tiny"
-                android:text="@{viewModel.isJapaCompleted ? @string/completed : @string/status_in_progress}"
-                android:textColor="@color/white"
-                android:textSize="@dimen/text_size_small"
-                android:textStyle="bold"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/tvJapaName"
-                tools:text="In Progress" />
+        <TextView
+            android:id="@+id/tvTargetCount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@{`/ ` + viewModel.japa.targetCount}"
+            android:textColor="@color/text_secondary"
+            android:textSize="18sp"
+            app:layout_constraintStart_toEndOf="@+id/tvCurrentCount"
+            app:layout_constraintTop_toTopOf="@+id/tvCurrentCount"
+            app:layout_constraintBottom_toBottomOf="@+id/tvCurrentCount" />
 
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardMantra"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/margin_small"
-                app:cardBackgroundColor="@color/card_background"
-                app:cardCornerRadius="@dimen/button_corner_radius"
-                app:cardElevation="@dimen/card_elevation_low"
-                app:strokeColor="@color/primary_accent_light"
-                app:strokeWidth="1dp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/tvJapaStatus">
+        <!-- Progress indicator -->
+        <ProgressBar
+            android:id="@+id/progressBarJapa"
+            style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+            android:layout_width="0dp"
+            android:layout_height="8dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginHorizontal="32dp"
+            android:max="@{viewModel.japa.targetCount}"
+            android:progress="@{viewModel.currentCount}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tvCurrentCount" />
 
-                <TextView
-                    android:id="@+id/tvMantra"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:padding="@dimen/margin_small"
-                    android:gravity="center"
-                    android:lineSpacingExtra="@dimen/line_spacing_extra"
-                    android:text="@{viewModel.japa.mantra}"
-                    android:textColor="@color/primary_accent"
-                    android:layout_gravity="center"
-                    android:textStyle="bold"
-                    android:textSize="@dimen/text_size_medium"
-                    tools:text="Om Bhur Bhuva Swaha..." />
+        <ImageView
+            android:id="@+id/ivJapaImage"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginTop="32dp"
+            android:layout_marginStart="32dp"
+            android:layout_marginEnd="32dp"
+            android:adjustViewBounds="true"
+            android:scaleType="fitCenter"
+            android:background="@drawable/circle_background"
+            android:clickable="@{!viewModel.isJapaCompleted}"
+            android:focusable="@{!viewModel.isJapaCompleted}"
+            android:src="@drawable/japa_hand_count"
+            android:alpha="@{viewModel.isJapaCompleted ? 0.6f : 1.0f}"
+            app:layout_constraintTop_toBottomOf="@+id/progressBarJapa"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintDimensionRatio="1:1"
+            />
 
-            </com.google.android.material.card.MaterialCardView>
+<!--        <ImageView
+            android:id="@+id/ivJapaImage"
+            android:layout_width="300dp"
+            android:layout_height="300dp"
+            android:layout_marginTop="32dp"
+            android:background="@drawable/circle_background"
+            android:clickable="@{!viewModel.isJapaCompleted}"
+            android:focusable="@{!viewModel.isJapaCompleted}"
+            android:padding="20dp"
+            android:src="@drawable/japa_hand_count"
+            android:alpha="@{viewModel.isJapaCompleted ? 0.6f : 1.0f}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/progressBarJapa" />-->
 
-            <!-- Count Display Area -->
-            <LinearLayout
-                android:id="@+id/llCountDisplay"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/cardMantra">
+        <TextView
+            android:id="@+id/tvTapInstruction"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@{viewModel.isJapaCompleted ? `Japa Completed!` : `Tap to add ` + viewModel.japaIncrement}"
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/ivJapaImage" />
 
-                <TextView
-                    android:id="@+id/tvCurrentCount"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@{String.valueOf(viewModel.currentCount)}"
-                    android:textColor="@color/primary_accent"
-                    android:textSize="@dimen/text_size_counter"
-                    android:textStyle="bold"
-                    tools:text="108" />
+        <LinearLayout
+            android:id="@+id/llCountControls"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:orientation="horizontal"
+            android:visibility="@{viewModel.isJapaCompleted ? View.GONE : View.VISIBLE}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tvTapInstruction">
 
-                <TextView
-                    android:id="@+id/tvTargetCount"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/margin_tiny"
-                    android:text="@{@string/label_slash_target_format(viewModel.japa.targetCount)}"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="@dimen/text_size_section_title"
-                    tools:text="/ 1008" />
-
-            </LinearLayout>
-
-            <!-- Horizontal Progress Bar -->
-            <com.google.android.material.progressindicator.LinearProgressIndicator
-                android:id="@+id/progressBarJapa"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:max="@{viewModel.japa.targetCount}"
-                android:progress="@{viewModel.currentCount}"
-                app:indicatorColor="@color/primary_accent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/llCountDisplay"
-                app:trackCornerRadius="@dimen/padding_tiny"
-                app:trackThickness="@dimen/progress_thickness" />
-
-            <!-- Interactive Tap Hero Area -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardJapaContainer"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:layout_marginTop="@dimen/margin_extra_large"
-                app:cardBackgroundColor="@color/card_background"
-                app:cardCornerRadius="@dimen/button_corner_radius"
-                app:cardElevation="@dimen/card_elevation_low"
-                app:strokeColor="@color/primary_accent_light"
-                app:strokeWidth="1dp"
-                app:layout_constraintDimensionRatio="1:1"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/progressBarJapa"
-                >
-
-                <ImageView
-                    android:id="@+id/ivJapaImage"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:alpha="@{viewModel.isJapaCompleted ? 0.5f : 1.0f}"
-                    android:clickable="@{!viewModel.isJapaCompleted}"
-                    android:focusable="@{!viewModel.isJapaCompleted}"
-                    android:padding="@dimen/padding_large"
-                    android:scaleType="fitCenter"
-                    android:src="@drawable/japa_hand_count" />
-
-            </com.google.android.material.card.MaterialCardView>
-
-            <!-- Instruction Label -->
-            <TextView
-                android:id="@+id/tvTapInstruction"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/margin_medium"
-                android:text="@{viewModel.isJapaCompleted ? @string/msg_japa_completed : @string/label_tap_increment_format(viewModel.japaIncrement)}"
-                android:textColor="@color/text_secondary"
-                android:textSize="@dimen/text_size_medium"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/cardJapaContainer"
-                tools:text="Tap to add 1" />
-
-            <!-- Manual Adjustment Controls -->
-            <LinearLayout
-                android:id="@+id/llCountControls"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/margin_medium"
-                android:orientation="horizontal"
-                android:visibility="@{viewModel.isJapaCompleted ? View.GONE : View.VISIBLE}"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/tvTapInstruction">
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnDecrease"
-                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                    android:layout_width="@dimen/progress_indicator_size"
-                    android:layout_height="@dimen/progress_indicator_size"
-                    android:layout_marginEnd="@dimen/margin_medium"
-                    android:insetLeft="0dp"
-                    android:insetTop="0dp"
-                    android:insetRight="0dp"
-                    android:insetBottom="0dp"
-                    android:padding="0dp"
-                    android:text="-"
-                    android:textColor="@color/primary_accent"
-                    android:textSize="@dimen/text_size_section_title"
-                    app:cornerRadius="@dimen/button_corner_radius"
-                    app:strokeColor="@color/primary_accent" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnIncrease"
-                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                    android:layout_width="@dimen/progress_indicator_size"
-                    android:layout_height="@dimen/progress_indicator_size"
-                    android:insetLeft="0dp"
-                    android:insetTop="0dp"
-                    android:insetRight="0dp"
-                    android:insetBottom="0dp"
-                    android:padding="0dp"
-                    android:text="+"
-                    android:textColor="@color/primary_accent"
-                    android:textSize="@dimen/text_size_section_title"
-                    app:cornerRadius="@dimen/button_corner_radius"
-                    app:strokeColor="@color/primary_accent" />
-
-            </LinearLayout>
-
-            <!-- Quick Add Count Shortcuts -->
-            <!--
-                android:visibility="@{viewModel.isJapaCompleted ? View.GONE : View.VISIBLE}"
--->
-            <LinearLayout
-                android:id="@+id/llQuickCounts"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/margin_small"
-                android:orientation="horizontal"
-                android:visibility="gone"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/llCountControls">
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btn108"
-                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginEnd="@dimen/margin_small"
-                    android:text="108"
-                    android:textColor="@color/text_primary"
-                    android:textSize="@dimen/text_size_small"
-                    app:cornerRadius="@dimen/button_corner_radius"
-                    app:strokeColor="@color/divider_color" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btn1008"
-                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="1008"
-                    android:textColor="@color/text_primary"
-                    android:textSize="@dimen/text_size_small"
-                    app:cornerRadius="@dimen/button_corner_radius"
-                    app:strokeColor="@color/divider_color" />
-
-            </LinearLayout>
-
-            <!-- Complete/Action Button -->
             <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnComplete"
-                android:layout_width="0dp"
-                android:layout_height="@dimen/button_height"
-                android:layout_marginTop="@dimen/dot_indicator_size"
-                android:layout_marginBottom="@dimen/margin_medium"
-                android:text="@{viewModel.isJapaCompleted ? @string/action_view_history : @string/action_complete_japa}"
-                android:textColor="@color/white"
-                android:textSize="@dimen/text_size_button"
-                android:textStyle="bold"
-                app:backgroundTint="@color/primary_accent"
-                app:cornerRadius="@dimen/button_corner_radius"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/llCountControls" />
+                android:id="@+id/btnDecrease"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginEnd="16dp"
+                android:text="-"
+                android:textSize="20sp"
+                app:cornerRadius="24dp" />
 
-        </androidx.constraintlayout.widget.ConstraintLayout>
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnIncrease"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:text="+"
+                android:textSize="20sp"
+                app:cornerRadius="24dp" />
 
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/llQuickCounts"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="horizontal"
+            android:visibility="@{viewModel.isJapaCompleted ? View.GONE : View.VISIBLE}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/llCountControls">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn108"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:text="108"
+                android:textSize="14sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn1008"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="1008"
+                android:textSize="14sp" />
+
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnComplete"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="16dp"
+            android:text="@{viewModel.isJapaCompleted ? `View History` : `Complete Japa`}"
+            android:textSize="16sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/llQuickCounts" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
     </ScrollView>
-
 </layout>

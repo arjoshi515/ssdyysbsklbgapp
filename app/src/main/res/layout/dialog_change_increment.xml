@@ -1,79 +1,39 @@
-<?xml version="1.0" encoding="utf-8"?>
-<layout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools">
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="@dimen/padding_medium">
+        android:padding="16dp">
 
-        <!-- Dialog Title Header -->
-<!--        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/title_change_increment"
-            android:textColor="@color/text_primary"
-            android:textSize="@dimen/text_size_large_title"
-            android:textStyle="bold" />
-
-        &lt;!&ndash; Instruction Subtitle &ndash;&gt;
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/margin_tiny"
-            android:text="@string/increment_instruction"
-            android:textColor="@color/text_secondary"
-            android:textSize="@dimen/text_size_medium" />-->
+            android:text="Set how many japas should be added with each tap on the japa image:"
+            android:textSize="14sp" />
 
-        <!-- Input Field -->
         <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/tilIncrement"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/margin_medium"
-            android:hint="@string/increment_value"
-            app:boxCornerRadiusBottomEnd="@dimen/input_corner_radius"
-            app:boxCornerRadiusBottomStart="@dimen/input_corner_radius"
-            app:boxCornerRadiusTopEnd="@dimen/input_corner_radius"
-            app:boxCornerRadiusTopStart="@dimen/input_corner_radius"
-            app:startIconDrawable="@android:drawable/ic_menu_manage"
-            app:startIconTint="@color/text_secondary">
+            android:layout_marginTop="16dp"
+            android:hint="Increment Value">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etIncrement"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:inputType="number"
-                android:text="@string/default_increment_value"
-                android:textColor="@color/text_primary"
-                android:textSize="@dimen/text_size_medium" />
+                android:text="10" />
 
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Recommendation Hint -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/margin_small"
-            android:text="@string/increment_recommendation"
-            android:textColor="@color/text_hint"
-            android:textSize="@dimen/text_size_small" />
-
-<!--        &lt;!&ndash; Save Button &ndash;&gt;
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnSaveIncrement"
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/button_height"
-            android:layout_marginTop="@dimen/margin_extra_large"
-            android:text="@string/action_save"
-            android:textColor="@color/white"
-            android:textSize="@dimen/text_size_button"
-            android:textStyle="bold"
-            app:backgroundTint="@color/primary_accent"
-            app:cornerRadius="@dimen/button_corner_radius" />-->
+            android:layout_marginTop="8dp"
+            android:text="Recommended: 1, 5, 10, or 108"
+            android:textColor="@color/text_secondary"
+            android:textSize="12sp" />
 
     </LinearLayout>
 </layout>
