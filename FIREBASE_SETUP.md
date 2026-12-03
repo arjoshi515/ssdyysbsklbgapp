@@ -44,7 +44,7 @@ Also ensure `google-services.json` includes:
 "firebase_url": "https://com-shreeramarchakaru-gysrmapp-default-rtdb.asia-southeast1.firebasedatabase.app"
 ```
 
-The app uses [Rtdb.DATABASE_URL](app/src/main/java/com/shreeramarchakaru/gysrayarmattapp/data/firebase/Rtdb.kt) explicitly (asia-southeast1). Default `FirebaseDatabase.getInstance()` without this URL returns no data.
+The app uses [Rtdb.DATABASE_URL](app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/data/firebase/Rtdb.kt) explicitly (asia-southeast1). Default `FirebaseDatabase.getInstance()` without this URL returns no data.
 
 ### 5. Cloud Messaging
 1. **Engage → Messaging** (or Project settings → Cloud Messaging) — ensure API is enabled for the project.

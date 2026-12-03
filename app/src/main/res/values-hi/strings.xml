@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">GYS APP</string>
+    <string name="app_name">My Application</string>
+    <string name="app_name1">SNY APP</string>
     <string name="home">होम</string>
     <string name="banner">बैनर</string>
     <string name="profile">प्रोफ़ाइल</string>

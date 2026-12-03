@@ -6,7 +6,7 @@
     <data>
         <variable
             name="viewModel"
-            type="com.shreeramarchakaru.gysrayarmattapp.ui.settings.SettingsViewModel" />
+            type="com.shreeramarchakaru.ssdyysbsklbgapp.ui.settings.SettingsViewModel" />
     </data>
 
     <ScrollView

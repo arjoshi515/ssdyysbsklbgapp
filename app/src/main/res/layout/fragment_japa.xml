@@ -8,7 +8,7 @@
 
         <variable
             name="viewModel"
-            type="com.shreeramarchakaru.gysrayarmattapp.ui.japa.JapaViewModel" />
+            type="com.shreeramarchakaru.ssdyysbsklbgapp.ui.japa.JapaViewModel" />
     </data>
 
     <ScrollView

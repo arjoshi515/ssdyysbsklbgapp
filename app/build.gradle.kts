@@ -8,7 +8,7 @@ plugins {
 }
 
 android {
-    namespace = "com.shreeramarchakaru.gysrayarmattapp"
+    namespace = "com.shreeramarchakaru.ssdyysbsklbgapp"
     compileSdk = 36
 
     defaultConfig {

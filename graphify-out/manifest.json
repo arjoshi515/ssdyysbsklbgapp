@@ -1,0 +1,717 @@
+{
+  "apk/release/output-metadata.json": {
+    "mtime": 1795921344.3400915,
+    "seen": 1795922718.5118034,
+    "ast_hash": "09d5f60d94449791dae33d748ef3e123",
+    "semantic_hash": "09d5f60d94449791dae33d748ef3e123",
+    "ast_empty": true
+  },
+  "app/build.gradle.kts": {
+    "mtime": 1795921905.552,
+    "seen": 1795922718.5118034,
+    "ast_hash": "6a26ee86865f9b6c03e9b6ae5a692feb",
+    "semantic_hash": "6a26ee86865f9b6c03e9b6ae5a692feb"
+  },
+  "app/google-services.json": {
+    "mtime": 1795922697.31,
+    "seen": 1795922718.5118034,
+    "ast_hash": "737a5766093234da013ae1691367b89d",
+    "semantic_hash": "737a5766093234da013ae1691367b89d",
+    "ast_empty": true
+  },
+  "app/release/output-metadata.json": {
+    "mtime": 1795920282.5148544,
+    "seen": 1795922718.5118034,
+    "ast_hash": "222c2bf43b2f4f84cb18db71af9e2e78",
+    "semantic_hash": "222c2bf43b2f4f84cb18db71af9e2e78",
+    "ast_empty": true
+  },
+  "app/src/androidTest/java/com/shreeramarchakaru/ssdyysbsklbgapp/ExampleInstrumentedTest.kt": {
+    "mtime": 1795921906.101,
+    "seen": 1795922718.5118034,
+    "ast_hash": "8194c76903d52e7fbf4eaedb4f0be2bf",
+    "semantic_hash": "8194c76903d52e7fbf4eaedb4f0be2bf"
+  },
+  "app/src/main/assets/offline_home_config.json": {
+    "mtime": 1795921344.4965363,
+    "seen": 1795922718.5118034,
+    "ast_hash": "97fd9c456a8013f0d1f4a691fab784c1",
+    "semantic_hash": "97fd9c456a8013f0d1f4a691fab784c1",
+    "ast_empty": true
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/BaseActivity.kt": {
+    "mtime": 1795921905.342,
+    "seen": 1795922718.5118034,
+    "ast_hash": "3a92315d66a6c18188add27e6f788b52",
+    "semantic_hash": "3a92315d66a6c18188add27e6f788b52"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/BaseFragment.kt": {
+    "mtime": 1795921906.206,
+    "seen": 1795922718.5118034,
+    "ast_hash": "63959d19a028bfe6b4cf3a50c0b68800",
+    "semantic_hash": "63959d19a028bfe6b4cf3a50c0b68800"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/DeepLinking.kt": {
+    "mtime": 1795921906.929,
+    "seen": 1795922718.5135536,
+    "ast_hash": "5597c56f084acdc8f8ea05315a0d36b1",
+    "semantic_hash": "5597c56f084acdc8f8ea05315a0d36b1"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/DeeplinkHandler.kt": {
+    "mtime": 1795921907.369,
+    "seen": 1795922718.5135536,
+    "ast_hash": "a285a50fe2191d782a31b003f6839fca",
+    "semantic_hash": "a285a50fe2191d782a31b003f6839fca"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/HSVJApplication.kt": {
+    "mtime": 1795921907.188,
+    "seen": 1795922718.5135536,
+    "ast_hash": "7302655842143df33bb4726c199be9fa",
+    "semantic_hash": "7302655842143df33bb4726c199be9fa"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/HSVJMainActivity.kt": {
+    "mtime": 1795921907.262,
+    "seen": 1795922718.5135536,
+    "ast_hash": "d7b8cb6412406d32ef243d678b9e7ec3",
+    "semantic_hash": "d7b8cb6412406d32ef243d678b9e7ec3"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/HomeFragment.kt": {
+    "mtime": 1795921906.965,
+    "seen": 1795922718.5135536,
+    "ast_hash": "70c3f6688b8e7ece39fdd31a0b974a22",
+    "semantic_hash": "70c3f6688b8e7ece39fdd31a0b974a22"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/MoreFragment.kt": {
+    "mtime": 1795921907.401,
+    "seen": 1795922718.5135536,
+    "ast_hash": "c0b604ef15091b1040a9bfe195a1aadb",
+    "semantic_hash": "c0b604ef15091b1040a9bfe195a1aadb"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/callbacks/IDialogCallbacks.kt": {
+    "mtime": 1795921906.153,
+    "seen": 1795922718.5135536,
+    "ast_hash": "ad4f77fb27504ef0ea2a05ecb79d98d8",
+    "semantic_hash": "ad4f77fb27504ef0ea2a05ecb79d98d8"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/common/NotificationRenderer.java": {
+    "mtime": 1795921907.419,
+    "seen": 1795922718.5135536,
+    "ast_hash": "8248eba4b0409aae2a05e63f94387c81",
+    "semantic_hash": "8248eba4b0409aae2a05e63f94387c81"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/common/SharedPref.kt": {
+    "mtime": 1795921907.348,
+    "seen": 1795922718.5135536,
+    "ast_hash": "7b336d06f9a80bf28e8450436915f8e9",
+    "semantic_hash": "7b336d06f9a80bf28e8450436915f8e9"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/constants/Constants.kt": {
+    "mtime": 1795921906.944,
+    "seen": 1795922718.5135536,
+    "ast_hash": "43a056e30bb4cf98ce232c0e96364607",
+    "semantic_hash": "43a056e30bb4cf98ce232c0e96364607"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/constants/HeaderTypes.kt": {
+    "mtime": 1795921906.722,
+    "seen": 1795922718.5135536,
+    "ast_hash": "2870c3864a6c1ff8d322b5c484b67dc4",
+    "semantic_hash": "2870c3864a6c1ff8d322b5c484b67dc4"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/data/database/JapaDao.kt": {
+    "mtime": 1795921905.493,
+    "seen": 1795922718.5135536,
+    "ast_hash": "eb017a29991d75473750fb6a1ff63948",
+    "semantic_hash": "eb017a29991d75473750fb6a1ff63948"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/data/database/JapaDatabase.kt": {
+    "mtime": 1795921906.91,
+    "seen": 1795922718.5135536,
+    "ast_hash": "f3badc2dc7a5f218a7e4505f7d407a83",
+    "semantic_hash": "f3badc2dc7a5f218a7e4505f7d407a83"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/data/firebase/AdminContentRepository.kt": {
+    "mtime": 1795921905.157,
+    "seen": 1795922718.5135536,
+    "ast_hash": "4bb87d8a92208f755f83d177da8dfece",
+    "semantic_hash": "4bb87d8a92208f755f83d177da8dfece"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/data/firebase/AuthRepository.kt": {
+    "mtime": 1795921907.137,
+    "seen": 1795922718.5135536,
+    "ast_hash": "eb8d9a60a6b643291814a0d00640e707",
+    "semantic_hash": "eb8d9a60a6b643291814a0d00640e707"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/data/firebase/BroadcastNotificationWatcher.kt": {
+    "mtime": 1795921905.27,
+    "seen": 1795922718.5135536,
+    "ast_hash": "961b4e10d75dbbd1ffde7afc40699b62",
+    "semantic_hash": "961b4e10d75dbbd1ffde7afc40699b62"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/data/firebase/FcmTokenStore.kt": {
+    "mtime": 1795921905.135,
+    "seen": 1795922718.5135536,
+    "ast_hash": "3224fc4c4956a0c4a223576a624ef34f",
+    "semantic_hash": "3224fc4c4956a0c4a223576a624ef34f"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/data/firebase/FeedRepository.kt": {
+    "mtime": 1795921905.62,
+    "seen": 1795922718.5135536,
+    "ast_hash": "8350ed80c31f97b0612df53af05c5c97",
+    "semantic_hash": "8350ed80c31f97b0612df53af05c5c97"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/data/firebase/HomeConfigRepository.kt": {
+    "mtime": 1795921905.289,
+    "seen": 1795922718.5135536,
+    "ast_hash": "17578606759bcaf4f472fd2306db1de6",
+    "semantic_hash": "17578606759bcaf4f472fd2306db1de6"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/data/firebase/NotificationInboxRepository.kt": {
+    "mtime": 1795921905.662,
+    "seen": 1795922718.5135536,
+    "ast_hash": "9eaa93bd1b34a60bbedd976757ade85f",
+    "semantic_hash": "9eaa93bd1b34a60bbedd976757ade85f"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/data/firebase/PopupBannerRepository.kt": {
+    "mtime": 1795921906.224,
+    "seen": 1795922718.5135536,
+    "ast_hash": "3ffd5dcd38c7802a7ad8e2e4cbaa6ccc",
+    "semantic_hash": "3ffd5dcd38c7802a7ad8e2e4cbaa6ccc"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/data/firebase/RoleGate.kt": {
+    "mtime": 1795921907.793,
+    "seen": 1795922718.5135536,
+    "ast_hash": "a99e24bf57f785a7434cc1f1903f66e1",
+    "semantic_hash": "a99e24bf57f785a7434cc1f1903f66e1"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/data/firebase/Rtdb.kt": {
+    "mtime": 1795921907.116,
+    "seen": 1795922718.5135536,
+    "ast_hash": "012ff5990bed27c1a6db60d65af46aa9",
+    "semantic_hash": "012ff5990bed27c1a6db60d65af46aa9"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/data/firebase/StaticPageRepository.kt": {
+    "mtime": 1795921907.169,
+    "seen": 1795922718.5135536,
+    "ast_hash": "038965656e82bd479ca42bbc7a449307",
+    "semantic_hash": "038965656e82bd479ca42bbc7a449307"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/data/firebase/UserIdentity.kt": {
+    "mtime": 1795921906.083,
+    "seen": 1795922718.5135536,
+    "ast_hash": "99894fe8801e53a3432dbfbe89562593",
+    "semantic_hash": "99894fe8801e53a3432dbfbe89562593"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/data/forcejapa/ForceStartJapaStore.kt": {
+    "mtime": 1795921905.21,
+    "seen": 1795922718.5135536,
+    "ast_hash": "6b62f0d8be8a22b4a96a972da443c622",
+    "semantic_hash": "6b62f0d8be8a22b4a96a972da443c622"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/data/models/AppSettings.kt": {
+    "mtime": 1795921905.6,
+    "seen": 1795922718.5135536,
+    "ast_hash": "03d8557909e0aeba98c9bd2bcc8c5d35",
+    "semantic_hash": "03d8557909e0aeba98c9bd2bcc8c5d35"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/data/models/Japa.kt": {
+    "mtime": 1795921907.45,
+    "seen": 1795922718.5135536,
+    "ast_hash": "20c6cccc03acc9ea36c93d0d39c23d52",
+    "semantic_hash": "20c6cccc03acc9ea36c93d0d39c23d52"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/data/models/JapaSession.kt": {
+    "mtime": 1795921907.016,
+    "seen": 1795922718.5135536,
+    "ast_hash": "7428722e6f0bf546e86ac2797aa9808e",
+    "semantic_hash": "7428722e6f0bf546e86ac2797aa9808e"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/data/models/User.kt": {
+    "mtime": 1795921906.874,
+    "seen": 1795922718.5135536,
+    "ast_hash": "5e1405ac3f2a75535bd1daa19498a801",
+    "semantic_hash": "5e1405ac3f2a75535bd1daa19498a801"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/data/models/firebase/AppUser.kt": {
+    "mtime": 1795921907.032,
+    "seen": 1795922718.5135536,
+    "ast_hash": "d4ad89afbb12511bad52a4ee255adf50",
+    "semantic_hash": "d4ad89afbb12511bad52a4ee255adf50"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/data/models/firebase/HomeConfigModels.kt": {
+    "mtime": 1795921906.006,
+    "seen": 1795922718.5135536,
+    "ast_hash": "1be7e758d930da0144bae83188ad8f7b",
+    "semantic_hash": "1be7e758d930da0144bae83188ad8f7b"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/data/models/firebase/UserRole.kt": {
+    "mtime": 1795921907.278,
+    "seen": 1795922718.5135536,
+    "ast_hash": "3f46b7f612dd641126e9ad72fff1350c",
+    "semantic_hash": "3f46b7f612dd641126e9ad72fff1350c"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/data/popup/PopupBannerStore.kt": {
+    "mtime": 1795921905.323,
+    "seen": 1795922718.5135536,
+    "ast_hash": "47178bf4c679d754be19380d30aad08b",
+    "semantic_hash": "47178bf4c679d754be19380d30aad08b"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/data/repository/JapaRepository.kt": {
+    "mtime": 1795921905.919,
+    "seen": 1795922718.5135536,
+    "ast_hash": "69a9b681b20add528f65b499b5a2c83f",
+    "semantic_hash": "69a9b681b20add528f65b499b5a2c83f"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/dialog/AppUpdateDialog.java": {
+    "mtime": 1795921905.231,
+    "seen": 1795922718.5135536,
+    "ast_hash": "57d020d7f4b8298110d184fc511a9ef3",
+    "semantic_hash": "57d020d7f4b8298110d184fc511a9ef3"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/dialog/BaseDialog.kt": {
+    "mtime": 1795921907.332,
+    "seen": 1795922718.5135536,
+    "ast_hash": "8e0c6c9ef944ca2dd792a915fe9cee4c",
+    "semantic_hash": "8e0c6c9ef944ca2dd792a915fe9cee4c"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/dialog/BottomBaseDialog.java": {
+    "mtime": 1795921906.982,
+    "seen": 1795922718.5135536,
+    "ast_hash": "ef8a80e7093450d7387661844ac7cbdb",
+    "semantic_hash": "ef8a80e7093450d7387661844ac7cbdb"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/dialog/ForceStartJapaSubmitDialog.kt": {
+    "mtime": 1795921907.679,
+    "seen": 1795922718.5135536,
+    "ast_hash": "51f675e151ea7da7d5f6125d32e77b76",
+    "semantic_hash": "51f675e151ea7da7d5f6125d32e77b76"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/dialog/HomeBannerDialog.java": {
+    "mtime": 1795921907.152,
+    "seen": 1795922718.5135536,
+    "ast_hash": "45c68286c2634aef8ca3c2c53d0af186",
+    "semantic_hash": "45c68286c2634aef8ca3c2c53d0af186"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/dialog/MessageDialog.kt": {
+    "mtime": 1795921905.385,
+    "seen": 1795922718.5135536,
+    "ast_hash": "9f94919c9155af2d8d85f698efd9b7ca",
+    "semantic_hash": "9f94919c9155af2d8d85f698efd9b7ca"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/dialog/StartJapaPhoneDialog.kt": {
+    "mtime": 1795921907.468,
+    "seen": 1795922718.5135536,
+    "ast_hash": "18f94eaf30d6953689d58c815d9a0b62",
+    "semantic_hash": "18f94eaf30d6953689d58c815d9a0b62"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/firebase/AppFirebaseMessagingService.kt": {
+    "mtime": 1795921907.551,
+    "seen": 1795922718.5135536,
+    "ast_hash": "873b6ea3f44f11878815d4d4d4b0c17c",
+    "semantic_hash": "873b6ea3f44f11878815d4d4d4b0c17c"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/BaseActivity.kt": {
+    "mtime": 1795921905.893,
+    "seen": 1795922718.5135536,
+    "ast_hash": "e57dd21735c0c809973c7a8170b4b290",
+    "semantic_hash": "e57dd21735c0c809973c7a8170b4b290"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/MainActivity.kt": {
+    "mtime": 1795921905.509,
+    "seen": 1795922718.5135536,
+    "ast_hash": "97e6edf789adc67df9c64e64e9029f40",
+    "semantic_hash": "97e6edf789adc67df9c64e64e9029f40"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/admin/AdminForceUpdateFragment.kt": {
+    "mtime": 1795921906.843,
+    "seen": 1795922718.5135536,
+    "ast_hash": "1ac2f2739285169b0952c9bd2d506ab2",
+    "semantic_hash": "1ac2f2739285169b0952c9bd2d506ab2"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/admin/AdminHubFragment.kt": {
+    "mtime": 1795921906.275,
+    "seen": 1795922718.5135536,
+    "ast_hash": "9a5b4e26d854e929f7549165f9ad0666",
+    "semantic_hash": "9a5b4e26d854e929f7549165f9ad0666"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/admin/AdminInboxFragment.kt": {
+    "mtime": 1795921906.346,
+    "seen": 1795922718.5135536,
+    "ast_hash": "19e9ae6686b9b1b447662b5218775a78",
+    "semantic_hash": "19e9ae6686b9b1b447662b5218775a78"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/admin/AdminListFragment.kt": {
+    "mtime": 1795921907.719,
+    "seen": 1795922718.5135536,
+    "ast_hash": "0016dea6eb72ed9dbecb4e6ae26af894",
+    "semantic_hash": "0016dea6eb72ed9dbecb4e6ae26af894"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/admin/AdminPushFragment.kt": {
+    "mtime": 1795921907.505,
+    "seen": 1795922718.5135536,
+    "ast_hash": "1e00551c30a9306b97901e2746135b7a",
+    "semantic_hash": "1e00551c30a9306b97901e2746135b7a"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/admin/AdminSimpleFragments.kt": {
+    "mtime": 1795921907.07,
+    "seen": 1795922718.5135536,
+    "ast_hash": "954a761de5adc061e8ec1a2bf6a1e709",
+    "semantic_hash": "954a761de5adc061e8ec1a2bf6a1e709"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/admin/AdminSuggestFields.kt": {
+    "mtime": 1795921905.698,
+    "seen": 1795922718.5135536,
+    "ast_hash": "4ca33a9ef76d1b323becf1229cf61b28",
+    "semantic_hash": "4ca33a9ef76d1b323becf1229cf61b28"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/admin/AdminUsersFragment.kt": {
+    "mtime": 1795921906.063,
+    "seen": 1795922718.5227654,
+    "ast_hash": "940e97acb9ff99b9febd5be8cf865303",
+    "semantic_hash": "940e97acb9ff99b9febd5be8cf865303"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/auth/LoginActivity.kt": {
+    "mtime": 1795921907.486,
+    "seen": 1795922718.5227654,
+    "ast_hash": "1017d9c7a74556e56340ace200369f48",
+    "semantic_hash": "1017d9c7a74556e56340ace200369f48"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/auth/LoginViewModel.kt": {
+    "mtime": 1795921907.203,
+    "seen": 1795922718.5227654,
+    "ast_hash": "96ade16b6ce7cb123ebffa5b0acf470c",
+    "semantic_hash": "96ade16b6ce7cb123ebffa5b0acf470c"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/content/ContentDetailsFragment.kt": {
+    "mtime": 1795921907.571,
+    "seen": 1795922718.5227654,
+    "ast_hash": "99f9c4e936e166558a4c90e5e5d13771",
+    "semantic_hash": "99f9c4e936e166558a4c90e5e5d13771"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/content/ContentListFragment.kt": {
+    "mtime": 1795921906.777,
+    "seen": 1795922718.5227654,
+    "ast_hash": "27489f90bcffc1fdbb9fff465b03dc19",
+    "semantic_hash": "27489f90bcffc1fdbb9fff465b03dc19"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/feeds/FeedDetailsFragment.kt": {
+    "mtime": 1795921907.662,
+    "seen": 1795922718.5227654,
+    "ast_hash": "3f074f0494ac77c7db6ec708f9152b02",
+    "semantic_hash": "3f074f0494ac77c7db6ec708f9152b02"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/history/AddRemarksDialogFragment.kt": {
+    "mtime": 1795921905.528,
+    "seen": 1795922718.5227654,
+    "ast_hash": "2a175d0f81bf1a59342c543c8108b62d",
+    "semantic_hash": "2a175d0f81bf1a59342c543c8108b62d"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/history/HistoryFragment.kt": {
+    "mtime": 1795921905.836,
+    "seen": 1795922718.5227654,
+    "ast_hash": "6dc86da8c8d35240ec14dbdb92c5bff3",
+    "semantic_hash": "6dc86da8c8d35240ec14dbdb92c5bff3"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/history/HistoryViewModel.kt": {
+    "mtime": 1795921906.363,
+    "seen": 1795922718.5227654,
+    "ast_hash": "78ebf1c245854842bc738b94a6c9d582",
+    "semantic_hash": "78ebf1c245854842bc738b94a6c9d582"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/history/adapter/HistoryAdapter.kt": {
+    "mtime": 1795921906.795,
+    "seen": 1795922718.5227654,
+    "ast_hash": "e9fb83c9db21ead477a1e0c7f8ff2d4a",
+    "semantic_hash": "e9fb83c9db21ead477a1e0c7f8ff2d4a"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/home/adapter/BannerSliderAdapter.kt": {
+    "mtime": 1795921907.609,
+    "seen": 1795922718.5227654,
+    "ast_hash": "b66dc503e24b44e135f9a6d7f74867c4",
+    "semantic_hash": "b66dc503e24b44e135f9a6d7f74867c4"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/home/adapter/FeedsAdapter.kt": {
+    "mtime": 1795921905.761,
+    "seen": 1795922718.5227654,
+    "ast_hash": "ed73a1f417f6882e57df23063166a944",
+    "semantic_hash": "ed73a1f417f6882e57df23063166a944"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/home/adapter/HomeMenuAdapter.kt": {
+    "mtime": 1795921906.324,
+    "seen": 1795922718.5227654,
+    "ast_hash": "536ff47c29cab4ee2d6a1615eb685e60",
+    "semantic_hash": "536ff47c29cab4ee2d6a1615eb685e60"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/home/adapter/SideMenuAdapter.kt": {
+    "mtime": 1795921906.136,
+    "seen": 1795922718.5247755,
+    "ast_hash": "045b36a16fd1476837f9eeb5823e86e0",
+    "semantic_hash": "045b36a16fd1476837f9eeb5823e86e0"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/inbox/PushInboxFragment.kt": {
+    "mtime": 1795921906.189,
+    "seen": 1795922718.5247755,
+    "ast_hash": "1a8fa35651371cd0c406e442203bffc8",
+    "semantic_hash": "1a8fa35651371cd0c406e442203bffc8"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/japa/CompleteJapaConfirmationDialogFragment.kt": {
+    "mtime": 1795921905.638,
+    "seen": 1795922718.5247755,
+    "ast_hash": "39afdef7254ddf63fe9c5c1d6d7e3430",
+    "semantic_hash": "39afdef7254ddf63fe9c5c1d6d7e3430"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/japa/JapaCompletionDialogFragment.kt": {
+    "mtime": 1795921907.242,
+    "seen": 1795922718.5247755,
+    "ast_hash": "9f8697fae94f8ea0c825c03fa582bf58",
+    "semantic_hash": "9f8697fae94f8ea0c825c03fa582bf58"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/japa/JapaFragment.kt": {
+    "mtime": 1795921906.812,
+    "seen": 1795922718.5247755,
+    "ast_hash": "ae2fa70243111763979b06adfce6bfb0",
+    "semantic_hash": "ae2fa70243111763979b06adfce6bfb0"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/japa/JapaHostFragment.kt": {
+    "mtime": 1795921905.82,
+    "seen": 1795922718.5247755,
+    "ast_hash": "bb8b571cb7e8590ab50c8baad291fa6b",
+    "semantic_hash": "bb8b571cb7e8590ab50c8baad291fa6b"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/japa/JapaViewModel.kt": {
+    "mtime": 1795921905.797,
+    "seen": 1795922718.5247755,
+    "ast_hash": "bc7905b88c8db275b538f4d21b90a7a4",
+    "semantic_hash": "bc7905b88c8db275b538f4d21b90a7a4"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/japa/QuickCountDialogFragment.kt": {
+    "mtime": 1795921905.778,
+    "seen": 1795922718.5247755,
+    "ast_hash": "e4bb149c8c395d068c46223f3787a997",
+    "semantic_hash": "e4bb149c8c395d068c46223f3787a997"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/japatracker/ApiClient.kt": {
+    "mtime": 1795921905.682,
+    "seen": 1795922718.5247755,
+    "ast_hash": "c940217a9a7adde585636694dd793360",
+    "semantic_hash": "c940217a9a7adde585636694dd793360"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/japatracker/MainJapaTrackerActivity.kt": {
+    "mtime": 1795921906.38,
+    "seen": 1795922718.5247755,
+    "ast_hash": "947eec29f7756bfdc7ccbe7dd7d55730",
+    "semantic_hash": "947eec29f7756bfdc7ccbe7dd7d55730"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/japatracker/Record.kt": {
+    "mtime": 1795921907.696,
+    "seen": 1795922718.5247755,
+    "ast_hash": "c35cb8d8ff798ed88afaac42110f035f",
+    "semantic_hash": "c35cb8d8ff798ed88afaac42110f035f"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/japatracker/RecordAdapter.kt": {
+    "mtime": 1795921907.296,
+    "seen": 1795922718.5247755,
+    "ast_hash": "57a8292a38261e0240a6cb616cfea12d",
+    "semantic_hash": "57a8292a38261e0240a6cb616cfea12d"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/selection/AddJapaDialogFragment.kt": {
+    "mtime": 1795921905.472,
+    "seen": 1795922718.5247755,
+    "ast_hash": "b4b0242a68406eb9b7097ac4629012c3",
+    "semantic_hash": "b4b0242a68406eb9b7097ac4629012c3"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/selection/CompletedJapaDialogFragment.kt": {
+    "mtime": 1795921907.519,
+    "seen": 1795922718.5267868,
+    "ast_hash": "f8b87b1b994a43cc57d141cb2c29b6c9",
+    "semantic_hash": "f8b87b1b994a43cc57d141cb2c29b6c9"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/selection/JapaSelectionFragment.kt": {
+    "mtime": 1795921907.082,
+    "seen": 1795922718.5267868,
+    "ast_hash": "a2a501178f71afad2dc37e44fd91356e",
+    "semantic_hash": "a2a501178f71afad2dc37e44fd91356e"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/selection/JapaSelectionViewModel.kt": {
+    "mtime": 1795921906.26,
+    "seen": 1795922718.5267868,
+    "ast_hash": "155910f0b973177484770b4a72d06657",
+    "semantic_hash": "155910f0b973177484770b4a72d06657"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/selection/adapter/JapaAdapter.kt": {
+    "mtime": 1795921906.743,
+    "seen": 1795922718.5267868,
+    "ast_hash": "e183568109bbf80ea858aba907d1bde7",
+    "semantic_hash": "e183568109bbf80ea858aba907d1bde7"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/selection/sankalp/SankalpFragment.kt": {
+    "mtime": 1795921907.642,
+    "seen": 1795922718.5267868,
+    "ast_hash": "9032c8c7ec8a9a204ca39b640d713f23",
+    "semantic_hash": "9032c8c7ec8a9a204ca39b640d713f23"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/selection/sankalp/SankalpViewModel.kt": {
+    "mtime": 1795921907.436,
+    "seen": 1795922718.5267868,
+    "ast_hash": "23bcab6ce47780521a17232471964b2c",
+    "semantic_hash": "23bcab6ce47780521a17232471964b2c"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/settings/ChangeIncrementDialogFragment.kt": {
+    "mtime": 1795921905.875,
+    "seen": 1795922718.5267868,
+    "ast_hash": "7e72a93e463eeae96f3a231e0ae8c4c7",
+    "semantic_hash": "7e72a93e463eeae96f3a231e0ae8c4c7"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/settings/SettingsFragment.kt": {
+    "mtime": 1795921907.052,
+    "seen": 1795922718.5267868,
+    "ast_hash": "0916d15463541e3117d4672401054c2e",
+    "semantic_hash": "0916d15463541e3117d4672401054c2e"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/settings/SettingsViewModel.kt": {
+    "mtime": 1795921905.719,
+    "seen": 1795922718.5267868,
+    "ast_hash": "99bd2a1172fb9213dbda6019e22595d0",
+    "semantic_hash": "99bd2a1172fb9213dbda6019e22595d0"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/splash/SplashActivity.kt": {
+    "mtime": 1795921907.76,
+    "seen": 1795922718.5267868,
+    "ast_hash": "5a5a6750ed83432d396359b46bf3f92d",
+    "semantic_hash": "5a5a6750ed83432d396359b46bf3f92d"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/splash/SplashViewModel.kt": {
+    "mtime": 1795921905.362,
+    "seen": 1795922718.5267868,
+    "ast_hash": "56aac173a6becf0c85edf40d69cf2897",
+    "semantic_hash": "56aac173a6becf0c85edf40d69cf2897"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/web/InstagramReelHelper.kt": {
+    "mtime": 1795921905.988,
+    "seen": 1795922718.5267868,
+    "ast_hash": "e9559c137b3db9fe5c765729290cebff",
+    "semantic_hash": "e9559c137b3db9fe5c765729290cebff"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/web/PdfReaderFragment.kt": {
+    "mtime": 1795921907.224,
+    "seen": 1795922718.5267868,
+    "ast_hash": "c8dfdbbc9a5234d946b6ef760dc5fe12",
+    "semantic_hash": "c8dfdbbc9a5234d946b6ef760dc5fe12"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/web/VideoPlayerFragment.kt": {
+    "mtime": 1795921905.855,
+    "seen": 1795922718.5287976,
+    "ast_hash": "68a3d00e10444970e5a37d0e7b03faad",
+    "semantic_hash": "68a3d00e10444970e5a37d0e7b03faad"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/web/WebViewFragment.kt": {
+    "mtime": 1795921905.302,
+    "seen": 1795922718.5287976,
+    "ast_hash": "8f56d571c2cb7a24ef44eba993319b37",
+    "semantic_hash": "8f56d571c2cb7a24ef44eba993319b37"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/web/YouTubePlayerHelper.kt": {
+    "mtime": 1795921906.168,
+    "seen": 1795922718.5287976,
+    "ast_hash": "f198d5bf3de7a25198617953e072ceaa",
+    "semantic_hash": "f198d5bf3de7a25198617953e072ceaa"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/utils/AnalyticsHelper.kt": {
+    "mtime": 1795921906.76,
+    "seen": 1795922718.5287976,
+    "ast_hash": "6ee8702c2736201e897cb79368c15b39",
+    "semantic_hash": "6ee8702c2736201e897cb79368c15b39"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/utils/DateUtils.kt": {
+    "mtime": 1795921906.858,
+    "seen": 1795922718.5299978,
+    "ast_hash": "d98073aaf99732102a3a296d30efaa0b",
+    "semantic_hash": "d98073aaf99732102a3a296d30efaa0b"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/utils/LanguageManager.kt": {
+    "mtime": 1795921905.972,
+    "seen": 1795922718.5299978,
+    "ast_hash": "90fdb4f5dcfe016a5694f5631b409b77",
+    "semantic_hash": "90fdb4f5dcfe016a5694f5631b409b77"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/utils/LogUtils.kt": {
+    "mtime": 1795921907.778,
+    "seen": 1795922718.5299978,
+    "ast_hash": "ab3f6c883417c759baf71e3f542c805a",
+    "semantic_hash": "ab3f6c883417c759baf71e3f542c805a"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/utils/PermissionHelper.kt": {
+    "mtime": 1795921906.025,
+    "seen": 1795922718.5305421,
+    "ast_hash": "6fdaa8a87f981d9cca1181254c61e0e4",
+    "semantic_hash": "6fdaa8a87f981d9cca1181254c61e0e4"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/utils/Utils.kt": {
+    "mtime": 1795921907.096,
+    "seen": 1795922718.5305421,
+    "ast_hash": "d7187fd51f33d637221ad944967ec538",
+    "semantic_hash": "d7187fd51f33d637221ad944967ec538"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/utils/common/BaseFragment.kt": {
+    "mtime": 1795921906.118,
+    "seen": 1795922718.5305421,
+    "ast_hash": "eeedbfa49a4b4579cbb4bd3d67619475",
+    "semantic_hash": "eeedbfa49a4b4579cbb4bd3d67619475"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/utils/common/LanguageAdapter.kt": {
+    "mtime": 1795921906.292,
+    "seen": 1795922718.5305421,
+    "ast_hash": "94bce3e526b0bb870b668324ec81fbc5",
+    "semantic_hash": "94bce3e526b0bb870b668324ec81fbc5"
+  },
+  "app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/utils/common/LanguageSelectionDialogFragment.kt": {
+    "mtime": 1795921905.738,
+    "seen": 1795922718.5305421,
+    "ast_hash": "1244f7f439b0bb7eb825fba0c64e363a",
+    "semantic_hash": "1244f7f439b0bb7eb825fba0c64e363a"
+  },
+  "app/src/test/java/com/shreeramarchakaru/ssdyysbsklbgapp/ExampleUnitTest.kt": {
+    "mtime": 1795921907.384,
+    "seen": 1795922718.5305421,
+    "ast_hash": "159141655bef011a45b98ccc22ba6c38",
+    "semantic_hash": "159141655bef011a45b98ccc22ba6c38"
+  },
+  "build.gradle.kts": {
+    "mtime": 1795921344.916468,
+    "seen": 1795922718.5305421,
+    "ast_hash": "d21bc8d0594d7195860ff9d5e33ac442",
+    "semantic_hash": "d21bc8d0594d7195860ff9d5e33ac442"
+  },
+  "database.rules.json": {
+    "mtime": 1795921344.916468,
+    "seen": 1795922718.5305421,
+    "ast_hash": "78bcc8726de1fb8c0d0ad387be61cd1b",
+    "semantic_hash": "78bcc8726de1fb8c0d0ad387be61cd1b",
+    "ast_empty": true
+  },
+  "firebase.json": {
+    "mtime": 1795921344.9209087,
+    "seen": 1795922718.5305421,
+    "ast_hash": "2d7e8d1480dbce8d9e373a8af94981fa",
+    "semantic_hash": "2d7e8d1480dbce8d9e373a8af94981fa",
+    "ast_empty": true
+  },
+  "gradlew": {
+    "mtime": 1795919506.953823,
+    "seen": 1795922718.5305421,
+    "ast_hash": "c6ea21dea2d500b277296894708cf792",
+    "semantic_hash": "c6ea21dea2d500b277296894708cf792"
+  },
+  "rtdb_seed.json": {
+    "mtime": 1795921344.9271233,
+    "seen": 1795922718.5305421,
+    "ast_hash": "1acf3c4d7afacc27c40195b03e2b3292",
+    "semantic_hash": "1acf3c4d7afacc27c40195b03e2b3292",
+    "ast_empty": true
+  },
+  "settings.gradle.kts": {
+    "mtime": 1795919506.953823,
+    "seen": 1795922718.5305421,
+    "ast_hash": "c068c3f9b629dd1465645cbab36c8555",
+    "semantic_hash": "c068c3f9b629dd1465645cbab36c8555"
+  }
+}

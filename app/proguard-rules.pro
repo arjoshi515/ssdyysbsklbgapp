@@ -19,9 +19,9 @@
 -keepclassmembers,allowobfuscation class * {
   @com.google.gson.annotations.SerializedName <fields>;
 }
--keep class com.shreeramarchakaru.gysrayarmattapp.data.models.** { *; }
--keep class com.shreeramarchakaru.gysrayarmattapp.data.models.firebase.** { *; }
--keep class com.shreeramarchakaru.gysrayarmattapp.ui.japatracker.Record { *; }
+-keep class com.shreeramarchakaru.ssdyysbsklbgapp.data.models.** { *; }
+-keep class com.shreeramarchakaru.ssdyysbsklbgapp.data.models.firebase.** { *; }
+-keep class com.shreeramarchakaru.ssdyysbsklbgapp.ui.japatracker.Record { *; }
 
 # ---------- Room ----------
 -keep class * extends androidx.room.RoomDatabase
@@ -69,6 +69,6 @@
 }
 
 # ---------- Keep Application / FCM entry points ----------
--keep class com.shreeramarchakaru.gysrayarmattapp.HSVJApplication { *; }
--keep class com.shreeramarchakaru.gysrayarmattapp.firebase.AppFirebaseMessagingService { *; }
+-keep class com.shreeramarchakaru.ssdyysbsklbgapp.HSVJApplication { *; }
+-keep class com.shreeramarchakaru.ssdyysbsklbgapp.firebase.AppFirebaseMessagingService { *; }
 -keep class * extends com.google.firebase.messaging.FirebaseMessagingService { *; }

@@ -6,7 +6,7 @@
     <data>
         <variable
             name="viewModel"
-            type="com.shreeramarchakaru.gysrayarmattapp.ui.selection.JapaSelectionViewModel" />
+            type="com.shreeramarchakaru.ssdyysbsklbgapp.ui.selection.JapaSelectionViewModel" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
