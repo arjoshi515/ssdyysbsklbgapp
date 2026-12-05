@@ -20,6 +20,8 @@ object AdminSuggestFields {
         "ALL##REDIRECT##INBOX",
         "ALL##REDIRECT##ADMIN",
         "ALL##REDIRECT##JAPATRACKER",
+        "ALL##REDIRECT##JAPADASHBOARD",
+        "ALL##REDIRECT##JAPADASHBOARD##HOME",
         "ALL##REDIRECT##Details##about_us",
         "ALL##REDIRECT##Details##privacy_policy",
         "ALL##REDIRECT##EvENTS##upcomming_events",

@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "660246160094",
+    "firebase_url": "https://ssdyysbsklbgapp-default-rtdb.firebaseio.com",
+    "project_id": "ssdyysbsklbgapp",
+    "storage_bucket": "ssdyysbsklbgapp.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:660246160094:android:259687bade2cca6fd6184f",
+        "android_client_info": {
+          "package_name": "com.shreeramarchakaru.ssdyysbsklbgapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAyXiVK4F-jmRkKaiQEV-s43VjwhYCha_w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

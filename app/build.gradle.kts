@@ -12,10 +12,10 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.shreeramarchakaru.gysrayarmattapp"
+        applicationId = "com.shreeramarchakaru.ssdyysbsklbgapp"
         minSdk = 24
         targetSdk = 36
-        versionCode = 6
+        versionCode = 1
         versionName = "1.0.0"
         multiDexEnabled = true
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -92,6 +92,7 @@ dependencies {
     // ViewModel / LiveData
     implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.9.2")
     implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.9.2")
+    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.9.2")
 
     // Coroutines
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
@@ -116,4 +117,6 @@ dependencies {
     implementation(libs.firebase.messaging)
     implementation(libs.firebase.database)
     implementation(libs.firebase.analytics)
+
+    implementation("com.github.PhilJay:MPAndroidChart:v3.1.0")
 }

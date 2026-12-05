@@ -7,12 +7,15 @@ import com.google.gson.Gson
 import com.google.gson.JsonArray
 import com.google.gson.JsonElement
 import com.google.gson.JsonParser
+import com.google.gson.JsonPrimitive
 import com.google.gson.reflect.TypeToken
 import com.shreeramarchakaru.ssdyysbsklbgapp.common.SharedPref
 import com.shreeramarchakaru.ssdyysbsklbgapp.data.models.firebase.HomeBannerItem
 import com.shreeramarchakaru.ssdyysbsklbgapp.data.models.firebase.HomeConfig
 import com.shreeramarchakaru.ssdyysbsklbgapp.data.models.firebase.HomeMenuItem
+import com.shreeramarchakaru.ssdyysbsklbgapp.data.models.firebase.JapaDashboardPlacement
 import com.shreeramarchakaru.ssdyysbsklbgapp.data.models.firebase.SideMenuItem
+import com.shreeramarchakaru.ssdyysbsklbgapp.ui.admin.AdminSuggestFields
 import com.shreeramarchakaru.ssdyysbsklbgapp.utils.LogUtils
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.tasks.await
@@ -79,10 +82,7 @@ class HomeConfigRepository(
                 linktype = "1"
             )
         }
-        if (side.none {
-                it.name.equals("JAPA", true) || it.linkurl.contains("JAPA", true)
-            }
-        ) {
+        if (side.none { isPrimaryJapaSideItem(it.linkurl, it.name) }) {
             side = listOf(
                 SideMenuItem(
                     name = "JAPA",
@@ -93,16 +93,25 @@ class HomeConfigRepository(
                 )
             ) + side
         }
+        if (side.none { it.linkurl.uppercase().contains("JAPADASHBOARD") }) {
+            side = side + defaultJapaDashboardSideItem()
+        }
         return copy(menus = menus, sideMenu = side)
     }
 
     private fun HomeConfig.forRole(
         role: com.shreeramarchakaru.ssdyysbsklbgapp.data.models.firebase.UserRole
-    ): HomeConfig = copy(
-        banners = banners.filter { rolesAllow(it.roles, role) },
-        menus = menus.filter { rolesAllow(it.roles, role) },
-        sideMenu = sideMenu.filter { rolesAllow(it.roles, role) }
-    )
+    ): HomeConfig {
+        val placement = japaDashboard.copy(
+            showOnHome = japaDashboard.showOnHome && rolesAllow(japaDashboard.roles, role)
+        )
+        return copy(
+            banners = banners.filter { rolesAllow(it.roles, role) },
+            menus = menus.filter { rolesAllow(it.roles, role) },
+            sideMenu = sideMenu.filter { rolesAllow(it.roles, role) },
+            japaDashboard = placement
+        )
+    }
 
     private fun snapshotToJson(snapshot: DataSnapshot): String {
         val value = snapshot.value ?: return "{}"
@@ -144,11 +153,22 @@ class HomeConfigRepository(
                 ?: root.getAsJsonArray("sidemenu")
         ).sortedBy { it.order.toIntOrNull() ?: 0 }
 
+        val dashObj = root.getAsJsonObject("japa_dashboard")
+        val japaDashboard = if (dashObj != null) {
+            JapaDashboardPlacement(
+                showOnHome = readJsonTf(dashObj.get("show_on_home"), defaultTrue = true),
+                roles = jsonStringOrEmpty(dashObj.get("roles"))
+            )
+        } else {
+            JapaDashboardPlacement(showOnHome = true)
+        }
+
         return HomeConfig(
             heroImageUrl = hero.orEmpty(),
             banners = banners,
             menus = menus,
             sideMenu = sideMenu,
+            japaDashboard = japaDashboard,
             statusCode = root.get("status_code")?.asString
                 ?: bannersObj?.get("status_code")?.asString.orEmpty().ifBlank { "0" },
             statusDesc = root.get("status_desc")?.asString
@@ -180,6 +200,40 @@ class HomeConfigRepository(
             emptyList()
         }
     }
+
+    private fun readJsonTf(element: JsonElement?, defaultTrue: Boolean): Boolean {
+        if (element == null || element.isJsonNull) return defaultTrue
+        if (element is JsonPrimitive) {
+            return when {
+                element.isBoolean -> element.asBoolean
+                element.isNumber -> element.asInt != 0
+                else -> AdminSuggestFields.storedTf(element.asString) == "T"
+            }
+        }
+        return defaultTrue
+    }
+
+    private fun jsonStringOrEmpty(element: JsonElement?): String {
+        if (element == null || element.isJsonNull) return ""
+        if (element is JsonPrimitive && element.isString) return element.asString
+        return element.toString()
+    }
+
+    private fun isPrimaryJapaSideItem(linkurl: String, name: String): Boolean {
+        if (name.equals("JAPA", ignoreCase = true)) return true
+        val u = linkurl.uppercase()
+        return u.contains("REDIRECT##JAPA") &&
+            !u.contains("JAPADASHBOARD") &&
+            !u.contains("JAPATRACKER")
+    }
+
+    fun defaultJapaDashboardSideItem(): SideMenuItem = SideMenuItem(
+        name = "Japa analytics",
+        code = "SM0003",
+        linkurl = "ALL##REDIRECT##JAPADASHBOARD",
+        order = "2",
+        linktype = "1"
+    )
 
     private fun defaultJapaMenuItem(): HomeMenuItem = HomeMenuItem(
         name = "JAPA",
@@ -228,7 +282,11 @@ class HomeConfigRepository(
         "heroImageUrl" to heroImageUrl,
         "banners" to mapOf("list" to banners, "status_code" to statusCode, "status_desc" to statusDesc),
         "quickmenu" to mapOf("list" to menus, "status_code" to statusCode, "status_desc" to statusDesc),
-        "sidemenu" to mapOf("sidemenu" to sideMenu, "status_code" to statusCode, "status_desc" to statusDesc)
+        "sidemenu" to mapOf("sidemenu" to sideMenu, "status_code" to statusCode, "status_desc" to statusDesc),
+        "japa_dashboard" to mapOf(
+            "show_on_home" to if (japaDashboard.showOnHome) "T" else "F",
+            "roles" to japaDashboard.roles
+        )
     )
 
     companion object {

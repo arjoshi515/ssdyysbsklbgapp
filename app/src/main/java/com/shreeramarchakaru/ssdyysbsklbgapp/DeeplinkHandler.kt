@@ -110,7 +110,7 @@ object DeeplinkHandler {
         val linkUrl = item.optString("linkurl").ifEmpty {
             item.optString("deeplinkurl").ifEmpty { item.optString("url") }
         }
-        val linkType = item.optString("linktype", TYPE_IN_APP)
+        val linkType = normalizeLinkType(item)
         val title = item.optString("title", item.optString("name"))
         route(activity, linkUrl, linkType, title, item)
     }
@@ -169,6 +169,17 @@ object DeeplinkHandler {
         }
     }
 
+    /** RTDB / Gson may store linktype as number; [JSONObject.optString] would miss it. */
+    private fun normalizeLinkType(item: JSONObject): String {
+        if (!item.has("linktype") || item.isNull("linktype")) return TYPE_IN_APP
+        val raw = item.opt("linktype")
+        return when (raw) {
+            null, JSONObject.NULL -> TYPE_IN_APP
+            is Number -> raw.toInt().coerceIn(1, 5).toString()
+            else -> raw.toString().trim().ifEmpty { TYPE_IN_APP }
+        }
+    }
+
     private fun route(
         activity: BaseActivity,
         linkUrl: String,
@@ -177,8 +188,9 @@ object DeeplinkHandler {
         item: JSONObject? = null
     ) {
         if (linkUrl.isEmpty()) return
+        val resolvedType = linkType.trim().ifEmpty { TYPE_IN_APP }
         try {
-            when (linkType) {
+            when (resolvedType) {
                 TYPE_IN_APP -> routeInApp(activity, linkUrl, item)
                 TYPE_WEBVIEW -> {
                     (activity as? HSVJMainActivity)?.openWebView(title, linkUrl)
@@ -193,7 +205,11 @@ object DeeplinkHandler {
                     (activity as? HSVJMainActivity)?.openVideoPlayer(title, linkUrl)
                         ?: activity.launchExternalBrowser(linkUrl)
                 }
-                else -> {}
+                else -> {
+                    if (linkUrl.uppercase().contains("REDIRECT")) {
+                        routeInApp(activity, linkUrl, item)
+                    }
+                }
             }
         } catch (e: Exception) {
             LogUtils.logException(e)
@@ -206,11 +222,22 @@ object DeeplinkHandler {
             parts.getOrElse(2) { linkUrl }
         } else {
             linkUrl
-        }
+        }.trim()
         val main = activity as? HSVJMainActivity ?: return
         when (page.uppercase()) {
             "JAPA", "JAPAHOME" -> main.openJapaHome()
             "JAPATRACKER", "JAPATRACKERHOME" -> main.openJapaTracker()
+            "JAPADASHBOARD", "JAPADASHBOARDHOME" -> {
+                val placement = parts.getOrElse(3) { "" }.trim().uppercase()
+                if (placement == "HOME") {
+                    main.switchFragment(
+                        HomeFragment.newInstance(scrollToJapaDashboard = true),
+                        addToBackStack = false
+                    )
+                } else {
+                    main.openJapaDashboard()
+                }
+            }
             "INBOX", "NOTIFICATIONS" -> main.openPushInbox()
             "HOME" -> main.switchFragment(HomeFragment(), addToBackStack = false)
             "FEEDDETAILS" -> {
@@ -251,7 +278,10 @@ object DeeplinkHandler {
                     consumeId = consumeId
                 )
             }
-            else -> LogUtils.logE("DeeplinkHandler", "Unknown in-app page: $page")
+            else -> {
+                LogUtils.logE("DeeplinkHandler", "Unknown in-app page: $page")
+                Toast.makeText(activity, R.string.content_load_failed, Toast.LENGTH_SHORT).show()
+            }
         }
     }
 

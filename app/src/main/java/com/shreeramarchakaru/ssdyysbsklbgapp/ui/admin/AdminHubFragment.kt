@@ -14,6 +14,7 @@ import com.shreeramarchakaru.ssdyysbsklbgapp.constants.HeaderTypes
 import com.shreeramarchakaru.ssdyysbsklbgapp.data.firebase.AuthRepository
 import com.shreeramarchakaru.ssdyysbsklbgapp.data.models.firebase.UserRole
 import com.shreeramarchakaru.ssdyysbsklbgapp.databinding.FragmentAdminHubBinding
+import com.shreeramarchakaru.ssdyysbsklbgapp.ui.kotijapa.ParticipantJapaListFragment
 import kotlinx.coroutines.launch
 
 class AdminHubFragment : BaseFragment() {
@@ -85,6 +86,9 @@ class AdminHubFragment : BaseFragment() {
             }
             add(R.string.manage_force_update) {
                 host.switchFragment(AdminForceUpdateFragment())
+            }
+            add(R.string.manage_koti_japa) {
+                host.switchFragment(ParticipantJapaListFragment())
             }
         }
         if (role.canEnqueuePush()) {

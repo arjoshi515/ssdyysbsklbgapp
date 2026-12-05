@@ -96,6 +96,29 @@
 
             </LinearLayout>
 
+            <!-- Japa analytics (embedded dashboard, not from Firebase quick menu) -->
+            <TextView
+                android:id="@+id/tvJapaDashboardTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                android:layout_marginStart="@dimen/margin_medium"
+                android:layout_marginTop="@dimen/spacing_large"
+                android:layout_marginEnd="@dimen/margin_medium"
+                android:text="@string/japa_dashboard_title"
+                android:textColor="@color/primary_accent"
+                android:textSize="@dimen/text_size_section_title"
+                android:textStyle="bold" />
+
+            <androidx.fragment.app.FragmentContainerView
+                android:id="@+id/dashboardContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="120dp"
+                android:nestedScrollingEnabled="false"
+                android:paddingHorizontal="@dimen/padding_small"
+                android:visibility="gone" />
+
             <!-- Feeds Section Header -->
             <RelativeLayout
                 android:layout_width="match_parent"

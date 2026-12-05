@@ -10,7 +10,7 @@ import org.json.JSONObject
 import java.io.File
 
 /**
- * Persists STARTJAPA session (phone dialog → search → complete → ApiClient update/insert).
+ * Persists STARTJAPA session (phone dialog → Room lookup → complete → koti japa upsert).
  * SharedPref flag + local file `forcestartjapa.json`.
  * Set for every STARTJAPA phone continue; not used by the normal JAPA menu.
  */
@@ -42,10 +42,9 @@ object ForceStartJapaStore {
                 put("active", true)
                 put("phone", phone)
                 put("name", record?.name.orEmpty())
-                put("rowNumber", record?.rowNumber ?: 0)
+                put("regNo", record?.regNo.orEmpty())
                 put("slotNumber", record?.slotNumber.orEmpty())
-                put("age", record?.age.orEmpty())
-                put("slotTime", record?.slotTime.orEmpty())
+                put("age", record?.ageText)
                 put("japaCount", record?.japaCount ?: 0)
                 put("hasRecord", record != null)
             }

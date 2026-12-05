@@ -1,5 +1,21 @@
 # Change Log
 
+## 2025-12-05 16:30 — Koti Nama Japa Yagna 2026 Room + RTDB
+
+### Files
+- `data/kotijapa/` — `ParticipantJapaEntity`, `JapaDao`, `AppDatabase`, `JapaRepository`
+- `ui/kotijapa/` — `JapaViewModel`, `ParticipantJapaListFragment`, adapter + layouts
+- `AdminHubFragment`, `strings.xml`, `database.rules.json`
+
+### Summary
+Why: track 16 weekly japa counts per participant locally (Room) and sync with Firebase RTDB `koti_nama_japa_2026/participants`.
+
+### Impacted modules
+- data/kotijapa, ui/kotijapa, admin hub, RTDB rules
+
+### Risk
+Medium — new DB file; RTDB rules must be published; requires Firebase Auth for read/write.
+
 ## 2026-08-19 08:45 — linktype 5 YouTube / Instagram player
 
 ### Files

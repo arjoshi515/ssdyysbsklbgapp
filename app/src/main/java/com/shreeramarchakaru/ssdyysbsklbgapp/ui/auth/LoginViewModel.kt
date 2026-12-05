@@ -7,6 +7,7 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
 import com.shreeramarchakaru.ssdyysbsklbgapp.data.firebase.AuthRepository
+import com.shreeramarchakaru.ssdyysbsklbgapp.data.firebase.AuthUiMessages
 import com.shreeramarchakaru.ssdyysbsklbgapp.data.models.firebase.AppUser
 import com.shreeramarchakaru.ssdyysbsklbgapp.utils.LogUtils
 import kotlinx.coroutines.launch
@@ -55,7 +56,7 @@ class LoginViewModel(application: Application) : AndroidViewModel(application) {
                 _loginSuccess.value = true
             } catch (e: Exception) {
                 LogUtils.logException(e)
-                _errorMessage.value = e.message ?: "Registration failed"
+                _errorMessage.value = AuthUiMessages.message(getApplication(), e)
             } finally {
                 isLoading.set(false)
             }

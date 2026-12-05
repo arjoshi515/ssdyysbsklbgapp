@@ -63,6 +63,10 @@
     "status_code": "0",
     "status_desc": "success"
   },
+  "japa_dashboard": {
+    "show_on_home": "T",
+    "roles": ""
+  },
   "sidemenu": {
     "sidemenu": [
       {
@@ -74,11 +78,20 @@
         "linktype": "1"
       },
       {
+        "name": "Japa analytics",
+        "code": "SM0003",
+        "imageurl": "",
+        "linkurl": "ALL##REDIRECT##JAPADASHBOARD",
+        "order": "2",
+        "linktype": "1",
+        "roles": ""
+      },
+      {
         "name": "About Us",
         "code": "SM0005",
         "imageurl": "https://lh3.googleusercontent.com/d/1THh72xJ90RIVpC7d-0WaKMAs0f2aKqij",
         "linkurl": "ALL##REDIRECT##Details##about_us",
-        "order": "2",
+        "order": "3",
         "linktype": "1"
       }
     ],

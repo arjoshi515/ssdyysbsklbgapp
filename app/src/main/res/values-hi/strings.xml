@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">My Application</string>
-    <string name="app_name1">SNY APP</string>
+    <string name="app_name">SYS APP</string>
+    <string name="app_name1">SYS APP</string>
     <string name="home">होम</string>
     <string name="banner">बैनर</string>
     <string name="profile">प्रोफ़ाइल</string>
@@ -227,17 +227,9 @@
 प्रथम ब्रह्म का प्रथम चरण, द्वितीय चरण का द्वितीय भाग, द्वितीय चरण का द्वितीय भाग, तृतीय सिद्धार्थम् भारतीरमण मुख्य प्रणथर्गता श्रीसीतापति श्रीमन्मूलरामचन्द्र प्रेरणाय श्रीसीतापति श्रीमनमूलरामचन्द्र प्रीत्यर्थम ........ कारिता |
         ]]>
     </string>
-    <string name="gayatri_java_text">gayatri Japa</string>
-
-    <string name="gayatri_mantra_text">
-    <![CDATA[
-    <b>ॐ
-    भूर्भुवः स्वः
-    तत्सवितुर्वरेण्यं
-    भर्गो देवस्य धीमहि
-    धियो यो नः प्रचोदयात् ॥</b>
-    ]]>
-</string>
+    <string name="gayatri_java_text">ಶ್ರೀ ಸೂರ್ಯನಾರಾಯಣ ನಾಮ ಜಪ</string>
+    <string name="japa_tracker_whatsapp_message">Hello! %1$s\nThank you for participating in the Koti Nama Japa.</string>
+    <string name="gayatri_mantra_text"><![CDATA[<b>ಓಂ ಶ್ರೀ ಸೂರ್ಯನಾರಾಯಣಾಯ ನಮಃ</b>]]></string>
 
     <string name="yshbe">आपका सत्र समाप्त हो गया है</string>
     <string name="confirmation">पुष्टिकरण</string>

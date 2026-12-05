@@ -12,6 +12,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.navArgs
 import androidx.navigation.fragment.findNavController
 import com.shreeramarchakaru.ssdyysbsklbgapp.R
+import com.shreeramarchakaru.ssdyysbsklbgapp.constants.DefaultJapa
 import com.shreeramarchakaru.ssdyysbsklbgapp.databinding.FragmentJapaBinding
 import com.shreeramarchakaru.ssdyysbsklbgapp.utils.common.BaseFragment
 
@@ -40,7 +41,8 @@ class JapaFragment :  BaseFragment() {
         binding.viewModel = viewModel
         binding.lifecycleOwner = this
 
-        viewModel.loadJapa(args.japaId?.toLong()!!)
+        val japaId = if (args.japaId != 0L) args.japaId else DefaultJapa.TEMPLATE_ID
+        viewModel.loadJapa(japaId)
 
         observeViewModel()
         setupClickListeners()

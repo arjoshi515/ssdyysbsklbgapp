@@ -10,33 +10,44 @@ import android.text.TextWatcher
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.ArrayAdapter
-import android.widget.EditText
 import android.widget.ImageButton
+import android.widget.LinearLayout
 import android.widget.PopupMenu
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.net.toUri
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.floatingactionbutton.FloatingActionButton
-import org.json.JSONObject
-import androidx.core.net.toUri
-import com.shreeramarchakaru.ssdyysbsklbgapp.R
-import com.shreeramarchakaru.ssdyysbsklbgapp.utils.LogUtils
 import com.google.android.material.textfield.MaterialAutoCompleteTextView
+import com.google.android.material.textfield.TextInputEditText
+import com.google.android.material.textfield.TextInputLayout
+import com.shreeramarchakaru.ssdyysbsklbgapp.R
+import com.shreeramarchakaru.ssdyysbsklbgapp.data.kotijapa.KotiJapaCloudWriteAccess
+import com.shreeramarchakaru.ssdyysbsklbgapp.data.kotijapa.KotiJapaFirebaseRepository
+import com.shreeramarchakaru.ssdyysbsklbgapp.data.kotijapa.KotiJapaWeeks
+import com.shreeramarchakaru.ssdyysbsklbgapp.utils.LogUtils
+import kotlinx.coroutines.launch
 
 class MainJapaTrackerActivity : AppCompatActivity() {
 
     private lateinit var recyclerView: RecyclerView
     private lateinit var adapter: RecordAdapter
-    private lateinit var searchEditText: EditText
+    private lateinit var searchEditText: android.widget.EditText
     private lateinit var tvTotalJapaCount: TextView
     private lateinit var tvTotalRecords: TextView
     private var progressDialog: AlertDialog? = null
     private lateinit var tvEmpty: TextView
 
-    // Master copy of everything loaded from the sheet, used for local search.
+    private val repository by lazy { KotiJapaFirebaseRepository.getInstance(this) }
     private val allRecords = mutableListOf<Record>()
+
+    private data class WeekFieldUi(
+        val weekIndex: Int,
+        val editText: TextInputEditText
+    )
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -50,7 +61,7 @@ class MainJapaTrackerActivity : AppCompatActivity() {
         tvTotalJapaCount = findViewById(R.id.tvTotalJapaCount)
         tvTotalRecords = findViewById(R.id.tvTotalRecords)
         tvEmpty = findViewById(R.id.tvEmpty)
-        val btnFilter = findViewById<ImageButton>(R.id.btnFilter)
+        val btnFilter = findViewById<android.widget.ImageButton>(R.id.btnFilter)
         val fabAdd = findViewById<FloatingActionButton>(R.id.fabAdd)
 
         adapter = RecordAdapter(
@@ -79,8 +90,8 @@ class MainJapaTrackerActivity : AppCompatActivity() {
 
     private fun updateStatusCard(records: List<Record>) {
         val totalJapa = records.sumOf { it.japaCount }
-        tvTotalJapaCount.text = "$totalJapa"
-        tvTotalRecords.text = "${records.size}"
+        tvTotalJapaCount.text = totalJapa.toString()
+        tvTotalRecords.text = records.size.toString()
     }
 
     private fun showProgressDialog() {
@@ -90,24 +101,20 @@ class MainJapaTrackerActivity : AppCompatActivity() {
                 .setView(view)
                 .setCancelable(false)
                 .create().apply {
-                    // Remove default dialog window background to keep rounded corners clean
                     window?.setBackgroundDrawableResource(android.R.color.transparent)
                 }
         }
-// Ensure activity is active before showing to prevent window leak crashes
         if (!isFinishing && !isDestroyed && progressDialog?.isShowing != true) {
             progressDialog?.show()
         }
     }
 
     private fun hideProgressDialog() {
-
         if (progressDialog?.isShowing == true) {
             progressDialog?.dismiss()
         }
     }
 
-    /** Call after data is set on the adapter to toggle the "No data found" state. */
     private fun renderList(list: List<Record>) {
         adapter.updateData(list)
         updateStatusCard(list)
@@ -120,7 +127,6 @@ class MainJapaTrackerActivity : AppCompatActivity() {
         }
     }
 
-    /** Popup with quick filter/sort options based on Japa Count, applied over all loaded records. */
     private fun showFilterMenu(anchor: View) {
         val popup = PopupMenu(this, anchor)
         popup.menu.add(0, 1, 0, "Empty Japa Count")
@@ -134,23 +140,18 @@ class MainJapaTrackerActivity : AppCompatActivity() {
                 1 -> {
                     renderList(allRecords.filter { it.japaCount == 0 }); true
                 }
-
                 2 -> {
                     renderList(allRecords.filter { it.japaCount > 0 }); true
                 }
-
                 3 -> {
                     renderList(allRecords.sortedBy { it.japaCount }); true
                 }
-
                 4 -> {
                     renderList(allRecords.sortedByDescending { it.japaCount }); true
                 }
-
                 5 -> {
                     renderList(allRecords); true
                 }
-
                 else -> false
             }
         }
@@ -159,166 +160,187 @@ class MainJapaTrackerActivity : AppCompatActivity() {
 
     private fun loadAllRecords() {
         showProgressDialog()
-        ApiClient.getAll(object : ApiClient.Callback {
-            override fun onResult(success: Boolean, data: JSONObject?, error: String?) {
-                runOnUiThread {
-                    hideProgressDialog()
-                    if (success && data != null) {
-                        val list = ApiClient.parseRecords(data)
-                        allRecords.clear()
-                        allRecords.addAll(list)
-                        renderList(allRecords)
-                    } else {
-                        renderList(emptyList())
-                        Toast.makeText(
-                            this@MainJapaTrackerActivity,
-                            "Failed to load: $error",
-                            Toast.LENGTH_SHORT
-                        ).show()
-                    }
-                }
+        lifecycleScope.launch {
+            try {
+                val list = repository.getAllParticipants().map { Record.fromEntity(it) }
+                allRecords.clear()
+                allRecords.addAll(list)
+                renderList(allRecords)
+            } catch (e: Exception) {
+                LogUtils.logException(e)
+                renderList(emptyList())
+                Toast.makeText(
+                    this@MainJapaTrackerActivity,
+                    "Failed to load: ${e.message}",
+                    Toast.LENGTH_SHORT
+                ).show()
+            } finally {
+                hideProgressDialog()
             }
-        })
+        }
     }
 
-    /** Local search first (slotNumber / name / phone). Falls back to the API if nothing matches. */
     private fun performSearch(query: String) {
         val trimmed = query.trim()
         if (trimmed.isEmpty()) {
             renderList(allRecords)
             return
         }
-
         val localMatches = allRecords.filter {
-            it.slotNumber.contains(trimmed, ignoreCase = true) ||
-                    it.name.contains(trimmed, ignoreCase = true) ||
-                    it.phone.contains(trimmed, ignoreCase = true)
+            it.regNo.contains(trimmed, ignoreCase = true) ||
+                it.name.contains(trimmed, ignoreCase = true) ||
+                it.nameEn.contains(trimmed, ignoreCase = true) ||
+                it.phone.contains(trimmed, ignoreCase = true) ||
+                it.area?.contains(trimmed, ignoreCase = true) == true
         }
-
-        if (localMatches.isNotEmpty()) {
-            renderList(localMatches)
-        } else {
-            showProgressDialog()
-            ApiClient.search(trimmed, object : ApiClient.Callback {
-                override fun onResult(success: Boolean, data: JSONObject?, error: String?) {
-                    runOnUiThread {
-                        hideProgressDialog()
-                        val list =
-                            if (success && data != null) ApiClient.parseRecords(data) else emptyList()
-                        renderList(list)
-                    }
-                }
-            })
-        }
+        renderList(localMatches)
     }
 
-    /** Shared dialog used for both adding a new record and editing an existing one. */
     private fun showRecordDialog(record: Record?) {
         val isEdit = record != null
         val dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_record, null)
 
-        val etSlotNumber = dialogView.findViewById<EditText>(R.id.etSlotNumber)
-        val etName = dialogView.findViewById<EditText>(R.id.etName)
-        val etPhone = dialogView.findViewById<EditText>(R.id.etPhone)
-        val etAge = dialogView.findViewById<EditText>(R.id.etAge)
-        val actvSlotTime = dialogView.findViewById<MaterialAutoCompleteTextView>(R.id.actvSlotTime)
-        val etJapaCount = dialogView.findViewById<EditText>(R.id.etJapaCount)
-        val timeSlots = resources.getStringArray(R.array.time_slots)
+        val etRegNo = dialogView.findViewById<TextInputEditText>(R.id.etRegNo)
+        val etName = dialogView.findViewById<TextInputEditText>(R.id.etName)
+        val etNameEn = dialogView.findViewById<TextInputEditText>(R.id.etNameEn)
+        val etArea = dialogView.findViewById<TextInputEditText>(R.id.etArea)
+        val actvGender = dialogView.findViewById<MaterialAutoCompleteTextView>(R.id.actvGender)
+        val etAge = dialogView.findViewById<TextInputEditText>(R.id.etAge)
+        val etPhone = dialogView.findViewById<TextInputEditText>(R.id.etPhone)
+        val llWeekFields = dialogView.findViewById<LinearLayout>(R.id.llWeekFields)
+        val tvDialogTotal = dialogView.findViewById<TextView>(R.id.tvDialogTotal)
 
-        // Create adapter for the dropdown
-        val adapter = ArrayAdapter(
-            this,
-            android.R.layout.simple_dropdown_item_1line,
-            timeSlots
+        actvGender.setAdapter(
+            ArrayAdapter(this, android.R.layout.simple_dropdown_item_1line, listOf("M", "F"))
         )
 
-        // Attach adapter to the MaterialAutoCompleteTextView
-        actvSlotTime.setAdapter(adapter)
+        val visibleWeekIndices = KotiJapaWeeks.trackerVisibleWeekIndices()
+        val currentWeekIndex = KotiJapaWeeks.currentWeekIndex()
+        val weekFields = mutableListOf<WeekFieldUi>()
+        val inflater = LayoutInflater.from(this)
+        val baseCounts = record?.weeklyCounts() ?: List(16) { 0 }
 
-        // Get selected value when needed
-        val selectedSlot = actvSlotTime.text.toString()
-        // Mobile number is never editable.
+        fun mergedWeeklyCounts(): List<Int> {
+            val merged = baseCounts.toMutableList()
+            weekFields.forEach { ui ->
+                merged[ui.weekIndex] = ui.editText.text?.toString()?.toIntOrNull() ?: 0
+            }
+            return merged
+        }
 
+        fun refreshTotalDisplay() {
+            tvDialogTotal.text = mergedWeeklyCounts().sum().toString()
+        }
+
+        for (index in visibleWeekIndices) {
+            val row = inflater.inflate(R.layout.item_week_japa_field, llWeekFields, false)
+            val til = row.findViewById<TextInputLayout>(R.id.tilWeekCount)
+            val et = row.findViewById<TextInputEditText>(R.id.etWeekCount)
+            val btnPencil = row.findViewById<ImageButton>(R.id.btnUnlockWeek)
+            til.hint = KotiJapaWeeks.labelForIndex(index)
+            et.setText(baseCounts[index].toString())
+            if (index == currentWeekIndex) {
+                et.isEnabled = true
+                btnPencil.visibility = View.GONE
+            } else {
+                et.isEnabled = false
+                btnPencil.visibility = View.VISIBLE
+                btnPencil.setOnClickListener {
+                    et.isEnabled = true
+                    btnPencil.visibility = View.GONE
+                    et.requestFocus()
+                    et.setSelection(et.text?.length ?: 0)
+                }
+            }
+            et.addTextChangedListener(object : TextWatcher {
+                override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+                override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+                override fun afterTextChanged(s: Editable?) {
+                    refreshTotalDisplay()
+                }
+            })
+            llWeekFields.addView(row)
+            weekFields.add(WeekFieldUi(index, et))
+        }
+        refreshTotalDisplay()
 
         if (isEdit) {
-            etSlotNumber.setText(record!!.slotNumber)
-            etSlotNumber.isEnabled = false
+            etRegNo.setText(record!!.regNo)
             etName.setText(record.name)
+            etNameEn.setText(record.nameEn)
+            etArea.setText(record.area.orEmpty())
+            actvGender.setText(record.gender.orEmpty(), false)
+            etAge.setText(record.age?.toString().orEmpty())
             etPhone.setText(record.phone)
-            etPhone.isEnabled = false
-            etAge.setText(record.age)
-            actvSlotTime.setText(record.slotTime)
-            etJapaCount.setText(record.japaCount.toString())
         } else {
-            etSlotNumber.visibility = View.GONE
+            lifecycleScope.launch {
+                runCatching {
+                    etRegNo.setText(repository.suggestNextRegNo())
+                }
+            }
         }
 
         val dialog = AlertDialog.Builder(this)
-            .setTitle(if (isEdit) "Edit Record" else "Add Record")
+            .setTitle(if (isEdit) R.string.edit_record else R.string.add_record)
             .setView(dialogView)
-            .setPositiveButton("Save", null)
-            .setNegativeButton("Cancel") { d, _ -> d.dismiss() }
+            .setPositiveButton(R.string.save, null)
+            .setNegativeButton(android.R.string.cancel) { d, _ -> d.dismiss() }
             .create()
 
-        // Overriding the positive button click so the dialog doesn't auto-dismiss on error.
         dialog.setOnShowListener {
+            weekFields.firstOrNull { it.weekIndex == currentWeekIndex }?.editText?.let { currentEt ->
+                currentEt.post {
+                    currentEt.requestFocus()
+                    currentEt.setSelection(currentEt.text?.length ?: 0)
+                }
+            }
             dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
-                val json = JSONObject()
-//                json.put("Date", etDate.text.toString())
-                json.put("Name", etName.text.toString())
-                json.put("Phone number", etPhone.text.toString())
-                json.put("Age", etAge.text.toString())
-                json.put("Slot Time", actvSlotTime.text.toString())
-                json.put("JapaCount", etJapaCount.text.toString().toIntOrNull() ?: 0)
+                val regNo = etRegNo.text?.toString()?.trim().orEmpty()
+                if (regNo.isEmpty()) {
+                    Toast.makeText(this, R.string.hint_reg_no, Toast.LENGTH_SHORT).show()
+                    return@setOnClickListener
+                }
+                val entity = Record(
+                    regNo = regNo,
+                    name = etName.text?.toString()?.trim().orEmpty(),
+                    nameEn = etNameEn.text?.toString()?.trim().orEmpty(),
+                    area = etArea.text?.toString()?.trim().takeIf { !it.isNullOrBlank() },
+                    gender = actvGender.text?.toString()?.trim().takeIf { it in listOf("M", "F") },
+                    age = etAge.text?.toString()?.trim()?.toIntOrNull(),
+                    phoneNuEmber = etPhone.text?.toString()?.trim().takeIf { !it.isNullOrBlank() }
+                ).withWeeklyCounts(mergedWeeklyCounts()).toEntity()
 
-                if (isEdit) {
-                    json.put("action", "update")
-                    json.put("rowNumber", record!!.rowNumber)
-                    json.put("Slot Number", record.slotNumber)
-
+                lifecycleScope.launch {
+                    val blockRes = KotiJapaCloudWriteAccess.blockReasonRes(this@MainJapaTrackerActivity)
+                    if (blockRes != null) {
+                        Toast.makeText(this@MainJapaTrackerActivity, blockRes, Toast.LENGTH_LONG).show()
+                        return@launch
+                    }
                     showProgressDialog()
-                    ApiClient.update(json, object : ApiClient.Callback {
-                        override fun onResult(success: Boolean, data: JSONObject?, error: String?) {
-                            runOnUiThread {
-                                hideProgressDialog()
-                                if (success) {
-                                    Toast.makeText(
-                                        this@MainJapaTrackerActivity,
-                                        "Record updated",
-                                        Toast.LENGTH_SHORT
-                                    ).show()
-                                    dialog.dismiss()
-                                    loadAllRecords()
-                                } else {
-                                    Toast.makeText(
-                                        this@MainJapaTrackerActivity,
-                                        "Update failed: $error",
-                                        Toast.LENGTH_SHORT
-                                    ).show()
-                                }
-                            }
+                    try {
+                        repository.saveParticipant(entity)
+                        hideProgressDialog()
+                        dialog.dismiss()
+                        if (isEdit) {
+                            Toast.makeText(
+                                this@MainJapaTrackerActivity,
+                                R.string.record_updated,
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        } else {
+                            showSuccessDialog(regNo)
                         }
-                    })
-                } else {
-                    showProgressDialog()
-                    ApiClient.insert(json, object : ApiClient.Callback {
-                        override fun onResult(success: Boolean, data: JSONObject?, error: String?) {
-                            runOnUiThread {
-                                hideProgressDialog()
-                                if (success && data != null) {
-                                    dialog.dismiss()
-                                    showSuccessDialog(data.optString("slotNumber", ""))
-                                    loadAllRecords()
-                                } else {
-                                    Toast.makeText(
-                                        this@MainJapaTrackerActivity,
-                                        "Insert failed: $error",
-                                        Toast.LENGTH_SHORT
-                                    ).show()
-                                }
-                            }
-                        }
-                    })
+                        loadAllRecords()
+                    } catch (e: Exception) {
+                        hideProgressDialog()
+                        LogUtils.logException(e)
+                        val msgRes = KotiJapaCloudWriteAccess.messageResForThrowable(e)
+                        Toast.makeText(
+                            this@MainJapaTrackerActivity,
+                            getString(msgRes),
+                            Toast.LENGTH_LONG
+                        ).show()
+                    }
                 }
             }
         }
@@ -326,44 +348,30 @@ class MainJapaTrackerActivity : AppCompatActivity() {
         dialog.show()
     }
 
-    private fun showSuccessDialog(slotNumber: String) {
+    private fun showSuccessDialog(regNo: String) {
         AlertDialog.Builder(this)
-            .setTitle("Success")
-            .setMessage("Record added successfully.\nSlot Number: $slotNumber")
-            .setPositiveButton("OK") { d, _ -> d.dismiss() }
+            .setTitle(R.string.success_title)
+            .setMessage(getString(R.string.record_added_success, regNo))
+            .setPositiveButton(R.string.ok) { d, _ -> d.dismiss() }
             .show()
     }
 
     fun launchDialPad(phoneNo: String?) {
         try {
-            LogUtils.logE("", "phoneNo : $phoneNo")
             startActivity(Intent(Intent.ACTION_DIAL, ("tel:$phoneNo").toUri()))
         } catch (e: ActivityNotFoundException) {
             LogUtils.logException(e)
         }
     }
 
-    fun launchDialPadWA(phoneNo: String?,name: String?) {
+    fun launchDialPadWA(phoneNo: String?, name: String?) {
         try {
-
-
             val phoneNumber = "91$phoneNo"
-            val message = "Hello! $name \n We’re excited to announce the launch of the Gayatri Japa app. Please install it and start using it.\nThank you! \n Shri Gayatri Yuva Sangh \nRaghavendra Swami Matha , Jewargi Colony, Kalaburagi\n \n https://drive.google.com/file/d/1vEvmyxz3r5-roPr0lYHQPXhBTjx5B3rL/view?usp=sharing \n\n In play Store Coming soon\n\n https://play.google.com/store/apps/details?id=com.shreeramarchakaru.gysrayarmattapp \n\n For guidance on how to use the app, please check the document \n\n https://drive.google.com/file/d/17q6bqnIm3df3H5WfxYjB0xYObm9dVv21/view?usp=sharing"
-
+            val message = getString(R.string.japa_tracker_whatsapp_message, name.orEmpty())
             val url = "https://wa.me/$phoneNumber?text=${Uri.encode(message)}"
-
-            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
-
-            try {
-                startActivity(intent)
-            } catch (e: ActivityNotFoundException) {
-                Toast.makeText(
-                    this,
-                    "WhatsApp is not installed",
-                    Toast.LENGTH_SHORT
-                ).show()
-            }
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
         } catch (e: ActivityNotFoundException) {
+            Toast.makeText(this, "WhatsApp is not installed", Toast.LENGTH_SHORT).show()
             LogUtils.logException(e)
         }
     }

@@ -39,9 +39,9 @@ class JapaSelectionFragment : BaseFragment() {
         setupClickListeners()
 
         if (savedInstanceState == null) {
-            val startJapaId = findJapaHost()?.consumeAutoStartGayatri()
+            val startJapaId = findJapaHost()?.consumeAutoStartDefaultJapa()
             if (!startJapaId.isNullOrBlank()) {
-                viewModel.startNewGayatriForStartJapa(startJapaId)
+                viewModel.startNewDefaultJapaForStartJapa(startJapaId)
             }
         }
 
@@ -91,8 +91,8 @@ class JapaSelectionFragment : BaseFragment() {
             }
         }
 
-        viewModel.gayatriJapaStatus.observe(viewLifecycleOwner) { japa ->
-            japa?.let { handleGayatriJapaNavigation(it) }
+        viewModel.defaultJapaStatus.observe(viewLifecycleOwner) { japa ->
+            japa?.let { handleDefaultJapaNavigation(it) }
         }
 
         viewModel.navigateToSankalpJapaId.observe(viewLifecycleOwner) { japaId ->
@@ -114,11 +114,11 @@ class JapaSelectionFragment : BaseFragment() {
         }
 
         binding.btnGayatriJapa.setOnClickListener {
-            viewModel.checkGayatriJapaStatus()
+            viewModel.checkDefaultJapaStatus()
         }
     }
 
-    private fun handleGayatriJapaNavigation(japa: com.shreeramarchakaru.ssdyysbsklbgapp.data.models.Japa) {
+    private fun handleDefaultJapaNavigation(japa: com.shreeramarchakaru.ssdyysbsklbgapp.data.models.Japa) {
         when {
             japa.isStarted && !japa.isCompleted -> {
                 // Japa in progress - go directly to Japa page

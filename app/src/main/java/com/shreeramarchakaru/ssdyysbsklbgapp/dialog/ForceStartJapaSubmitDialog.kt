@@ -9,13 +9,16 @@ import android.view.WindowManager
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.DialogFragment
+import androidx.lifecycle.lifecycleScope
 import com.shreeramarchakaru.ssdyysbsklbgapp.R
 import com.shreeramarchakaru.ssdyysbsklbgapp.data.forcejapa.ForceStartJapaStore
+import com.shreeramarchakaru.ssdyysbsklbgapp.data.kotijapa.KotiJapaCloudWriteAccess
+import com.shreeramarchakaru.ssdyysbsklbgapp.data.kotijapa.KotiJapaFirebaseRepository
+import com.shreeramarchakaru.ssdyysbsklbgapp.data.kotijapa.KotiJapaWeeks
 import com.shreeramarchakaru.ssdyysbsklbgapp.databinding.DialogForceJapaSubmitBinding
-import com.shreeramarchakaru.ssdyysbsklbgapp.ui.japatracker.ApiClient
 import com.shreeramarchakaru.ssdyysbsklbgapp.ui.japatracker.Record
 import com.shreeramarchakaru.ssdyysbsklbgapp.utils.LogUtils
-import org.json.JSONObject
+import kotlinx.coroutines.launch
 
 class ForceStartJapaSubmitDialog : DialogFragment() {
 
@@ -77,50 +80,58 @@ class ForceStartJapaSubmitDialog : DialogFragment() {
         binding.progress.visibility = View.VISIBLE
         binding.btnSubmit.isEnabled = false
 
-        val json = JSONObject().apply {
-            put("action", "update")
-            put("rowNumber", existing?.rowNumber ?: 0)
-            put("Slot Number", existing?.slotNumber.orEmpty())
-            put("Name", name)
-            put("Phone number", phone)
-            put("Age", existing?.age.orEmpty())
-            put("Slot Time", existing?.slotTime.orEmpty())
-            put("JapaCount", japaCount)
-        }
+        lifecycleScope.launch {
+            try {
+                val blockRes = KotiJapaCloudWriteAccess.blockReasonRes(requireContext())
+                if (blockRes != null) {
+                    if (isAdded) {
+                        binding.progress.visibility = View.GONE
+                        binding.btnSubmit.isEnabled = true
+                        Toast.makeText(requireContext(), blockRes, Toast.LENGTH_LONG).show()
+                    }
+                    return@launch
+                }
+                val repo = KotiJapaFirebaseRepository.getInstance(requireContext())
+                val weekIdx = KotiJapaWeeks.currentWeekIndex()
+                val base = existing?.toEntity()
+                    ?: Record(
+                        regNo = repo.suggestNextRegNo(),
+                        name = name,
+                        nameEn = name,
+                        phoneNuEmber = phone
+                    ).toEntity()
+                val counts = base.weeklyCounts().toMutableList()
+                counts[weekIdx] = japaCount
+                val updated = base.withWeeklyCounts(counts).copy(
+                    name = name,
+                    nameEn = if (base.nameEn.isBlank()) name else base.nameEn,
+                    phoneNuEmber = phone
+                )
+                repo.saveParticipant(updated)
 
-        val callback = object : ApiClient.Callback {
-            override fun onResult(success: Boolean, data: JSONObject?, error: String?) {
-                if (!isAdded) return
-                requireActivity().runOnUiThread {
+                if (!isAdded) return@launch
+                binding.progress.visibility = View.GONE
+                binding.btnSubmit.isEnabled = true
+                ForceStartJapaStore.clear(requireContext())
+                dismissAllowingStateLoss()
+                AlertDialog.Builder(requireContext())
+                    .setTitle(R.string.congratulations_banner)
+                    .setMessage(R.string.force_japa_success_message)
+                    .setPositiveButton(R.string.ok) { _, _ -> onDone?.invoke() }
+                    .setCancelable(false)
+                    .show()
+            } catch (e: Exception) {
+                LogUtils.logException(e)
+                if (isAdded) {
                     binding.progress.visibility = View.GONE
                     binding.btnSubmit.isEnabled = true
-                    if (success) {
-                        ForceStartJapaStore.clear(requireContext())
-                        dismissAllowingStateLoss()
-                        AlertDialog.Builder(requireContext())
-                            .setTitle(R.string.congratulations_banner)
-                            .setMessage(R.string.force_japa_success_message)
-                            .setPositiveButton(R.string.ok) { _, _ -> onDone?.invoke() }
-                            .setCancelable(false)
-                            .show()
-                    } else {
-                        Toast.makeText(
-                            requireContext(),
-                            error ?: getString(R.string.photo_upload_failed),
-                            Toast.LENGTH_LONG
-                        ).show()
-                        LogUtils.logE("ForceStart", "update failed: $error")
-                    }
+                    Toast.makeText(
+                        requireContext(),
+                        getString(KotiJapaCloudWriteAccess.messageResForThrowable(e)),
+                        Toast.LENGTH_LONG
+                    ).show()
                 }
             }
-        }
-
-        if (existing != null && existing.rowNumber > 0) {
-            ApiClient.update(json, callback)
-        } else {
-            json.put("action", "insert")
-            json.put("Date", "")
-            ApiClient.insert(json, callback)
         }
     }
 

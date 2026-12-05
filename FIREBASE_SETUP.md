@@ -1,9 +1,16 @@
-# Firebase setup — project `com-shreeramarchakaru-gysrmapp`
+# Firebase setup — project `ssdyysbsklbgapp`
 
-Console (sign in as your Google account first):  
-https://console.firebase.google.com/u/1/project/com-shreeramarchakaru-gysrmapp/database/com-shreeramarchakaru-gysrmapp-default-rtdb/data
+Console: [ssdyysbsklbgapp overview](https://console.firebase.google.com/project/ssdyysbsklbgapp/overview)
 
-Android package in app / `google-services.json`: `com.shreeramarchakaru.gysrayarmattapp`
+Android package / `applicationId`: `com.shreeramarchakaru.ssdyysbsklbgapp`
+
+**Auth error `CONFIGURATION_NOT_FOUND` on register/login?** → follow **[docs/FIREBASE_AUTH_ENABLE.md](docs/FIREBASE_AUTH_ENABLE.md)** (enable Email/Password, add SHA fingerprints, re-download `google-services.json`).
+
+---
+
+## Legacy note (old project name in older docs)
+
+Some older links referred to `com-shreeramarchakaru-gysrmapp` / `gysrayarmattapp`. This app build uses **`ssdyysbsklbgapp`** and RTDB URL `https://ssdyysbsklbgapp-default-rtdb.firebaseio.com`.
 
 > The agent cannot log into your Gmail or Firebase Console. Complete the steps below while signed in.
 

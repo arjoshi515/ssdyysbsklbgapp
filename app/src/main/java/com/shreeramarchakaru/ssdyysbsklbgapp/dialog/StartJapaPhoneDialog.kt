@@ -8,20 +8,20 @@ import android.view.ViewGroup
 import android.view.WindowManager
 import android.widget.Toast
 import androidx.fragment.app.DialogFragment
+import androidx.lifecycle.lifecycleScope
 import com.shreeramarchakaru.ssdyysbsklbgapp.R
 import com.shreeramarchakaru.ssdyysbsklbgapp.common.SharedPref
 import com.shreeramarchakaru.ssdyysbsklbgapp.constants.Constants
 import com.shreeramarchakaru.ssdyysbsklbgapp.data.forcejapa.ForceStartJapaStore
+import com.shreeramarchakaru.ssdyysbsklbgapp.data.kotijapa.KotiJapaFirebaseRepository
 import com.shreeramarchakaru.ssdyysbsklbgapp.databinding.DialogStartJapaPhoneBinding
-import com.shreeramarchakaru.ssdyysbsklbgapp.ui.japatracker.ApiClient
+import com.shreeramarchakaru.ssdyysbsklbgapp.ui.japatracker.Record
 import com.shreeramarchakaru.ssdyysbsklbgapp.utils.LogUtils
 import com.shreeramarchakaru.ssdyysbsklbgapp.utils.Utils
-import org.json.JSONObject
+import kotlinx.coroutines.launch
 
 /**
- * Non-dismissible until phone is submitted. Searches ApiClient then continues.
- * Always sets [ForceStartJapaStore] so complete → name/mobile/count sheet submit
- * runs for any STARTJAPA path (not the normal JAPA menu).
+ * Non-dismissible until phone is submitted. Looks up participant in RTDB.
  */
 class StartJapaPhoneDialog : DialogFragment() {
 
@@ -76,59 +76,32 @@ class StartJapaPhoneDialog : DialogFragment() {
         binding.progress.visibility = View.VISIBLE
         binding.btnContinue.isEnabled = false
 
-        ApiClient.searchByPhone(phone, object : ApiClient.Callback {
+        lifecycleScope.launch {
+            try {
+                val repo = KotiJapaFirebaseRepository.getInstance(requireContext())
+                val entity = repo.findByPhone(phone)
+                val match = entity?.let { Record.fromEntity(it) }
 
-            override fun onResult(success: Boolean, data: JSONObject?, error: String?) {
-
-                if (!isAdded) return
-
-                requireActivity().runOnUiThread {
-
-                    try {
-
-                        binding.progress.visibility = View.GONE
-                        binding.btnContinue.isEnabled = true
-
-                        val match = if (success && data != null) {
-                            ApiClient.parseRecord(data)
-                        } else {
-                            null
-                        }
-
-                        ForceStartJapaStore.save(
-                            requireContext(),
-                            phone = phone,
-                            record = match,
-                            rawSearchJson = data?.toString().orEmpty()
-                        )
-
-                        SharedPref.getInstance(requireContext())
-                            .addToStore(Constants.PROFILE_MOBILE, phone)
-
-                        dismissAllowingStateLoss()
-
-                        onContinue?.invoke()
-
-                    } catch (e: Exception) {
-
-                        LogUtils.logException(e)
-
-                        binding.progress.visibility = View.GONE
-                        binding.btnContinue.isEnabled = true
-
-                        Toast.makeText(
-                            requireContext(),
-                            e.message,
-                            Toast.LENGTH_LONG
-                        ).show()
-
-                    }
-
+                if (!isAdded) return@launch
+                ForceStartJapaStore.save(
+                    requireContext(),
+                    phone = phone,
+                    record = match,
+                    rawSearchJson = entity?.regNo.orEmpty()
+                )
+                SharedPref.getInstance(requireContext())
+                    .addToStore(Constants.PROFILE_MOBILE, phone)
+                dismissAllowingStateLoss()
+                onContinue?.invoke()
+            } catch (e: Exception) {
+                LogUtils.logException(e)
+                if (isAdded) {
+                    binding.progress.visibility = View.GONE
+                    binding.btnContinue.isEnabled = true
+                    Toast.makeText(requireContext(), e.message, Toast.LENGTH_LONG).show()
                 }
-
             }
-
-        })
+        }
     }
 
     override fun onDestroyView() {
@@ -138,11 +111,10 @@ class StartJapaPhoneDialog : DialogFragment() {
 
     companion object {
         const val TAG = "StartJapaPhoneDialog"
-        private const val ARG_FROM_BANNER = "from_banner"
 
         fun newInstance(fromBanner: Boolean = false) = StartJapaPhoneDialog().apply {
             arguments = Bundle().apply {
-                putBoolean(ARG_FROM_BANNER, fromBanner)
+                putBoolean("from_banner", fromBanner)
             }
         }
     }

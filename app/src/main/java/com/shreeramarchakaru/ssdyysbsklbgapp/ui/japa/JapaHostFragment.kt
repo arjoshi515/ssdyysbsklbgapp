@@ -31,9 +31,13 @@ class JapaHostFragment : com.shreeramarchakaru.ssdyysbsklbgapp.BaseFragment() {
         super.onViewCreated(view, savedInstanceState)
         val navHost =
             childFragmentManager.findFragmentById(R.id.japa_nav_host) as? NavHostFragment
-        navHost?.navController?.addOnDestinationChangedListener { _, destination, _ ->
+        val navController = navHost?.navController
+        if (arguments?.getBoolean(ARG_AUTO_START_DEFAULT_JAPA, false) == true) {
+            navController?.navigate(R.id.action_japa_to_selection)
+        }
+        navController?.addOnDestinationChangedListener { _, destination, _ ->
             when (destination.id) {
-                R.id.japaSelectionFragment -> {
+                R.id.japaSelectionFragment, R.id.japaFragment -> {
                     mListener?.onFragmentInteraction(
                         HeaderTypes.TITLECNT,
                         getString(R.string.japa),
@@ -55,10 +59,10 @@ class JapaHostFragment : com.shreeramarchakaru.ssdyysbsklbgapp.BaseFragment() {
     /**
      * One-shot: STARTJAPA auto-start. Returns the unique session id, or null if not this path.
      */
-    fun consumeAutoStartGayatri(): String? {
+    fun consumeAutoStartDefaultJapa(): String? {
         val args = arguments ?: return null
-        if (!args.getBoolean(ARG_AUTO_START_GAYATRI, false)) return null
-        args.putBoolean(ARG_AUTO_START_GAYATRI, false)
+        if (!args.getBoolean(ARG_AUTO_START_DEFAULT_JAPA, false)) return null
+        args.putBoolean(ARG_AUTO_START_DEFAULT_JAPA, false)
         val id = args.getString(ARG_START_JAPA_ID).orEmpty().trim()
         return id.ifBlank { java.util.UUID.randomUUID().toString() }
     }
@@ -68,7 +72,7 @@ class JapaHostFragment : com.shreeramarchakaru.ssdyysbsklbgapp.BaseFragment() {
         val navHost =
             childFragmentManager.findFragmentById(R.id.japa_nav_host) as? NavHostFragment
         val dest = navHost?.navController?.currentDestination
-        if (dest?.id == R.id.japaSelectionFragment || dest == null) {
+        if (dest?.id == R.id.japaSelectionFragment || dest?.id == R.id.japaFragment || dest == null) {
             mListener?.onFragmentInteraction(HeaderTypes.TITLECNT, getString(R.string.japa), "")
         }
     }
@@ -85,13 +89,13 @@ class JapaHostFragment : com.shreeramarchakaru.ssdyysbsklbgapp.BaseFragment() {
     }
 
     companion object {
-        const val ARG_AUTO_START_GAYATRI = "auto_start_gayatri"
+        const val ARG_AUTO_START_DEFAULT_JAPA = "auto_start_default_japa"
         const val ARG_START_JAPA_ID = "start_japa_id"
 
         fun newInstanceForStartJapa(startJapaId: String): JapaHostFragment {
             return JapaHostFragment().apply {
                 arguments = Bundle().apply {
-                    putBoolean(ARG_AUTO_START_GAYATRI, true)
+                    putBoolean(ARG_AUTO_START_DEFAULT_JAPA, true)
                     putString(ARG_START_JAPA_ID, startJapaId)
                 }
             }

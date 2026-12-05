@@ -39,6 +39,13 @@
     <color name="text_secondary">#757575</color>
     <color name="badge_color">#E53935</color>
 
+    <!-- Japa analytics dashboard -->
+    <color name="japa_dash_saffron">#FF9933</color>
+    <color name="japa_dash_amber">#FFC107</color>
+    <color name="japa_dash_indigo">#3F51B5</color>
+    <color name="japa_dash_indigo_dark">#303F9F</color>
+    <color name="japa_dash_card_stroke">#1AFF9933</color>
+
 <!--    <color name="primary_accent_light">#FF6F60</color>
     <color name="secondary_accent">#C62828</color>-->
 

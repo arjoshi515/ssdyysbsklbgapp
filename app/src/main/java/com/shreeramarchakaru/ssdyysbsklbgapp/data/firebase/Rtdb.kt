@@ -10,7 +10,7 @@ import com.google.firebase.database.FirebaseDatabase
 object Rtdb {
 
     const val DATABASE_URL =
-        "https://com-shreeramarchakaru-gysrmapp-default-rtdb.asia-southeast1.firebasedatabase.app"
+        "https://ssdyysbsklbgapp-default-rtdb.firebaseio.com"
 
     val instance: FirebaseDatabase by lazy {
         FirebaseDatabase.getInstance(DATABASE_URL)

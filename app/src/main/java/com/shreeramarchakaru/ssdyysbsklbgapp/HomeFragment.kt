@@ -21,6 +21,8 @@ import com.google.gson.Gson
 import com.shreeramarchakaru.ssdyysbsklbgapp.BuildConfig
 import com.shreeramarchakaru.ssdyysbsklbgapp.R
 import com.shreeramarchakaru.ssdyysbsklbgapp.constants.HeaderTypes
+import androidx.core.os.bundleOf
+import com.shreeramarchakaru.ssdyysbsklbgapp.data.firebase.AuthRepository
 import com.shreeramarchakaru.ssdyysbsklbgapp.data.firebase.FeedRepository
 import com.shreeramarchakaru.ssdyysbsklbgapp.data.firebase.HomeConfigRepository
 import com.shreeramarchakaru.ssdyysbsklbgapp.data.firebase.PopupBannerRepository
@@ -30,6 +32,7 @@ import com.shreeramarchakaru.ssdyysbsklbgapp.data.models.firebase.HomeMenuItem
 import com.shreeramarchakaru.ssdyysbsklbgapp.databinding.FragmentHomeBinding
 import com.shreeramarchakaru.ssdyysbsklbgapp.dialog.AppUpdateDialog
 import com.shreeramarchakaru.ssdyysbsklbgapp.ui.feeds.FeedDetailsFragment
+import com.shreeramarchakaru.ssdyysbsklbgapp.ui.kotijapa.JapaDashboardFragment
 import com.shreeramarchakaru.ssdyysbsklbgapp.ui.home.adapter.BannerSliderAdapter
 import com.shreeramarchakaru.ssdyysbsklbgapp.ui.home.adapter.FeedsAdapter
 import com.shreeramarchakaru.ssdyysbsklbgapp.ui.home.adapter.HomeMenuAdapter
@@ -98,6 +101,48 @@ class HomeFragment : BaseFragment(), AppUpdateDialog.IUpdateCallback {
         loadContent()
     }
 
+    private fun applyJapaDashboardPlacement(showOnHome: Boolean) {
+        binding.tvJapaDashboardTitle.visibility = if (showOnHome) View.VISIBLE else View.GONE
+        binding.dashboardContainer.visibility = if (showOnHome) View.VISIBLE else View.GONE
+        if (!showOnHome) {
+            childFragmentManager.findFragmentByTag(TAG_HOME_JAPA_DASHBOARD)?.let { existing ->
+                childFragmentManager.beginTransaction().remove(existing).commitNowAllowingStateLoss()
+            }
+            return
+        }
+        if (childFragmentManager.findFragmentByTag(TAG_HOME_JAPA_DASHBOARD) != null) {
+            requestDashboardRelayout()
+            maybeScrollToDashboard()
+            return
+        }
+        childFragmentManager.beginTransaction()
+            .replace(
+                R.id.dashboardContainer,
+                JapaDashboardFragment.newInstance(embeddedInHome = true),
+                TAG_HOME_JAPA_DASHBOARD
+            )
+            .commitNowAllowingStateLoss()
+        requestDashboardRelayout()
+        maybeScrollToDashboard()
+    }
+
+    fun requestDashboardRelayout() {
+        if (_binding == null) return
+        binding.dashboardContainer.post {
+            binding.dashboardContainer.requestLayout()
+            binding.homeContent.requestLayout()
+        }
+    }
+
+    private fun maybeScrollToDashboard() {
+        if (arguments?.getBoolean(ARG_SCROLL_TO_DASHBOARD, false) != true) return
+        arguments?.putBoolean(ARG_SCROLL_TO_DASHBOARD, false)
+        binding.homeContent.post {
+            val y = binding.tvJapaDashboardTitle.top
+            if (y > 0) binding.homeContent.smoothScrollTo(0, y)
+        }
+    }
+
     private fun setupAdapters() {
         menuAdapter = HomeMenuAdapter { item -> onMenuClicked(item) }
         feedsAdapter = FeedsAdapter { item -> onFeedImageClicked(item) }
@@ -144,7 +189,11 @@ class HomeFragment : BaseFragment(), AppUpdateDialog.IUpdateCallback {
         viewLifecycleOwner.lifecycleScope.launch {
             showHomeLoading(true)
             try {
-                val config = configRepository.loadHomeConfig()
+                val auth = AuthRepository.getInstance(requireContext())
+                val role = auth.getCurrentAppUser().role
+                val config = withContext(Dispatchers.IO) {
+                    configRepository.loadHomeConfig(role = role)
+                }
                 if (config.heroImageUrl.isNotBlank()) {
                     Glide.with(binding.ivHeroBanner).load(config.heroImageUrl).into(binding.ivHeroBanner)
                 }
@@ -153,6 +202,7 @@ class HomeFragment : BaseFragment(), AppUpdateDialog.IUpdateCallback {
                 attachBannerDots(config.banners.size)
                 startAutoScroll()
                 menuAdapter.submit(config.menus)
+                applyJapaDashboardPlacement(config.japaDashboard.showOnHome)
 
                 val feeds = FeedRepository(requireContext()).loadFeeds()
                 feedsAdapter.submit(feeds.list)
@@ -355,6 +405,13 @@ class HomeFragment : BaseFragment(), AppUpdateDialog.IUpdateCallback {
     companion object {
         private const val TAG_APP_UPDATE = "AppUpdateDialog"
         private const val TAG_HOME_BANNER = "HomeBannerDialog"
+        private const val TAG_HOME_JAPA_DASHBOARD = "HomeJapaDashboard"
+        private const val ARG_SCROLL_TO_DASHBOARD = "scroll_to_japa_dashboard"
+
+        fun newInstance(scrollToJapaDashboard: Boolean = false): HomeFragment =
+            HomeFragment().apply {
+                arguments = bundleOf(ARG_SCROLL_TO_DASHBOARD to scrollToJapaDashboard)
+            }
     }
 
     private fun startAutoScroll() {

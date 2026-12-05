@@ -68,6 +68,10 @@
       "status_code": "0",
       "status_desc": "success"
     },
+    "japa_dashboard": {
+      "roles": "",
+      "show_on_home": "T"
+    },
     "quickmenu": {
       "list": {
         "0": {
@@ -80,30 +84,12 @@
           "roles": ""
         },
         "1": {
-          "code": "M0002",
-          "imageurl": "https://drive.google.com/uc?export=view&id=1iemZyIc9XYyCTdzpCW6S48vDglxNisL4",
-          "linktype": "3",
-          "linkurl": "https://script.google.com/macros/s/AKfycbxl4Ff1jNaAHycnpF1HLd318XVXHJakfKNkmjSZ5KC33ucVc21N8KkftF1LTvRaUFsm/exec",
-          "name": "Register",
-          "order": "2",
-          "roles": ""
-        },
-        "2": {
-          "code": "M0003",
-          "imageurl": "https://drive.google.com/uc?export=view&id=16Kpe1zBcCVEkL__qIhX9unw9QV4RaD9s",
-          "linktype": "2",
-          "linkurl": "https://script.google.com/macros/s/AKfycbxl4Ff1jNaAHycnpF1HLd318XVXHJakfKNkmjSZ5KC33ucVc21N8KkftF1LTvRaUFsm/exec",
-          "name": "Register",
-          "order": "3",
-          "roles": ""
-        },
-        "3": {
           "code": "M0004",
           "imageurl": "https://drive.google.com/uc?export=view&id=1x0MIbnEF5jUHdattabZHrQYd1h6fcqAg",
           "linktype": "4",
           "linkurl": "https://drive.google.com/file/d/1NeUGwiJM9tzFJS4Umuckd-HKHyNrV8sC/view?usp=sharing",
           "name": "Bajane",
-          "order": "4",
+          "order": "2",
           "roles": ""
         }
       },
@@ -122,14 +108,22 @@
           "order": "1"
         },
         "1": {
+          "code": "SM0003",
+          "imageurl": "https://lh3.googleusercontent.com/d/1THh72xJ90RIVpC7d-0WaKMAs0f2aKqij",
+          "linktype": "1",
+          "linkurl": "ALL##REDIRECT##JAPADASHBOARD",
+          "name": "Japa analytics",
+          "order": "2"
+        },
+        "2": {
           "code": "SM0002",
           "imageurl": "https://lh3.googleusercontent.com/d/1THh72xJ90RIVpC7d-0WaKMAs0f2aKqij",
           "linktype": "1",
           "linkurl": "ALL##REDIRECT##JAPATRACKER",
           "name": "JAPA TRACKER",
-          "order": "2"
+          "order": "3"
         },
-        "2": {
+        "3": {
           "code": "ADMIN",
           "imageurl": "https://lh3.googleusercontent.com/d/1THh72xJ90RIVpC7d-0WaKMAs0f2aKqij",
           "linktype": "1",
@@ -137,14 +131,6 @@
           "name": "Admin",
           "order": "98",
           "roles": "admin,superadmin"
-        },
-        "3": {
-          "code": "SM0003",
-          "imageurl": "https://lh3.googleusercontent.com/d/1THh72xJ90RIVpC7d-0WaKMAs0f2aKqij",
-          "linktype": "2",
-          "linkurl": "https://script.google.com/macros/s/AKfycbxl4Ff1jNaAHycnpF1HLd318XVXHJakfKNkmjSZ5KC33ucVc21N8KkftF1LTvRaUFsm/exec",
-          "name": "Share app",
-          "order": "3"
         },
         "4": {
           "code": "SM0005",
@@ -196,12 +182,12 @@
     "_sample_userid_replace_me": {
       "List": {
         "1008": {
-          "deeplinkurl": "https://script.google.com/macros/s/AKfycbxl4Ff1jNaAHycnpF1HLd318XVXHJakfKNkmjSZ5KC33ucVc21N8KkftF1LTvRaUFsm/exec",
+          "deeplinkurl": "ALL##REDIRECT##JAPATRACKER",
           "id": "1008",
-          "linktype": "2",
+          "linktype": "1",
           "status": "1",
-          "text": "Registration already stated please enrole gyatri japa",
-          "title": "Registration Your self",
+          "text": "Open Japa tracker to view or update your koti japa entry.",
+          "title": "Japa tracker",
           "transdate": "4/1/2026 11:07:13 AM"
         },
         "1009": {
@@ -209,8 +195,8 @@
           "id": "1009",
           "linktype": "1",
           "status": "2",
-          "text": "Gayatri Japa has been stated click on notification stated doing japa",
-          "title": "Gayatri Japa Stated!",
+          "text": "Your nāma japa session is ready — tap to continue.",
+          "title": "Japa ready",
           "transdate": "4/1/2026 10:46:44 AM"
         }
       },

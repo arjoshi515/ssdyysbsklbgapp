@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -13,144 +12,141 @@
         android:orientation="vertical"
         android:padding="@dimen/padding_medium">
 
-        <!-- Slot Number -->
         <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/tilSlotNumber"
+            android:id="@+id/tilRegNo"
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="@string/hint_slot_number"
-            app:boxCornerRadiusBottomEnd="@dimen/input_corner_radius"
-            app:boxCornerRadiusBottomStart="@dimen/input_corner_radius"
-            app:boxCornerRadiusTopEnd="@dimen/input_corner_radius"
-            app:boxCornerRadiusTopStart="@dimen/input_corner_radius">
+            android:hint="@string/hint_reg_no">
 
             <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etSlotNumber"
+                android:id="@+id/etRegNo"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:focusable="false"
-                android:inputType="none"
-                android:textColor="?attr/colorOnSurface"
-                android:textSize="@dimen/text_size_medium" />
-
+                android:inputType="text" />
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Name -->
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilName"
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/margin_small"
-            android:hint="@string/hint_name"
-            app:boxCornerRadiusBottomEnd="@dimen/input_corner_radius"
-            app:boxCornerRadiusBottomStart="@dimen/input_corner_radius"
-            app:boxCornerRadiusTopEnd="@dimen/input_corner_radius"
-            app:boxCornerRadiusTopStart="@dimen/input_corner_radius">
+            android:hint="@string/hint_name_kn">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etName"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:inputType="textPersonName"
-                android:textColor="?attr/colorOnSurface"
-                android:textSize="@dimen/text_size_medium" />
-
+                android:inputType="text" />
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Phone Number -->
         <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/tilPhone"
+            android:id="@+id/tilNameEn"
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/margin_small"
-            android:hint="@string/hint_phone"
-            app:boxCornerRadiusBottomEnd="@dimen/input_corner_radius"
-            app:boxCornerRadiusBottomStart="@dimen/input_corner_radius"
-            app:boxCornerRadiusTopEnd="@dimen/input_corner_radius"
-            app:boxCornerRadiusTopStart="@dimen/input_corner_radius">
+            android:hint="@string/hint_name_en">
 
             <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etPhone"
+                android:id="@+id/etNameEn"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:inputType="phone"
-                android:textColor="?attr/colorOnSurface"
-                android:textSize="@dimen/text_size_medium" />
-
+                android:inputType="text" />
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Age -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilArea"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_small"
+            android:hint="@string/hint_area">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etArea"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="text" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilGender"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_small"
+            android:hint="@string/hint_gender">
+
+            <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                android:id="@+id/actvGender"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="none" />
+        </com.google.android.material.textfield.TextInputLayout>
+
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilAge"
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/margin_small"
-            android:hint="@string/hint_age"
-            app:boxCornerRadiusBottomEnd="@dimen/input_corner_radius"
-            app:boxCornerRadiusBottomStart="@dimen/input_corner_radius"
-            app:boxCornerRadiusTopEnd="@dimen/input_corner_radius"
-            app:boxCornerRadiusTopStart="@dimen/input_corner_radius">
+            android:hint="@string/hint_age">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etAge"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:inputType="number"
-                android:textColor="?attr/colorOnSurface"
-                android:textSize="@dimen/text_size_medium" />
-
+                android:inputType="number" />
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Slot Time Dropdown -->
         <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/tilSlotTime"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/margin_small"
-            android:hint="@string/hint_slot_time"
-            app:boxCornerRadiusBottomEnd="@dimen/input_corner_radius"
-            app:boxCornerRadiusBottomStart="@dimen/input_corner_radius"
-            app:boxCornerRadiusTopEnd="@dimen/input_corner_radius"
-            app:boxCornerRadiusTopStart="@dimen/input_corner_radius">
-
-            <com.google.android.material.textfield.MaterialAutoCompleteTextView
-                android:id="@+id/actvSlotTime"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:inputType="none"
-                android:textColor="?attr/colorOnSurface"
-                android:textSize="@dimen/text_size_medium" />
-
-        </com.google.android.material.textfield.TextInputLayout>
-
-        <!-- Japa Count -->
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/tilJapaCount"
+            android:id="@+id/tilPhone"
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/margin_small"
-            android:hint="@string/hint_japa_count"
-            app:boxCornerRadiusBottomEnd="@dimen/input_corner_radius"
-            app:boxCornerRadiusBottomStart="@dimen/input_corner_radius"
-            app:boxCornerRadiusTopEnd="@dimen/input_corner_radius"
-            app:boxCornerRadiusTopStart="@dimen/input_corner_radius">
+            android:hint="@string/hint_phone">
 
             <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etJapaCount"
+                android:id="@+id/etPhone"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:inputType="number"
-                android:textColor="?attr/colorOnSurface"
-                android:textSize="@dimen/text_size_medium" />
-
+                android:inputType="phone" />
         </com.google.android.material.textfield.TextInputLayout>
 
-    </LinearLayout>
+        <TextView
+            android:id="@+id/tvWeeksHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_medium"
+            android:text="@string/weekly_japa_counts"
+            android:textStyle="bold" />
 
+        <LinearLayout
+            android:id="@+id/llWeekFields"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+        <TextView
+            android:id="@+id/tvDialogTotalLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_medium"
+            android:text="@string/total"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvDialogTotal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_tiny"
+            android:textColor="@color/primary_accent"
+            android:textSize="@dimen/text_size_large_title"
+            android:textStyle="bold"
+            android:text="0" />
+
+    </LinearLayout>
 </ScrollView>

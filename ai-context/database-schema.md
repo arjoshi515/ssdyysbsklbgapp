@@ -4,6 +4,14 @@
 
 **Database:** `japa_database` — `JapaDatabase` version **3**, `exportSchema = false`.
 
+### `koti_japa_yagna_2026.db` (`AppDatabase` v1)
+
+**Table:** `participants_japa` — `ParticipantJapaEntity` (`regNo` PK, `name`, `nameEn`, `area`, `gender`, `age`, `phoneNuEmber`, 16 weekly `w##_…` Int columns, `total`).
+
+**DAO:** `com.shreeramarchakaru.ssdyysbsklbgapp.data.kotijapa.JapaDao` — upsert, Flow list/search, `SUM(total)`.
+
+**RTDB:** `koti_nama_japa_2026/participants/{regNo}` — same field keys; sync via `data.kotijapa.JapaRepository`.
+
 ### `users` (`User`)
 
 | Column | Type | Notes |

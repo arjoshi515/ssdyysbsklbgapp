@@ -6,12 +6,13 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
+import com.shreeramarchakaru.ssdyysbsklbgapp.constants.DefaultJapa
 import com.shreeramarchakaru.ssdyysbsklbgapp.data.models.*
 import com.shreeramarchakaru.ssdyysbsklbgapp.utils.LogUtils
 
 @Database(
     entities = [User::class, Japa::class, JapaSession::class, AppSettings::class],
-    version = 3,
+    version = 4,
     exportSchema = false
 )
 abstract class JapaDatabase : RoomDatabase() {
@@ -49,6 +50,24 @@ abstract class JapaDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_3_4 = object : Migration(3, 4) {
+            override fun migrate(database: SupportSQLiteDatabase) {
+                try {
+                    database.execSQL(
+                        """
+                        UPDATE japas SET
+                          name = '${DefaultJapa.NAME}',
+                          mantra = '${DefaultJapa.MANTRA}'
+                        WHERE id = ${DefaultJapa.TEMPLATE_ID}
+                        """.trimIndent()
+                    )
+                    LogUtils.logE("Database", "Migration 3->4 default japa updated")
+                } catch (e: Exception) {
+                    LogUtils.logException(e)
+                }
+            }
+        }
+
         fun getDatabase(context: Context): JapaDatabase {
             return INSTANCE ?: synchronized(this) {
                 val instance = Room.databaseBuilder(
@@ -57,7 +76,7 @@ abstract class JapaDatabase : RoomDatabase() {
                     "japa_database"
                 )
                     .addCallback(DatabaseCallback())
-                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
                     .fallbackToDestructiveMigration() // Add this for development
                     .build()
                 INSTANCE = instance
@@ -71,10 +90,10 @@ abstract class JapaDatabase : RoomDatabase() {
                 try {
                     LogUtils.logE("Database", "Creating database and inserting default data")
 
-                    // Insert default Gayatri Japa
+                    // Insert default nāma japa (Suryanarayana)
                     db.execSQL("""
                         INSERT INTO japas (name, mantra, targetCount, currentCount, isCompleted, isStarted, startJapaId, createdAt, updatedAt) 
-                        VALUES ('Gayatri Japa', 'ಓಂ | ಭೂರ್ಭುವಃ ಸ್ವಃ | ತತ್ಸವಿತ್ತುರ್ವರೇಣ್ಯಂ | ಭರ್ಗೋ ದೇವಸ್ಯ ಧೀಮಹಿ | ಧಿಯೋ ಯೋ ನಃ ಪ್ರಚೋದಯಾತ್ |', 
+                        VALUES ('${DefaultJapa.NAME}', '${DefaultJapa.MANTRA}', 
                                1008, 0, 0, 0, '', ${System.currentTimeMillis()}, ${System.currentTimeMillis()})
                     """)
 

@@ -212,6 +212,13 @@ class HSVJMainActivity : BaseActivity(), BaseFragment.OnFragmentInteractionListe
         }
     }
 
+    private fun ensureJapaDashboardSideItem(items: MutableList<SideMenuItem>) {
+        val hasDashboard = items.any { it.linkurl.uppercase().contains("JAPADASHBOARD") }
+        if (!hasDashboard) {
+            items.add(configRepository.defaultJapaDashboardSideItem())
+        }
+    }
+
     private fun loadSideMenu() {
         lifecycleScope.launch {
             val user = authRepository.getCurrentAppUser()
@@ -230,8 +237,10 @@ class HSVJMainActivity : BaseActivity(), BaseFragment.OnFragmentInteractionListe
                     )
                 )
                 items.add(defaultAboutUsSideItem())
+                items.add(configRepository.defaultJapaDashboardSideItem())
             } else {
                 ensureAboutUsSideItem(items)
+                ensureJapaDashboardSideItem(items)
             }
             if (user.role.canManageFeeds() || user.role.canManageHomeConfig()) {
                 val hasAdmin = items.any {
@@ -319,7 +328,7 @@ class HSVJMainActivity : BaseActivity(), BaseFragment.OnFragmentInteractionListe
     }
 
     /**
-     * STARTJAPA: open Japa selection, then auto-start a new Gayatri japa → Sankalp.
+     * STARTJAPA: open Japa host → selection, then auto-start a new default japa → Sankalp.
      */
     fun openJapaHomeForStartJapa(startJapaId: String) {
         switchFragment(JapaHostFragment.newInstanceForStartJapa(startJapaId))
@@ -327,6 +336,10 @@ class HSVJMainActivity : BaseActivity(), BaseFragment.OnFragmentInteractionListe
 
     fun openJapaTracker() {
         startActivity(Intent(this, MainJapaTrackerActivity::class.java))
+    }
+
+    fun openJapaDashboard() {
+        switchFragment(com.shreeramarchakaru.ssdyysbsklbgapp.ui.kotijapa.JapaDashboardFragment.newInstance())
     }
 
     fun openPushInbox() {
@@ -523,7 +536,7 @@ class HSVJMainActivity : BaseActivity(), BaseFragment.OnFragmentInteractionListe
     }
 
     companion object {
-        /** Seeded Gayatri japa id used as template for the banner STARTJAPA → new japa path. */
+        /** Seeded default japa template id for STARTJAPA → new japa path. */
         const val BANNER_FLOW_JAPA_ID = 1L
     }
 }

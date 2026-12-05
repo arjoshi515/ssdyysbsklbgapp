@@ -40,7 +40,11 @@ class RecordAdapter(
         holder.tvPhone.text = record.phone
 /*        holder.tvAge.text = "Age: ${record.age}"
         holder.tvSlotTime.text = record.slotTime*/
-        holder.tvJapaCount.text = "Japa: ${record.japaCount}"
+        holder.tvJapaCount.text = holder.itemView.context.getString(
+            R.string.japa_total_and_week,
+            record.japaCount,
+            record.currentWeekJapa
+        )
         holder.itemView.setOnClickListener { onItemClick(record) }
 
         holder.btnWhatsapp.setOnClickListener {

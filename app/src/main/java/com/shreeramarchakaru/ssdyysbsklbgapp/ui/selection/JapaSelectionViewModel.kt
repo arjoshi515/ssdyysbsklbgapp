@@ -5,6 +5,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
+import com.shreeramarchakaru.ssdyysbsklbgapp.constants.DefaultJapa
 import com.shreeramarchakaru.ssdyysbsklbgapp.data.database.JapaDatabase
 import com.shreeramarchakaru.ssdyysbsklbgapp.data.models.Japa
 import com.shreeramarchakaru.ssdyysbsklbgapp.data.repository.JapaRepository
@@ -19,8 +20,8 @@ class JapaSelectionViewModel(application: Application) : AndroidViewModel(applic
     private val _showAddJapaDialog = MutableLiveData<Boolean>()
     val showAddJapaDialog: LiveData<Boolean> = _showAddJapaDialog
 
-    private val _gayatriJapaStatus = MutableLiveData<Japa?>()
-    val gayatriJapaStatus: LiveData<Japa?> = _gayatriJapaStatus
+    private val _defaultJapaStatus = MutableLiveData<Japa?>()
+    val defaultJapaStatus: LiveData<Japa?> = _defaultJapaStatus
 
     private val _navigateToSankalpJapaId = MutableLiveData<Long?>()
     val navigateToSankalpJapaId: LiveData<Long?> = _navigateToSankalpJapaId
@@ -50,21 +51,19 @@ class JapaSelectionViewModel(application: Application) : AndroidViewModel(applic
         }
     }
 
-    fun checkGayatriJapaStatus() {
+    fun checkDefaultJapaStatus() {
         viewModelScope.launch {
-            val gayatriJapa = repository.getJapaById(1L)
-            _gayatriJapaStatus.value = gayatriJapa
+            _defaultJapaStatus.value = repository.getJapaById(DefaultJapa.TEMPLATE_ID)
         }
     }
 
     /**
-     * STARTJAPA flow: create a new Gayatri japa from the seeded template (id=1)
-     * so we never resume an existing in-progress/completed japa. [startJapaId]
-     * marks the row as tracked for the "Japa Tracked" label.
+     * STARTJAPA flow: create a new japa from the seeded template (id=1)
+     * so we never resume an existing in-progress/completed japa.
      */
-    fun startNewGayatriForStartJapa(startJapaId: String) {
+    fun startNewDefaultJapaForStartJapa(startJapaId: String) {
         viewModelScope.launch {
-            val template = repository.getJapaById(1L) ?: return@launch
+            val template = repository.getJapaById(DefaultJapa.TEMPLATE_ID) ?: return@launch
             val newId = repository.addJapa(
                 template.copy(
                     id = 0,
@@ -87,7 +86,6 @@ class JapaSelectionViewModel(application: Application) : AndroidViewModel(applic
 
     fun restartJapa(japaId: Long) {
         viewModelScope.launch {
-            // Reset japa to initial state
             val japa = repository.getJapaById(japaId)
             japa?.let {
                 val restartedJapa = it.copy(
@@ -105,7 +103,7 @@ class JapaSelectionViewModel(application: Application) : AndroidViewModel(applic
     fun createNewJapaFromTemplate(templateJapa: Japa) {
         viewModelScope.launch {
             val newJapa = templateJapa.copy(
-                id = 0, // Auto-generate new ID
+                id = 0,
                 currentCount = 0,
                 isStarted = false,
                 isCompleted = false,

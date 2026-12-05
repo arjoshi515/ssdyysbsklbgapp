@@ -2,7 +2,7 @@
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/nav_graph"
-    app:startDestination="@id/japaSelectionFragment">
+    app:startDestination="@id/japaFragment">
 
     <fragment
         android:id="@+id/japaSelectionFragment"
@@ -43,6 +43,9 @@
         <action
             android:id="@+id/action_japa_to_history"
             app:destination="@id/historyFragment" />
+        <action
+            android:id="@+id/action_japa_to_selection"
+            app:destination="@id/japaSelectionFragment" />
     </fragment>
 
     <fragment

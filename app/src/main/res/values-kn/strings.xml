@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- General -->
-    <string name="app_name">My Application</string>
-    <string name="app_name1">SNY APP</string>
+    <string name="app_name">SYS APP</string>
+    <string name="app_name1">SYS APP</string>
     <string name="home">ಮುಖಪುಟ</string>
     <string name="banner">ಬ್ಯಾನರ್</string>
     <string name="profile">ಪ್ರೊಫೈಲ್</string>
@@ -227,14 +227,9 @@
         ಶ್ರೀಗೋವಿಂದಗೋವಿಂದ ಶ್ರೀಮದ್ಭಗವತೋ ಮಹಾಪುರುಷಸ್ಯ ಶ್ರೀವಿಷ್ಟೋರಾಜ್ಞಯಾ ಪ್ರವರ್ತಮಾನಸ್ಯ ಆದ್ಯಬ್ರಹ್ಮಣಃ ದ್ವಿತೀಯಪರಾರ್ಧೆ ಶ್ರೀಶ್ವೇತವರಾಹಕಲೇ ವೈವಸ್ವತಮನ್ವಂತರೇ ಕಲಿಯುಗೇ ಪ್ರಥಮಚರಣೇ ಭರತವರ್ಷೇ ಭರತಖಂಡೇ ಜಂಬೂದ್ವೀಪೇ ದಂಡಕಾರಣ್ಯ ದೇಶೇ ಗೋದಾವರ್ಯಾಃ ದಕ್ಷಿಣೇ ತೀರೇ ಶಾಲಿವಾಹನಶಕೇ ಬೌದ್ಧಾವತಾರೇ ರಾಮಕ್ಷೇತ್ರೇ ಅಸ್ಮಿನ್ ವರ್ತಮಾನೇ ಚಾಂದ್ರಮಾನೇ.... ನಾಮಸಂವತ್ಸರೇ....ಆಯನೇ ....ಋತೌ ....ಮಾಸೇ ....ಪಕ್ಷೇ....ತಿಥ್‌....ವಾಸರೇ...ನಕ್ಷತೇ ಶುಭಯೋಗೇ ಶುಭಕರಣೇ ಏವಂಗುಣ ವಿಶೇಷಣ ವಿಶಿಷ್ಟಾಯಾಂ ಶುಭತಿಥ್ ಮಮ ಆತ್ಮನಃ ಸಕಲಶ್ರುತಿ-ಸ್ಮೃತಿಪುರಾಣೋಕ್ತ ಫಲಪ್ರಾಪ್ತರ್ಥಂ ಅಸ್ಮಾಕಂ ಸರ್ವೇಷಾಂ ಸಹಕುಟುಂಬಾನಾಂ ಕ್ಷೇಮ-ಸ್ಥೆರ್ಯ-ವಿಜಯ ಆಯುಃ-ಆರೋಗ್ಯ-ಐಶ್ವರ್ಯಾಭಿವೃದ್ಧರ್ಥಂ ವಿಶೇಷತಃ ಜ್ಞಾನ-ಭಕ್ತಿ-ವೈರಾಗ್ಯಾದಿ ಸಿದ್ಧರ್ಥಂ ಭಾರತೀರಮಣ ಮುಖ್ಯಪ್ರಾಣಾಂತರ್ಗತ ಶ್ರೀಸೀತಾಪತಿ ಶ್ರೀಮನ್ಮೂಲರಾಮಚಂದ್ರ ಪ್ರೇರಣಯಾ ಶ್ರೀಸೀತಾಪತಿ ಶ್ರೀಮನ್ಮೂಲರಾಮಚಂದ್ರ ಪ್ರೀತ್ಯರ್ಥಂ .......... ಕರಿಷ್ಟೇ |
         ]]>
     </string>
-    <string name="gayatri_java_text">gayatri Japa</string>
-    <string name="gayatri_mantra_text">
-        <![CDATA[ <b>ಓಂ (Om)
-                  ಭೂರ್ಭುವಃ ಸ್ವಃ (Bhur Bhuvah Svah)
-                  ತತ್ಸವಿತ್ತುರ್ವರೇಣ್ಯಂ (Tatsaviturvarenyam)
-                  ಭರ್ಗೋ ದೇವಸ್ಯ ಧೀಮಹಿ (Bhargo Devasya Dheemahi)
-                  ಧಿಯೋ ಯೋ ನಃ ಪ್ರಚೋದಯಾತ್ ||(Dhiyo Yo Nah Prachodayat) </b>]]>
-    </string>
+    <string name="gayatri_java_text">ಶ್ರೀ ಸೂರ್ಯನಾರಾಯಣ ನಾಮ ಜಪ</string>
+    <string name="gayatri_mantra_text"><![CDATA[<b>ಓಂ ಶ್ರೀ ಸೂರ್ಯನಾರಾಯಣಾಯ ನಮಃ</b>]]></string>
+    <string name="japa_tracker_whatsapp_message">ನಮಸ್ಕಾರ %1$s\nಕೋಟಿ ನಾಮ ಜಪದಲ್ಲಿ ಭಾಗವಹಿಸಿದ್ದಕ್ಕೆ ಧನ್ಯವಾದಗಳು.</string>
 
     <string name="yshbe">ನಿಮ್ಮ ಸೆಷನ್ ಅವಧಿ ಮುಕ್ತಾಯಗೊಂಡಿದೆ</string>
     <string name="confirmation">ದೃಢೀಕರಣ</string>

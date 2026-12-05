@@ -1,6 +1,6 @@
 <resources>
-    <string name="app_name">My Application</string>
-    <string name="app_name1">SNY APP</string>
+    <string name="app_name">SYS APP</string>
+    <string name="app_name1">SYS APP</string>
     <string name="home">Home</string>
     <string name="banner">Banner</string>
     <string name="profile">Profile</string>
@@ -294,14 +294,9 @@
     By the command of Lord Vishnu, the Supreme Being, in the second half of Brahma’s lifetime, in the Shveta Varaha Kalpa, in the Vaivasvata Manvantara, in the Kali Yuga, in its first quarter, in Bharata Varsha, Bharata Khanda, Jambu Dvipa, in the Dandakaranya region, on the southern bank of the Godavari River, during the Shalivahana era, in the Buddha Avatar, at Rama Kshetra, in the current lunar year, __________ Samvatsara, __________ Ayana, __________ Ritu, __________ Masa, __________ Paksha, __________ Tithi, __________ Vasara, under __________ Nakshatra, with the auspicious Yoga and Karana, for the attainment of all the fruits described in the Vedas, Smritis, and Puranas, for the welfare, stability, victory, long life, health, prosperity, and spiritual upliftment of myself and my entire family, especially for the attainment of knowledge, devotion, detachment, and liberation, inspired by Sri Sitaapati Srimad Moola Ramachandra, who resides in Bharati Ramana Mukhya Prana, and for the pleasure of Sri Sitaapati Srimad Moola Ramachandra, I now undertake this sacred observance.
     ]]></string>-->
 
-    <string name="gayatri_java_text">gayatri Japa</string>
-    <string name="gayatri_mantra_text">
-        <![CDATA[ <b>ಓಂ (Om)
-                  ಭೂರ್ಭುವಃ ಸ್ವಃ (Bhur Bhuvah Svah)
-                  ತತ್ಸವಿತ್ತುರ್ವರೇಣ್ಯಂ (Tatsaviturvarenyam)
-                  ಭರ್ಗೋ ದೇವಸ್ಯ ಧೀಮಹಿ (Bhargo Devasya Dheemahi)
-                  ಧಿಯೋ ಯೋ ನಃ ಪ್ರಚೋದಯಾತ್ ||(Dhiyo Yo Nah Prachodayat) </b>]]>
-    </string>
+    <string name="gayatri_java_text">ಶ್ರೀ ಸೂರ್ಯನಾರಾಯಣ ನಾಮ ಜಪ</string>
+    <string name="gayatri_mantra_text"><![CDATA[<b>ಓಂ ಶ್ರೀ ಸೂರ್ಯನಾರಾಯಣಾಯ ನಮಃ</b>]]></string>
+    <string name="japa_tracker_whatsapp_message">Hello! %1$s\nThank you for participating in the Koti Nama Japa.\n— Shri Suryanarayana Nama Japa</string>
 
     <string name="yshbe">Your Session has been expired</string>
     <string name="confirmation">Confirmation</string>
@@ -318,6 +313,24 @@
     <string name="cd_filter">Filter search results</string>
     <string name="cd_add_entry">Add new record</string>
 
+    <string name="hint_reg_no">Registration no (e.g. 001)</string>
+    <string name="hint_name_kn">Name (Kannada)</string>
+    <string name="hint_name_en">Name (English)</string>
+    <string name="hint_area">Area</string>
+    <string name="hint_gender">Gender (M / F)</string>
+    <string name="weekly_japa_counts">Weekly japa counts</string>
+    <string name="add_record">Add record</string>
+    <string name="edit_record">Edit record</string>
+    <string name="record_added_success">Record added successfully.\nReg no: %1$s</string>
+    <string name="success_title">Success</string>
+    <string name="japa_total_and_week">Total: %1$d · This week: %2$d</string>
+    <string name="japa_saved_local_only">Saved on this device. Cloud sync failed: %1$s</string>
+    <string name="japa_sync_cloud_skipped">Showing local data. Could not sync from cloud: %1$s</string>
+    <string name="record_updated">Record updated</string>
+    <string name="save_failed">Save failed</string>
+    <string name="japa_tracker_login_for_cloud">Sign in with Firebase to save participants to the cloud (local save still works).</string>
+    <string name="japa_tracker_admin_role_required">Your account needs admin or superadmin in Firebase users/{uid}/role to write to the cloud.</string>
+    <string name="japa_tracker_write_permission_denied">Cloud save denied. Sign in with an admin account, set users/your-uid/role to admin or superadmin in the database, and publish the rules from database.rules.json in Firebase Console.</string>
     <string name="hint_slot_number">Slot Number</string>
     <string name="hint_date">Date (e.g. 24-Jul-2026)</string>
     <string name="hint_name">Name</string>
@@ -354,6 +367,8 @@
     <string name="japa_name_completed">%1$s Completed!</string>
     <string name="email">Email</string>
     <string name="password">Password</string>
+    <string name="auth_configuration_not_found">Firebase sign-in is not set up yet. In Firebase Console (project ssdyysbsklbgapp): Authentication → Get started → enable Email/Password; add debug SHA-1/SHA-256 to your Android app; download a new google-services.json. See docs/FIREBASE_AUTH_ENABLE.md in the project.</string>
+    <string name="auth_generic_failed">Sign-in failed. Try again or see docs/FIREBASE_AUTH_ENABLE.md.</string>
     <string name="login">Login</string>
     <string name="register">Register</string>
     <string name="create_account">Create account</string>
@@ -367,6 +382,31 @@
     <string name="manage_quick_menu">Third section (Quick menu)</string>
     <string name="manage_side_menu">Side menu</string>
     <string name="manage_feeds">Feeds</string>
+    <string name="manage_koti_japa">Koti Japa 2026 participants</string>
+    <string name="manage_japa_dashboard">Japa analytics dashboard</string>
+    <string name="japa_dashboard_title">Japa analytics</string>
+    <string name="japa_dashboard_empty">No participant data yet.</string>
+    <string name="japa_dashboard_no_data">No data</string>
+    <string name="japa_dashboard_kpi_grand_total">Grand total japa</string>
+    <string name="japa_dashboard_kpi_participants">Total participants</string>
+    <string name="japa_dashboard_kpi_best_week">Best performing week</string>
+    <string name="japa_dashboard_kpi_top_contributor">Highest contributor</string>
+    <string name="japa_dashboard_koti_target">Target: 1,00,00,000 (Koti)</string>
+    <string name="japa_dashboard_best_week_detail">%1$s · %2$d active</string>
+    <string name="japa_dashboard_weekly_trend">Weekly japa trend</string>
+    <string name="japa_dashboard_gender">Gender distribution (japa share)</string>
+    <string name="japa_dashboard_areas">Top areas / colonies</string>
+    <string name="japa_dashboard_age">Age group distribution</string>
+    <string name="japa_dashboard_top10">Top 10 contributors</string>
+    <string name="japa_dashboard_weekly_leaders">Weekly highest performers</string>
+    <string name="japa_dashboard_week_high">%1$s · Week high: %2$s</string>
+    <string name="koti_japa_yagna_2026">Koti Nama Japa Yagna 2026</string>
+    <string name="search_participants">Search reg no, name, area, phone</string>
+    <string name="sync_firebase">Sync</string>
+    <string name="grand_total_japa">Grand total:</string>
+    <string name="total">Total</string>
+    <string name="edit_weeks">Weeks</string>
+    <string name="edit_weekly_japa">Weekly counts — %1$s</string>
     <string name="manage_events">Upcoming events</string>
     <string name="manage_popup">Popup banner</string>
     <string name="manage_push">Push queue</string>
@@ -466,7 +506,7 @@
     <string name="hint_mantra">Mantra Chanting Text</string>
     <string name="default_target_count">1008</string>
     <string name="action_save">Save Japa</string>
-    <string name="cd_gayatri_banner">Gayatri Mantra Banner</string>
+    <string name="cd_gayatri_banner">Default japa banner</string>
     <string name="status_in_progress">In Progress</string>
     <string name="msg_japa_completed">Japa Completed!</string>
     <string name="action_complete_japa">Complete Japa</string>

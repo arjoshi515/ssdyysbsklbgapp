@@ -1,5 +1,7 @@
 package com.shreeramarchakaru.ssdyysbsklbgapp.data.models.firebase
 
+import com.shreeramarchakaru.ssdyysbsklbgapp.data.firebase.rolesAllow
+
 data class HomeMenuItem(
     val name: String = "",
     val code: String = "",
@@ -44,12 +46,21 @@ data class SideMenuItem(
     val roles: String = ""
 )
 
+/** RTDB `home_common/japa_dashboard` — embed on Home below Quick Access. */
+data class JapaDashboardPlacement(
+    val showOnHome: Boolean = true,
+    val roles: String = ""
+) {
+    fun visibleFor(role: UserRole): Boolean = showOnHome && rolesAllow(roles, role)
+}
+
 /** Sections 1–3 + side menu from RTDB `home_common` (feeds are a separate API). */
 data class HomeConfig(
     val heroImageUrl: String = "",
     val banners: List<HomeBannerItem> = emptyList(),
     val menus: List<HomeMenuItem> = emptyList(),
     val sideMenu: List<SideMenuItem> = emptyList(),
+    val japaDashboard: JapaDashboardPlacement = JapaDashboardPlacement(),
     val statusCode: String = "0",
     val statusDesc: String = "success"
 )
