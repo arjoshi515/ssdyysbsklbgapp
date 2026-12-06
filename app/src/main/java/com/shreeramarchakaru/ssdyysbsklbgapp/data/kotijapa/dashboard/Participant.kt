@@ -1,5 +1,6 @@
 package com.shreeramarchakaru.ssdyysbsklbgapp.data.kotijapa.dashboard
 
+import androidx.annotation.Keep
 import com.google.firebase.database.PropertyName
 import com.shreeramarchakaru.ssdyysbsklbgapp.data.kotijapa.ParticipantJapaEntity
 
@@ -8,6 +9,7 @@ import com.shreeramarchakaru.ssdyysbsklbgapp.data.kotijapa.ParticipantJapaEntity
  * Mutable fields + defaults for [com.google.firebase.database.DataSnapshot.getValue].
  */
 @Suppress("MemberVisibilityCanBePrivate")
+@Keep
 class Participant {
     var regNo: String = ""
     var name: String = ""

@@ -23,6 +23,15 @@
 -keep class com.shreeramarchakaru.ssdyysbsklbgapp.data.models.firebase.** { *; }
 -keep class com.shreeramarchakaru.ssdyysbsklbgapp.ui.japatracker.Record { *; }
 
+# Firebase RTDB getValue / setValue POJOs (R8 strips properties → DatabaseException)
+-keep class com.shreeramarchakaru.ssdyysbsklbgapp.data.kotijapa.dashboard.** { *; }
+-keepclassmembers class com.shreeramarchakaru.ssdyysbsklbgapp.data.kotijapa.dashboard.** {
+    <init>();
+    <fields>;
+    *** get*();
+    void set*(***);
+}
+
 # ---------- Room ----------
 -keep class * extends androidx.room.RoomDatabase
 -keep @androidx.room.Entity class *
