@@ -95,6 +95,8 @@ data class ParticipantJapaEntity(
             "area" to area,
             "gender" to gender,
             "age" to age,
+            "phoneNumber" to phoneNuEmber,
+            // Legacy key kept so older builds / imports still see the field
             "phoneNuEmber" to phoneNuEmber,
             "total" to computedTotal()
         )
@@ -146,6 +148,12 @@ data class ParticipantJapaEntity(
             "W16 13-02-2027"
         )
 
+        /** RTDB may use `phoneNumber` (current) or legacy `phoneNuEmber` / `phone`. */
+        fun phoneFromFirebaseMap(raw: Map<String, Any?>): String? {
+            fun str(key: String): String? = raw[key]?.toString()?.takeIf { it.isNotBlank() }
+            return str("phoneNumber") ?: str("phoneNuEmber") ?: str("phone")
+        }
+
         @Suppress("UNCHECKED_CAST")
         fun fromFirebaseMap(regNo: String, raw: Map<String, Any?>): ParticipantJapaEntity {
             fun intVal(key: String): Int = (raw[key] as? Number)?.toInt() ?: 0
@@ -158,7 +166,7 @@ data class ParticipantJapaEntity(
                 area = str("area"),
                 gender = str("gender"),
                 age = (raw["age"] as? Number)?.toInt(),
-                phoneNuEmber = str("phoneNuEmber"),
+                phoneNuEmber = phoneFromFirebaseMap(raw),
                 w01_01_11_2026 = weeks[0],
                 w02_08_11_2026 = weeks[1],
                 w03_15_11_2026 = weeks[2],

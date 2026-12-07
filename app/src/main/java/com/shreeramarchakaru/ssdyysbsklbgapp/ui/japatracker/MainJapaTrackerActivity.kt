@@ -25,6 +25,8 @@ import com.google.android.material.textfield.MaterialAutoCompleteTextView
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 import com.shreeramarchakaru.ssdyysbsklbgapp.R
+import com.shreeramarchakaru.ssdyysbsklbgapp.data.kotijapa.JapaTrackerConfigRepository
+import com.shreeramarchakaru.ssdyysbsklbgapp.data.kotijapa.JapaTrackerWhatsAppConfig
 import com.shreeramarchakaru.ssdyysbsklbgapp.data.kotijapa.KotiJapaCloudWriteAccess
 import com.shreeramarchakaru.ssdyysbsklbgapp.data.kotijapa.KotiJapaFirebaseRepository
 import com.shreeramarchakaru.ssdyysbsklbgapp.data.kotijapa.KotiJapaWeeks
@@ -42,6 +44,7 @@ class MainJapaTrackerActivity : AppCompatActivity() {
     private lateinit var tvEmpty: TextView
 
     private val repository by lazy { KotiJapaFirebaseRepository.getInstance(this) }
+    private val trackerConfigRepository by lazy { JapaTrackerConfigRepository(this) }
     private val allRecords = mutableListOf<Record>()
 
     private data class WeekFieldUi(
@@ -67,7 +70,7 @@ class MainJapaTrackerActivity : AppCompatActivity() {
         adapter = RecordAdapter(
             mutableListOf(),
             { record -> showRecordDialog(record) },
-            { phoneNo, name -> launchDialPadWA(phoneNo, name) },
+            { record -> launchDialPadWA(record) },
             { phoneNo -> launchDialPad(phoneNo) }
         )
         recyclerView.layoutManager = LinearLayoutManager(this)
@@ -300,7 +303,7 @@ class MainJapaTrackerActivity : AppCompatActivity() {
                     Toast.makeText(this, R.string.hint_reg_no, Toast.LENGTH_SHORT).show()
                     return@setOnClickListener
                 }
-                val entity = Record(
+                val savedRecord = Record(
                     regNo = regNo,
                     name = etName.text?.toString()?.trim().orEmpty(),
                     nameEn = etNameEn.text?.toString()?.trim().orEmpty(),
@@ -308,7 +311,8 @@ class MainJapaTrackerActivity : AppCompatActivity() {
                     gender = actvGender.text?.toString()?.trim().takeIf { it in listOf("M", "F") },
                     age = etAge.text?.toString()?.trim()?.toIntOrNull(),
                     phoneNuEmber = etPhone.text?.toString()?.trim().takeIf { !it.isNullOrBlank() }
-                ).withWeeklyCounts(mergedWeeklyCounts()).toEntity()
+                ).withWeeklyCounts(mergedWeeklyCounts())
+                val entity = savedRecord.toEntity()
 
                 lifecycleScope.launch {
                     val blockRes = KotiJapaCloudWriteAccess.blockReasonRes(this@MainJapaTrackerActivity)
@@ -321,16 +325,8 @@ class MainJapaTrackerActivity : AppCompatActivity() {
                         repository.saveParticipant(entity)
                         hideProgressDialog()
                         dialog.dismiss()
-                        if (isEdit) {
-                            Toast.makeText(
-                                this@MainJapaTrackerActivity,
-                                R.string.record_updated,
-                                Toast.LENGTH_SHORT
-                            ).show()
-                        } else {
-                            showSuccessDialog(regNo)
-                        }
                         loadAllRecords()
+                        handlePostSaveSuccess(savedRecord, isEdit)
                     } catch (e: Exception) {
                         hideProgressDialog()
                         LogUtils.logException(e)
@@ -348,12 +344,33 @@ class MainJapaTrackerActivity : AppCompatActivity() {
         dialog.show()
     }
 
-    private fun showSuccessDialog(regNo: String) {
-        AlertDialog.Builder(this)
+    private fun handlePostSaveSuccess(record: Record, isEdit: Boolean) {
+        lifecycleScope.launch {
+            val cfg = trackerConfigRepository.loadWhatsAppConfig()
+            if (cfg.autoRedirectAfterSave && record.phone.isNotBlank()) {
+                openWhatsAppForRecord(record, cfg, useListTemplate = false)
+                return@launch
+            }
+            showSaveSuccessDialog(record, isEdit)
+        }
+    }
+
+    private fun showSaveSuccessDialog(record: Record, isEdit: Boolean) {
+        val message = if (isEdit) {
+            getString(R.string.record_updated)
+        } else {
+            getString(R.string.record_added_success, record.regNo)
+        }
+        val builder = AlertDialog.Builder(this)
             .setTitle(R.string.success_title)
-            .setMessage(getString(R.string.record_added_success, regNo))
+            .setMessage(message)
             .setPositiveButton(R.string.ok) { d, _ -> d.dismiss() }
-            .show()
+        if (record.phone.isNotBlank()) {
+            builder.setNeutralButton(R.string.share_on_whatsapp) { _, _ ->
+                shareOnWhatsAppAfterSave(record)
+            }
+        }
+        builder.show()
     }
 
     fun launchDialPad(phoneNo: String?) {
@@ -364,14 +381,43 @@ class MainJapaTrackerActivity : AppCompatActivity() {
         }
     }
 
-    fun launchDialPadWA(phoneNo: String?, name: String?) {
+    /** List row WhatsApp button — uses `message_template_list`. */
+    fun launchDialPadWA(record: Record) {
+        lifecycleScope.launch {
+            val cfg = trackerConfigRepository.loadWhatsAppConfig()
+            openWhatsAppForRecord(record, cfg, useListTemplate = true)
+        }
+    }
+
+    private fun shareOnWhatsAppAfterSave(record: Record) {
+        lifecycleScope.launch {
+            val cfg = trackerConfigRepository.loadWhatsAppConfig()
+            openWhatsAppForRecord(record, cfg, useListTemplate = false)
+        }
+    }
+
+    private fun openWhatsAppForRecord(
+        record: Record,
+        cfg: JapaTrackerWhatsAppConfig,
+        useListTemplate: Boolean
+    ) {
+        val digits = record.phone.filter { it.isDigit() }
+        if (digits.isEmpty()) {
+            Toast.makeText(this, R.string.whatsapp_phone_missing, Toast.LENGTH_SHORT).show()
+            return
+        }
+        val phoneNumber = when {
+            digits.length == 10 -> "91$digits"
+            digits.startsWith("91") && digits.length >= 12 -> digits
+            else -> digits
+        }
+        val template = if (useListTemplate) cfg.listMessageTemplate else cfg.messageTemplate
+        val message = JapaTrackerWhatsAppConfig.formatMessage(template, record)
         try {
-            val phoneNumber = "91$phoneNo"
-            val message = getString(R.string.japa_tracker_whatsapp_message, name.orEmpty())
             val url = "https://wa.me/$phoneNumber?text=${Uri.encode(message)}"
             startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
         } catch (e: ActivityNotFoundException) {
-            Toast.makeText(this, "WhatsApp is not installed", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, R.string.whatsapp_not_installed, Toast.LENGTH_SHORT).show()
             LogUtils.logException(e)
         }
     }

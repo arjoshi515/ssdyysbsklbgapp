@@ -3,50 +3,8 @@
     android:shape="rectangle">
     <gradient
         android:angle="270"
-        android:startColor="#FFFFFF"
-        android:centerColor="#FAFAFA"
-        android:endColor="#FCE4EC"
+        android:centerColor="@color/bg_screen"
+        android:endColor="@color/bg_screen_gradient_end"
+        android:startColor="@color/white"
         android:type="linear" />
 </shape>
-<!--
-    <?xml version="1.0" encoding="utf-8"?>
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-xmlns:aapt="http://schemas.android.com/aapt"
-android:width="1000dp"
-android:height="1000dp"
-android:viewportWidth="1000"
-android:viewportHeight="1000">
-
-&lt;!&ndash; Parchment Radial Base (Bright Center to Warmer Vintage Edges) &ndash;&gt;
-<path
-    android:pathData="M 0,0 L 1000,0 L 1000,1000 L 0,1000 Z">
-    <aapt:attr name="android:fillColor">
-        <gradient
-            android:centerX="500"
-            android:centerY="500"
-            android:gradientRadius="700"
-            android:type="radial">
-            <item android:color="#FAF1DE" android:offset="0.0" />
-            <item android:color="#EEDCB9" android:offset="0.55" />
-            <item android:color="#D6BE93" android:offset="0.85" />
-            <item android:color="#BA9E6E" android:offset="1.0" />
-        </gradient>
-    </aapt:attr>
-</path>
-
-&lt;!&ndash; Outer Edge Soft Vignette Shadow &ndash;&gt;
-<path
-    android:pathData="M 0,0 L 1000,0 L 1000,1000 L 0,1000 Z">
-    <aapt:attr name="android:fillColor">
-        <gradient
-            android:centerX="500"
-            android:centerY="500"
-            android:gradientRadius="650"
-            android:type="radial">
-            <item android:color="#00000000" android:offset="0.70" />
-            <item android:color="#304A2A0C" android:offset="1.0" />
-        </gradient>
-    </aapt:attr>
-</path>
-
-</vector>-->

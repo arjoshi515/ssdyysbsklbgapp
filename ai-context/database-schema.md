@@ -10,7 +10,9 @@
 
 **DAO:** `com.shreeramarchakaru.ssdyysbsklbgapp.data.kotijapa.JapaDao` — upsert, Flow list/search, `SUM(total)`.
 
-**RTDB:** `koti_nama_japa_2026/participants/{regNo}` — same field keys; sync via `data.kotijapa.JapaRepository`.
+**RTDB:** `koti_nama_japa_2026/participants/{regNo}` — same field keys; sync via `data.kotijapa.KotiJapaFirebaseRepository`.
+
+**RTDB config:** `koti_nama_japa_2026/config/whatsapp` — `message_template` (after save / success share), `message_template_list` (list-row WhatsApp), placeholders `<RegNo>`, `<Total>`, `<Name>`; `auto_redirect_after_save` (`T`/`F`). Literal `\n` in RTDB is decoded to line breaks. Read public; admin/superadmin write. `JapaTrackerConfigRepository`.
 
 ### `users` (`User`)
 

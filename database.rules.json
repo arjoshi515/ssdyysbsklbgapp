@@ -48,6 +48,12 @@
       "participants": {
         ".read": true,
         ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'superadmin' || root.child('users').child(auth.uid).child('role').val() === 'admin')"
+      },
+      "config": {
+        "whatsapp": {
+          ".read": true,
+          ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'superadmin' || root.child('users').child(auth.uid).child('role').val() === 'admin')"
+        }
       }
     },
     "users": {

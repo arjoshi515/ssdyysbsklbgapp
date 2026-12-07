@@ -6,7 +6,8 @@ Firebase-oriented Android shell on `HSVJMainActivity` with edge-to-edge system-b
 
 ## Recent changes (last 10)
 
-1. **2026-08-19** — `linktype` 5: YouTube (16:9 / Shorts 9:16) and Instagram Reel in-app player. Risk: Low.
+1. **2026-12-07** — Japa Tracker: RTDB `config/whatsapp` (message + auto redirect T/F); success dialog with Share on WhatsApp; admin editor. Risk: Medium.
+2. **2026-08-19** — `linktype` 5: YouTube (16:9 / Shorts 9:16) and Instagram Reel in-app player. Risk: Low.
 2. **2026-08-19** — Admin autosuggest for link type / `ALL##REDIRECT##…` / T/F; inbox add-edit-delete; popup `banner_id`. Risk: Medium.
 3. **2026-08-19** — STARTJAPA + phone Continue always sets ForceStart; complete shows name/mobile/count submit only for tracked STARTJAPA japas. Risk: Low.
 4. **2026-08-19** — Popup banner consumed per `banner_id` (close or STARTJAPA); Room `startJapaId` + “Japa Tracked” on STARTJAPA japas. Risk: Medium.

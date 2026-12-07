@@ -10,25 +10,30 @@
         <item name="colorSecondaryVariant">@color/secondary_variant</item>
         <item name="colorOnSecondary">@color/white</item>
 
+        <item name="colorAccent">@color/opposite_accent</item>
+        <item name="android:colorBackground">@color/bg_screen</item>
+        <item name="android:windowBackground">@color/bg_screen</item>
+
         <item name="colorError">@color/error_color</item>
         <item name="colorOnError">@color/white</item>
 
         <!-- Status Bar Configuration -->
-        <item name="android:statusBarColor">@color/sunflower_yellow</item>
-        <!-- Dark icons for light sunflower yellow background -->
+        <item name="android:statusBarColor">@color/opposite_accent</item>
+        <item name="android:navigationBarColor">@color/bg_screen</item>
+        <!-- Dark icons on gold status bar -->
         <item name="android:windowLightStatusBar">true</item>
     </style>
 
     <style name="Theme.GayatriJapa.NoActionBar">
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
-        <item name="android:statusBarColor">@color/sunflower_yellow</item>
+        <item name="android:statusBarColor">@color/opposite_accent</item>
         <item name="android:windowLightStatusBar">true</item>
     </style>
 
     <style name="Theme.GayatriJapa.Splash" parent="Theme.GayatriJapa.NoActionBar">
         <item name="android:windowBackground">@drawable/splash_screen</item>
-        <item name="android:statusBarColor">@color/sunflower_yellow</item>
+        <item name="android:statusBarColor">@color/opposite_accent</item>
         <item name="android:windowLightStatusBar">true</item>
     </style>
 

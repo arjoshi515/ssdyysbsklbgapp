@@ -297,6 +297,15 @@
     <string name="gayatri_java_text">ಶ್ರೀ ಸೂರ್ಯನಾರಾಯಣ ನಾಮ ಜಪ</string>
     <string name="gayatri_mantra_text"><![CDATA[<b>ಓಂ ಶ್ರೀ ಸೂರ್ಯನಾರಾಯಣಾಯ ನಮಃ</b>]]></string>
     <string name="japa_tracker_whatsapp_message">Hello! %1$s\nThank you for participating in the Koti Nama Japa.\n— Shri Suryanarayana Nama Japa</string>
+    <string name="share_on_whatsapp">Share on WhatsApp</string>
+    <string name="whatsapp_phone_missing">Add a phone number to share on WhatsApp.</string>
+    <string name="whatsapp_not_installed">WhatsApp is not installed</string>
+    <string name="manage_japa_tracker_whatsapp">Japa Tracker WhatsApp</string>
+    <string name="japa_tracker_whatsapp_admin_hint">Placeholders: &lt;RegNo&gt;, &lt;Total&gt;, &lt;Name&gt;. Use Enter for new lines (or \\n in Firebase). T/F: auto-open WhatsApp after save when phone is set.</string>
+    <string name="japa_tracker_whatsapp_auto_redirect">Auto redirect after save (T/F)</string>
+    <string name="japa_tracker_whatsapp_template_after_save">After save / success share message</string>
+    <string name="japa_tracker_whatsapp_template_list">List row WhatsApp button message</string>
+    <string name="japa_tracker_whatsapp_template">WhatsApp message template</string>
 
     <string name="yshbe">Your Session has been expired</string>
     <string name="confirmation">Confirmation</string>
@@ -356,7 +365,7 @@
 
     <string name="language_settings">Language Settings</string>
     <string name="app_version_format">Version %1$s</string>
-    <string name="developer_name">Designed &amp; Developed by GYS</string>
+    <string name="developer_name">Designed &amp; Developed by ShreeRamarchakaru</string>
     <string name="add_japa">Add Japa</string>
     <string name="completed_with_check">Completed ✓</string>
     <string name="tap_to_restart_or_view_history">Tap to restart or view history</string>

@@ -14,7 +14,7 @@
             <gradient
                 android:angle="90"
                 android:startColor="@color/white"
-                android:endColor="#FAFAFA"
+                android:endColor="@color/bg_screen"
                 android:type="linear" />
             <corners
                 android:topLeftRadius="12dp"
@@ -27,7 +27,7 @@
         <shape android:shape="rectangle">
             <stroke
                 android:width="0.5dp"
-                android:color="#E0E0E0" />
+                android:color="@color/divider_color" />
             <corners
                 android:topLeftRadius="12dp"
                 android:topRightRadius="12dp" />

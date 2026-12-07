@@ -18,9 +18,9 @@ class Participant {
     var gender: String = ""
     var age: Int = 0
 
-    /** RTDB key is `phoneNuEmber`; exposed as phoneNumber in app code. */
-    @get:PropertyName("phoneNuEmber")
-    @set:PropertyName("phoneNuEmber")
+    /** RTDB key is usually `phoneNumber`; legacy `phoneNuEmber` still supported when using getValue. */
+    @get:PropertyName("phoneNumber")
+    @set:PropertyName("phoneNumber")
     var phoneNumber: String = ""
 
     var total: Int = 0

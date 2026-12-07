@@ -51,7 +51,9 @@ class JapaDashboardRepository {
             area = child("area").asString()
             gender = child("gender").asString()
             age = child("age").asInt()
-            phoneNumber = child("phoneNuEmber").asString()
+            phoneNumber = listOf("phoneNumber", "phoneNuEmber", "phone")
+                .firstNotNullOfOrNull { child(it).asString().takeIf { s -> s.isNotBlank() } }
+                .orEmpty()
             total = child("total").asInt()
             ParticipantJapaEntity.WEEK_COLUMN_NAMES.forEach { weekKey ->
                 setWeekCount(weekKey, child(weekKey).asInt())

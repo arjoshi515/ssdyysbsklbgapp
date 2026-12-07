@@ -99,6 +99,11 @@ class AdminHubFragment : BaseFragment() {
                 host.switchFragment(AdminInboxFragment())
             }
         }
+        if (role.canManageJapaTracker()) {
+            add(R.string.manage_japa_tracker_whatsapp) {
+                host.switchFragment(AdminJapaTrackerWhatsAppFragment())
+            }
+        }
         if (role.canManageFeeds()) {
             add(R.string.manage_feeds) {
                 host.switchFragment(AdminListFragment.newInstance(AdminListFragment.TYPE_FEEDS))

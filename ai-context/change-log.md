@@ -1,5 +1,22 @@
 # Change Log
 
+## 2026-12-07 10:45 — Japa Tracker WhatsApp config (RTDB) + post-save flow
+
+### Files
+- `data/kotijapa/JapaTrackerWhatsAppConfig.kt`, `JapaTrackerConfigRepository.kt`
+- `ui/japatracker/MainJapaTrackerActivity.kt`, `RecordAdapter.kt`
+- `ui/admin/AdminJapaTrackerWhatsAppFragment.kt`, `AdminHubFragment.kt`
+- `database.rules.json`, `rtdb_seed.json`, `strings.xml`
+
+### Summary
+Why: Firebase-configurable Kannada WhatsApp template after save (popup + optional auto-redirect) and for list-row share; admin screen to edit template and T/F auto-open.
+
+### Impacted modules
+- data/kotijapa, ui/japatracker, ui/admin, RTDB rules
+
+### Risk
+Medium — new RTDB path; publish `database.rules.json` and seed `config/whatsapp` on production.
+
 ## 2025-12-05 16:30 — Koti Nama Japa Yagna 2026 Room + RTDB
 
 ### Files

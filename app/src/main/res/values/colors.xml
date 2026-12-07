@@ -1,59 +1,59 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Day theme colors -->
-    <color name="primary_color">#F44336</color>
-<!--    <color name="primary_color">#FF6B35</color>-->
-    <color name="primary_variant">#E55A2B</color>
-    <color name="secondary_color">#FFA726</color>
-    <color name="secondary_variant">#FF8F00</color>
-    <color name="accent_color">#4CAF50</color>
-    <color name="error_color">#F44336</color>
+    <!-- Brand palette -->
+    <color name="primary_color">#703F28</color>
+    <color name="primary_variant">#5A3220</color>
+    <color name="secondary_color">#9D5938</color>
+    <color name="secondary_variant">#E9A584</color>
+    <!-- Contrast / highlight (status bar, accents, chart highlights) -->
+    <color name="opposite_accent">#FFCB05</color>
+    <color name="sunflower_yellow">#FFCB05</color>
 
-    <color name="background_color">#FAFAFA</color>
+    <color name="accent_color">#FFCB05</color>
+    <color name="error_color">#B3261E</color>
+
+    <color name="background_color">#FBF5F0</color>
     <color name="surface_color">#FFFFFF</color>
 
     <color name="white">#FFFFFF</color>
     <color name="black">#000000</color>
-    <color name="light_gray">#F5F5F5</color>
-    <color name="gray">#9E9E9E</color>
-    <color name="red">#F44336</color>
-    <color name="pigment_red">#C62828</color>
+    <color name="light_gray">#F5EDE6</color>
+    <color name="gray">#B8A99E</color>
+    <color name="red">#B3261E</color>
+    <color name="pigment_red">#8B1E16</color>
 
+    <color name="success_color">#2E7D32</color>
+    <color name="warning_color">#FFCB05</color>
+    <color name="info_color">#9D5938</color>
 
-    <color name="success_color">#FF4CAF50</color>
-    <color name="warning_color">#FFFF9800</color>
-    <color name="info_color">#FF2196F3</color>
+    <color name="text_primary">#2C1F18</color>
+    <color name="text_hint">#9E8E84</color>
+    <color name="divider_color">#E5D6CC</color>
+    <color name="icon_dark">#4A3228</color>
+    <color name="bg_action_btn">#FFF8E6</color>
+    <color name="header_gradient_start">#FFF8E1</color>
 
-
-    <color name="text_primary">#1A1A1A</color>
-    <color name="text_hint">#9E9E9E</color>
-    <color name="divider_color">#E0E0E0</color>
-    <color name="icon_dark">#424242</color>
-    <color name="bg_action_btn">#E8F5E9</color>
-    <color name="header_gradient_start">#E8EFF8</color>
-
-    <color name="bg_screen">#F5F7FA</color>
+    <color name="bg_screen">#FBF5F0</color>
+    <color name="bg_screen_gradient_end">#F3E4D8</color>
     <color name="card_background">#FFFFFF</color>
-    <color name="primary_accent">#F44336</color>
-<!--    <color name="primary_accent">#2E7D32</color>-->
-    <color name="text_secondary">#757575</color>
-    <color name="badge_color">#E53935</color>
+    <color name="primary_accent">#703F28</color>
+    <color name="text_secondary">#6B5348</color>
+    <color name="badge_color">#9D5938</color>
 
-    <!-- Japa analytics dashboard -->
-    <color name="japa_dash_saffron">#FF9933</color>
-    <color name="japa_dash_amber">#FFC107</color>
-    <color name="japa_dash_indigo">#3F51B5</color>
-    <color name="japa_dash_indigo_dark">#303F9F</color>
-    <color name="japa_dash_card_stroke">#1AFF9933</color>
+    <!-- Japa analytics dashboard (aligned to brand) -->
+    <color name="japa_dash_saffron">#FFCB05</color>
+    <color name="japa_dash_amber">#E9A584</color>
+    <color name="japa_dash_indigo">#703F28</color>
+    <color name="japa_dash_indigo_dark">#5A3220</color>
+    <color name="japa_dash_card_stroke">#339D5938</color>
 
-<!--    <color name="primary_accent_light">#FF6F60</color>
-    <color name="secondary_accent">#C62828</color>-->
-
-    <color name="bg_highlight_card">#FAFAFA</color>
-    <color name="bg_badge">#FDDBDF</color>
-    <!--<color name="bg_badge">#E8F5E9</color>-->
-    <color name="primary_accent_light">#FFCDD2</color>
-<!--    <color name="primary_accent_light">#C8E6C9</color>-->
+    <color name="bg_highlight_card">#FFFCF8</color>
+    <color name="bg_badge">#FCE8DC</color>
+    <color name="primary_accent_light">#F3D9C9</color>
     <color name="status_completed">#388E3C</color>
-    <color name="sunflower_yellow">#fcd401</color>
+
+    <!-- Soft overlays for decorative backgrounds -->
+    <color name="overlay_primary_10">#1A703F28</color>
+    <color name="overlay_secondary_08">#149D5938</color>
+    <color name="overlay_variant_05">#0DE9A584</color>
 </resources>
