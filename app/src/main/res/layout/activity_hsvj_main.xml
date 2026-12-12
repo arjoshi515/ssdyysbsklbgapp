@@ -167,7 +167,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:paddingHorizontal="@dimen/padding_medium"
-                android:paddingBottom="@dimen/padding_medium"
+                android:paddingBottom="42dp"
                 android:text="@string/developer_name"
                 android:textColor="?android:attr/textColorSecondary"
                 android:textSize="@dimen/text_size_subtitle" />

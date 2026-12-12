@@ -9,6 +9,7 @@ import android.text.Editable
 import android.text.TextWatcher
 import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.ImageButton
 import android.widget.LinearLayout
@@ -25,6 +26,7 @@ import com.google.android.material.textfield.MaterialAutoCompleteTextView
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 import com.shreeramarchakaru.ssdyysbsklbgapp.R
+import com.shreeramarchakaru.ssdyysbsklbgapp.data.firebase.AuthRepository
 import com.shreeramarchakaru.ssdyysbsklbgapp.data.kotijapa.JapaTrackerConfigRepository
 import com.shreeramarchakaru.ssdyysbsklbgapp.data.kotijapa.JapaTrackerWhatsAppConfig
 import com.shreeramarchakaru.ssdyysbsklbgapp.data.kotijapa.KotiJapaCloudWriteAccess
@@ -37,11 +39,15 @@ class MainJapaTrackerActivity : AppCompatActivity() {
 
     private lateinit var recyclerView: RecyclerView
     private lateinit var adapter: RecordAdapter
+    private lateinit var listOnlyAdapter: ListOnlyRecordAdapter
+    private lateinit var fabAdd: FloatingActionButton
     private lateinit var searchEditText: android.widget.EditText
     private lateinit var tvTotalJapaCount: TextView
     private lateinit var tvTotalRecords: TextView
     private var progressDialog: AlertDialog? = null
     private lateinit var tvEmpty: TextView
+    /** Super Admin and Admin keep edit, add, phone, call, and WhatsApp. */
+    private var canManageRecords = false
 
     private val repository by lazy { KotiJapaFirebaseRepository.getInstance(this) }
     private val trackerConfigRepository by lazy { JapaTrackerConfigRepository(this) }
@@ -65,7 +71,8 @@ class MainJapaTrackerActivity : AppCompatActivity() {
         tvTotalRecords = findViewById(R.id.tvTotalRecords)
         tvEmpty = findViewById(R.id.tvEmpty)
         val btnFilter = findViewById<android.widget.ImageButton>(R.id.btnFilter)
-        val fabAdd = findViewById<FloatingActionButton>(R.id.fabAdd)
+        fabAdd = findViewById(R.id.fabAdd)
+        fabAdd.visibility = View.GONE
 
         adapter = RecordAdapter(
             mutableListOf(),
@@ -73,9 +80,11 @@ class MainJapaTrackerActivity : AppCompatActivity() {
             { record -> launchDialPadWA(record) },
             { phoneNo -> launchDialPad(phoneNo) }
         )
+        listOnlyAdapter = ListOnlyRecordAdapter { record -> showReadOnlyRecordDialog(record) }
         recyclerView.layoutManager = LinearLayoutManager(this)
-        recyclerView.adapter = adapter
+        recyclerView.adapter = listOnlyAdapter
 
+        applyTrackerRoleUi()
         loadAllRecords()
 
         btnFilter.setOnClickListener { showFilterMenu(btnFilter) }
@@ -88,7 +97,26 @@ class MainJapaTrackerActivity : AppCompatActivity() {
             }
         })
 
-        fabAdd.setOnClickListener { showRecordDialog(null) }
+        fabAdd.setOnClickListener {
+            if (canManageRecords) showRecordDialog(null)
+        }
+    }
+
+    private fun applyTrackerRoleUi() {
+        lifecycleScope.launch {
+            val canManage = runCatching {
+                AuthRepository(this@MainJapaTrackerActivity)
+                    .getCurrentAppUser()
+                    .role
+                    .canManageJapaTracker()
+            }.getOrDefault(false)
+            if (isDestroyed) return@launch
+            canManageRecords = canManage
+            fabAdd.visibility = if (canManage) View.VISIBLE else View.GONE
+            recyclerView.adapter = if (canManage) adapter else listOnlyAdapter
+            val query = searchEditText.text?.toString().orEmpty()
+            if (query.isNotBlank()) performSearch(query)
+        }
     }
 
     private fun updateStatusCard(records: List<Record>) {
@@ -120,6 +148,7 @@ class MainJapaTrackerActivity : AppCompatActivity() {
 
     private fun renderList(list: List<Record>) {
         adapter.updateData(list)
+        listOnlyAdapter.updateData(list)
         updateStatusCard(list)
         if (list.isEmpty()) {
             recyclerView.visibility = View.GONE
@@ -193,7 +222,7 @@ class MainJapaTrackerActivity : AppCompatActivity() {
             it.regNo.contains(trimmed, ignoreCase = true) ||
                 it.name.contains(trimmed, ignoreCase = true) ||
                 it.nameEn.contains(trimmed, ignoreCase = true) ||
-                it.phone.contains(trimmed, ignoreCase = true) ||
+                (canManageRecords && it.phone.contains(trimmed, ignoreCase = true)) ||
                 it.area?.contains(trimmed, ignoreCase = true) == true
         }
         renderList(localMatches)
@@ -344,6 +373,64 @@ class MainJapaTrackerActivity : AppCompatActivity() {
         dialog.show()
     }
 
+    /** User and Guest (including signed-out): same fields as edit, without phone or saving. */
+    private fun showReadOnlyRecordDialog(record: Record) {
+        val dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_record, null)
+        val etRegNo = dialogView.findViewById<TextInputEditText>(R.id.etRegNo)
+        val etName = dialogView.findViewById<TextInputEditText>(R.id.etName)
+        val etNameEn = dialogView.findViewById<TextInputEditText>(R.id.etNameEn)
+        val etArea = dialogView.findViewById<TextInputEditText>(R.id.etArea)
+        val actvGender = dialogView.findViewById<MaterialAutoCompleteTextView>(R.id.actvGender)
+        val etAge = dialogView.findViewById<TextInputEditText>(R.id.etAge)
+        val llWeekFields = dialogView.findViewById<LinearLayout>(R.id.llWeekFields)
+        val tvDialogTotal = dialogView.findViewById<TextView>(R.id.tvDialogTotal)
+
+        dialogView.findViewById<View>(R.id.tilPhone).visibility = View.GONE
+
+        etRegNo.setText(record.regNo)
+        etName.setText(record.name)
+        etNameEn.setText(record.nameEn)
+        etArea.setText(record.area.orEmpty())
+        actvGender.setText(record.gender.orEmpty(), false)
+        etAge.setText(record.age?.toString().orEmpty())
+
+        fun lockField(field: TextView) {
+            field.isEnabled = false
+            field.isFocusable = false
+            field.isClickable = false
+            field.keyListener = null
+        }
+        lockField(etRegNo)
+        lockField(etName)
+        lockField(etNameEn)
+        lockField(etArea)
+        lockField(actvGender)
+        lockField(etAge)
+        dialogView.findViewById<View>(R.id.tilGender).isEnabled = false
+
+        val inflater = LayoutInflater.from(this)
+        val baseCounts = record.weeklyCounts()
+        for (index in KotiJapaWeeks.trackerVisibleWeekIndices()) {
+            val row = inflater.inflate(R.layout.item_week_japa_field, llWeekFields, false)
+            val til = row.findViewById<TextInputLayout>(R.id.tilWeekCount)
+            val et = row.findViewById<TextInputEditText>(R.id.etWeekCount)
+            val btnPencil = row.findViewById<ImageButton>(R.id.btnUnlockWeek)
+            til.hint = KotiJapaWeeks.labelForIndex(index)
+            et.setText(baseCounts[index].toString())
+            et.isEnabled = false
+            et.isFocusable = false
+            btnPencil.visibility = View.GONE
+            llWeekFields.addView(row)
+        }
+        tvDialogTotal.text = baseCounts.sum().toString()
+
+        AlertDialog.Builder(this)
+            .setTitle(record.name.ifBlank { record.regNo })
+            .setView(dialogView)
+            .setPositiveButton(android.R.string.ok) { d, _ -> d.dismiss() }
+            .show()
+    }
+
     private fun handlePostSaveSuccess(record: Record, isEdit: Boolean) {
         lifecycleScope.launch {
             val cfg = trackerConfigRepository.loadWhatsAppConfig()
@@ -419,6 +506,52 @@ class MainJapaTrackerActivity : AppCompatActivity() {
         } catch (e: ActivityNotFoundException) {
             Toast.makeText(this, R.string.whatsapp_not_installed, Toast.LENGTH_SHORT).show()
             LogUtils.logException(e)
+        }
+    }
+
+    /**
+     * User and Guest list: name, registration, and japa counts only.
+     * A tap opens read-only details. Phone, call, and WhatsApp stay hidden.
+     */
+    private class ListOnlyRecordAdapter(
+        private val onItemClick: (Record) -> Unit
+    ) : RecyclerView.Adapter<ListOnlyRecordAdapter.ViewHolder>() {
+        private var records: List<Record> = emptyList()
+
+        class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
+            val tvSlotNumber: TextView = view.findViewById(R.id.tvSlotNumber)
+            val tvName: TextView = view.findViewById(R.id.tvName)
+            val tvPhone: TextView = view.findViewById(R.id.tvPhone)
+            val tvJapaCount: TextView = view.findViewById(R.id.tvJapaCount)
+            val btnCallCard: View = view.findViewById(R.id.btnCallCard)
+        }
+
+        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
+            val view = LayoutInflater.from(parent.context)
+                .inflate(R.layout.item_record, parent, false)
+            return ViewHolder(view)
+        }
+
+        override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+            val record = records[position]
+            holder.tvSlotNumber.text = record.slotNumber
+            holder.tvName.text = record.name
+            holder.tvPhone.text = ""
+            holder.tvPhone.visibility = View.GONE
+            holder.btnCallCard.visibility = View.GONE
+            holder.tvJapaCount.text = holder.itemView.context.getString(
+                R.string.japa_total_and_week,
+                record.japaCount,
+                record.currentWeekJapa
+            )
+            holder.itemView.setOnClickListener { onItemClick(record) }
+        }
+
+        override fun getItemCount(): Int = records.size
+
+        fun updateData(newRecords: List<Record>) {
+            records = newRecords
+            notifyDataSetChanged()
         }
     }
 

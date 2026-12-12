@@ -75,7 +75,7 @@
 
 
     <!-- Component Sizes -->
-    <dimen name="topbar_icon_touch_size">40dp</dimen>
+    <dimen name="topbar_icon_touch_size">32dp</dimen>
     <dimen name="badge_min_size">16dp</dimen>
 
     <!-- Typography -->

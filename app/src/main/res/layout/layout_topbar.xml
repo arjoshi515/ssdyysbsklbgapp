@@ -26,15 +26,15 @@
             android:id="@+id/ivBack"
             android:layout_width="@dimen/topbar_icon_touch_size"
             android:layout_height="@dimen/topbar_icon_touch_size"
-            android:background="?attr/selectableItemBackgroundBorderless"
+            android:background="@drawable/bg_circle_white"
             android:contentDescription="@string/cd_back"
             android:padding="@dimen/padding_small"
+            android:scaleType="centerInside"
             android:src="@drawable/ic_arrow_back"
             android:visibility="gone"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:tint="@color/white"
             tools:visibility="visible" />
 
         <!-- Navigation Menu Button -->
@@ -42,20 +42,21 @@
             android:id="@+id/ivMenu"
             android:layout_width="@dimen/topbar_icon_touch_size"
             android:layout_height="@dimen/topbar_icon_touch_size"
-            android:background="?attr/selectableItemBackgroundBorderless"
+            android:background="@drawable/bg_circle_white"
             android:contentDescription="@string/cd_menu"
             android:padding="@dimen/padding_small"
+            android:scaleType="centerInside"
             android:src="@drawable/ic_menu_gray"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:tint="@color/primary_accent" />
+            app:layout_constraintTop_toTopOf="parent" />
 
         <!-- Notification Icon Container -->
         <FrameLayout
             android:id="@+id/flNotificationContainer"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/margin_small"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toEndOf="@id/ivMenu"
             app:layout_constraintTop_toTopOf="parent">
@@ -64,11 +65,11 @@
                 android:id="@+id/ivNotification"
                 android:layout_width="@dimen/topbar_icon_touch_size"
                 android:layout_height="@dimen/topbar_icon_touch_size"
-                android:background="?attr/selectableItemBackgroundBorderless"
+                android:background="@drawable/bg_circle_white"
                 android:contentDescription="@string/cd_notifications"
                 android:padding="@dimen/padding_small"
-                android:src="@android:drawable/ic_popup_reminder"
-                app:tint="@color/primary_accent" />
+                android:scaleType="centerInside"
+                android:src="@drawable/icon_bell" />
 
             <!-- Notification Badge Dot/Count -->
             <TextView
@@ -116,33 +117,32 @@
             android:id="@+id/ivHistory"
             android:layout_width="@dimen/topbar_icon_touch_size"
             android:layout_height="@dimen/topbar_icon_touch_size"
-            android:background="?attr/selectableItemBackgroundBorderless"
+            android:layout_marginEnd="@dimen/margin_small"
+            android:background="@drawable/bg_circle_white"
             android:contentDescription="@string/cd_history"
             android:padding="@dimen/padding_small"
+            android:scaleType="centerInside"
             android:src="@drawable/ic_history"
             android:visibility="gone"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@id/ivProfile"
             app:layout_constraintTop_toTopOf="parent"
-            app:tint="@color/white"
             tools:visibility="visible" />
 
         <!-- Profile Action Avatar -->
-        <com.google.android.material.imageview.ShapeableImageView
+        <ImageView
             android:id="@+id/ivProfile"
-            android:layout_width="@dimen/topbar_icon_touch_size"
-            android:layout_height="@dimen/topbar_icon_touch_size"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="@string/cd_profile"
-            android:padding="@dimen/padding_tiny"
-            android:scaleType="centerCrop"
+
             android:src="@drawable/ic_pr_user"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:shapeAppearanceOverlay="@style/ShapeAppearance.App.Circle"
-            app:tint="@color/primary_accent" />
-
+        android:layout_width="@dimen/topbar_icon_touch_size"
+        android:layout_height="@dimen/topbar_icon_touch_size"
+        android:background="@drawable/bg_circle_white"
+        android:contentDescription="@string/cd_menu"
+        android:padding="@dimen/padding_tiny"
+        android:scaleType="centerInside" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 </LinearLayout>

@@ -53,7 +53,7 @@
                     android:layout_height="match_parent"
                     android:contentDescription="@string/cd_gayatri_banner"
                     android:scaleType="centerCrop"
-                    android:src="@drawable/gayatri_half" />
+                    android:src="@drawable/splash_screen" />
 
                 <!-- Soft Gradient Shadow Overlay -->
                 <View
