@@ -4,7 +4,6 @@ plugins {
     alias(libs.plugins.google.services)
     id("kotlin-kapt")
     id("kotlin-parcelize")
-    id("androidx.navigation.safeargs.kotlin")
 }
 
 android {
@@ -62,6 +61,9 @@ android {
                 "META-INF/LICENSE.txt",
                 "META-INF/NOTICE",
                 "META-INF/NOTICE.txt",
+                "META-INF/INDEX.LIST",
+                "META-INF/LICENSE.md",
+                "META-INF/NOTICE.md",
                 "META-INF/*.kotlin_module"
             )
         }
@@ -69,6 +71,8 @@ android {
 }
 
 dependencies {
+
+    implementation(project(":japamodule"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
@@ -117,6 +121,13 @@ dependencies {
     implementation(libs.firebase.messaging)
     implementation(libs.firebase.database)
     implementation(libs.firebase.analytics)
+
+    // Google Drive REST (OAuth user account — DRIVE_FILE scope only)
+    implementation("com.google.android.gms:play-services-auth:21.3.0")
+    implementation("com.google.api-client:google-api-client-android:2.7.2")
+    implementation("com.google.apis:google-api-services-drive:v3-rev20240809-2.0.0")
+    implementation("com.google.http-client:google-http-client-gson:1.45.3")
+
 
     implementation("com.github.PhilJay:MPAndroidChart:v3.1.0")
 }

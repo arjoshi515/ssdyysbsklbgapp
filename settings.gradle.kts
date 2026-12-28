@@ -23,4 +23,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "Gayatri Japa"
 include(":app")
+include(":japamodule")
  

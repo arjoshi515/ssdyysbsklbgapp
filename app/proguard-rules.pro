@@ -43,6 +43,11 @@
 -dontwarn com.google.firebase.**
 -dontwarn com.google.android.gms.**
 
+# ---------- Google Drive API client ----------
+-keep class com.google.api.services.drive.** { *; }
+-keep class com.google.api.client.** { *; }
+-dontwarn com.google.api.client.**
+
 # ---------- OkHttp / Okio ----------
 -dontwarn okhttp3.**
 -dontwarn okio.**

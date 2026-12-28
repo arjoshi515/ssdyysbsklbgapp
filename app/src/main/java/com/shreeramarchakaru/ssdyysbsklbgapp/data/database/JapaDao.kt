@@ -34,6 +34,18 @@ interface JapaDao {
     @Query("SELECT * FROM japas ORDER BY createdAt DESC")
     fun getAllJapas(): LiveData<List<Japa>>
 
+    @Query("SELECT * FROM japas WHERE categoryId = :categoryId ORDER BY createdAt DESC")
+    fun getJapasByCategory(categoryId: String): LiveData<List<Japa>>
+
+    @Query(
+        """
+        SELECT * FROM japas WHERE categoryId = :categoryId
+        AND isStarted = 0 AND isCompleted = 0
+        ORDER BY id ASC LIMIT 1
+        """
+    )
+    suspend fun getIdleCatalogJapaForCategory(categoryId: String): Japa?
+
     @Query("SELECT * FROM japas WHERE id = :japaId")
     suspend fun getJapaById(japaId: Long): Japa?
 

@@ -4,10 +4,16 @@
     ".write": false,
     "home_common": {
       ".read": true,
+      "japa_dashboard": {
+        ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'superadmin' || root.child('users').child(auth.uid).child('role').val() === 'admin')"
+      },
       ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'superadmin'"
     },
     "app_config": {
       ".read": true,
+      "japa_categories": {
+        ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'superadmin' || root.child('users').child(auth.uid).child('role').val() === 'admin')"
+      },
       ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'superadmin'"
     },
     "about_us": {

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/japa_nav_graph"
+    app:startDestination="@id/japaCategoryFragment">
+
+    <fragment
+        android:id="@+id/japaCategoryFragment"
+        android:name="com.shreeramarchakaru.ssdyysbsklbgapp.japa.ui.category.JapaCategoryFragment"
+        android:label="@string/japa">
+        <action
+            android:id="@+id/action_category_to_selection"
+            app:destination="@id/japaSelectionFragment" />
+        <action
+            android:id="@+id/action_category_to_history"
+            app:destination="@id/historyFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/japaSelectionFragment"
+        android:name="com.shreeramarchakaru.ssdyysbsklbgapp.japa.ui.selection.JapaSelectionFragment"
+        android:label="@string/japa">
+        <argument
+            android:name="categoryId"
+            app:argType="string" />
+        <argument
+            android:name="bannerCampaignId"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+        <action
+            android:id="@+id/action_selection_to_sankalp"
+            app:destination="@id/sankalpFragment" />
+        <action
+            android:id="@+id/action_selection_to_japa"
+            app:destination="@id/japaFragment" />
+        <action
+            android:id="@+id/action_selection_to_history"
+            app:destination="@id/historyFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/sankalpFragment"
+        android:name="com.shreeramarchakaru.ssdyysbsklbgapp.japa.ui.sankalp.SankalpFragment"
+        android:label="@string/sankalp">
+        <argument
+            android:name="japaId"
+            android:defaultValue="1L"
+            app:argType="long" />
+        <action
+            android:id="@+id/action_sankalp_to_japa"
+            app:destination="@id/japaFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/japaFragment"
+        android:name="com.shreeramarchakaru.ssdyysbsklbgapp.japa.ui.japa.JapaFragment"
+        android:label="@string/japa">
+        <argument
+            android:name="japaId"
+            android:defaultValue="1L"
+            app:argType="long" />
+        <action
+            android:id="@+id/action_japa_to_history"
+            app:destination="@id/historyFragment" />
+        <action
+            android:id="@+id/action_japa_to_selection"
+            app:destination="@id/japaCategoryFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/historyFragment"
+        android:name="com.shreeramarchakaru.ssdyysbsklbgapp.japa.ui.history.HistoryFragment"
+        android:label="@string/japa_history" />
+
+</navigation>

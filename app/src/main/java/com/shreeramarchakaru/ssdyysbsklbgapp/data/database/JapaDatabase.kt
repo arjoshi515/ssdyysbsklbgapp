@@ -12,7 +12,7 @@ import com.shreeramarchakaru.ssdyysbsklbgapp.utils.LogUtils
 
 @Database(
     entities = [User::class, Japa::class, JapaSession::class, AppSettings::class],
-    version = 4,
+    version = 5,
     exportSchema = false
 )
 abstract class JapaDatabase : RoomDatabase() {
@@ -68,6 +68,25 @@ abstract class JapaDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_4_5 = object : Migration(4, 5) {
+            override fun migrate(database: SupportSQLiteDatabase) {
+                try {
+                    database.execSQL(
+                        "ALTER TABLE japas ADD COLUMN categoryId TEXT NOT NULL DEFAULT 'shri_suryanarayan'"
+                    )
+                    database.execSQL(
+                        "UPDATE japas SET categoryId = 'shri_suryanarayan' WHERE id = ${DefaultJapa.TEMPLATE_ID}"
+                    )
+                    database.execSQL(
+                        "UPDATE japas SET categoryId = 'custom_japa' WHERE id != ${DefaultJapa.TEMPLATE_ID}"
+                    )
+                    LogUtils.logE("Database", "Migration 4->5 categoryId added")
+                } catch (e: Exception) {
+                    LogUtils.logException(e)
+                }
+            }
+        }
+
         fun getDatabase(context: Context): JapaDatabase {
             return INSTANCE ?: synchronized(this) {
                 val instance = Room.databaseBuilder(
@@ -76,7 +95,7 @@ abstract class JapaDatabase : RoomDatabase() {
                     "japa_database"
                 )
                     .addCallback(DatabaseCallback())
-                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
                     .fallbackToDestructiveMigration() // Add this for development
                     .build()
                 INSTANCE = instance

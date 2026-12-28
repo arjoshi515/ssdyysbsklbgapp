@@ -74,6 +74,19 @@ class JapaRepository(private val japaDao: JapaDao) {
     }
     fun getAllJapas(): LiveData<List<Japa>> = japaDao.getAllJapas()
 
+    fun getJapasByCategory(categoryId: String): LiveData<List<Japa>> =
+        japaDao.getJapasByCategory(categoryId)
+
+    suspend fun getIdleCatalogJapaForCategory(categoryId: String): Japa? =
+        withContext(Dispatchers.IO) {
+            try {
+                japaDao.getIdleCatalogJapaForCategory(categoryId)
+            } catch (e: Exception) {
+                LogUtils.logException(e)
+                null
+            }
+        }
+
     suspend fun updateJapaCount(japaId: Long, count: Int) {
         withContext(Dispatchers.IO) {
             try {

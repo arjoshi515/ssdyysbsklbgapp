@@ -10,7 +10,38 @@
     "force_update": "F",
     "min_version_code": 2,
     "skipbuttontext": "skip",
-    "title": "New Version Available"
+    "title": "New Version Available",
+    "japa_categories": [
+      {
+        "id": "shri_suryanarayan",
+        "title": "Shri Suryanarayan Nama Japa",
+        "japaTitle": "ಶ್ರೀ ಸೂರ್ಯನಾರಾಯಣ ನಾಮ ಜಪ",
+        "japaMantra": "ಓಂ ಶ್ರೀ ಸೂರ್ಯನಾರಾಯಣಾಯ ನಮಃ",
+        "targetCount": 1008,
+        "source": "default",
+        "isEnabled": true,
+        "sortOrder": 1,
+        "deepLinkKey": "SHRISURYANRAYAN"
+      },
+      {
+        "id": "custom_japa",
+        "title": "Custom Japa",
+        "source": "default",
+        "isEnabled": true,
+        "sortOrder": 2
+      },
+      {
+        "id": "krishna",
+        "title": "Krishna Japa",
+        "japaTitle": "Krishna Nama Japa",
+        "japaMantra": "ಓಂ ನಮೋ ಭಗವತೇ ವಾಸುದೇವಾಯ",
+        "targetCount": 1008,
+        "source": "firebase",
+        "isEnabled": true,
+        "sortOrder": 3,
+        "deepLinkKey": "KRISHNA"
+      }
+    ]
   },
   "feeds": {
     "732": {

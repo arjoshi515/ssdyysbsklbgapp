@@ -30,7 +30,17 @@ enum class UserRole(val claimValue: String) {
     /** Upcoming events CMS — Admin + Super Admin. */
     fun canManageEvents(): Boolean = this == SUPERADMIN || this == ADMIN
     fun canManageJapaTracker(): Boolean = this == SUPERADMIN || this == ADMIN
+    /** Japa category list, title, and mantra in `app_config/japa_categories`. */
+    fun canManageJapaCategories(): Boolean = this == SUPERADMIN || this == ADMIN
     fun canEnqueuePush(): Boolean = this == SUPERADMIN
     fun canInteractWithFeeds(): Boolean = this == SUPERADMIN || this == ADMIN || this == USER
     fun canViewFeeds(): Boolean = true
+
+    fun hasAdminHubAccess(): Boolean =
+        canManageHomeConfig() ||
+            canManageFeeds() ||
+            canManageEvents() ||
+            canManageJapaTracker() ||
+            canManageJapaCategories() ||
+            canEnqueuePush()
 }

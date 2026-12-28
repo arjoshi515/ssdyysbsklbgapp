@@ -31,7 +31,10 @@ import com.shreeramarchakaru.ssdyysbsklbgapp.dialog.MessageDialog
 import com.shreeramarchakaru.ssdyysbsklbgapp.ui.auth.LoginActivity
 import com.shreeramarchakaru.ssdyysbsklbgapp.ui.home.adapter.SideMenuAdapter
 import com.shreeramarchakaru.ssdyysbsklbgapp.ui.inbox.PushInboxFragment
-import com.shreeramarchakaru.ssdyysbsklbgapp.ui.japa.JapaHostFragment
+import com.shreeramarchakaru.ssdyysbsklbgapp.japa.constants.JapaCategoryIds
+import com.shreeramarchakaru.ssdyysbsklbgapp.japa.di.JapaShellHost
+import com.shreeramarchakaru.ssdyysbsklbgapp.japa.navigation.JapaDeeplinkRouter
+import com.shreeramarchakaru.ssdyysbsklbgapp.japa.ui.japa.JapaHostFragment
 import com.shreeramarchakaru.ssdyysbsklbgapp.ui.japatracker.MainJapaTrackerActivity
 import com.shreeramarchakaru.ssdyysbsklbgapp.ui.settings.SettingsFragment
 import com.shreeramarchakaru.ssdyysbsklbgapp.ui.web.PdfReaderFragment
@@ -49,7 +52,7 @@ import org.json.JSONObject
  * Japa feature is hosted via [JapaHostFragment] (NavHost inside). No bottom navigation.
  */
 class HSVJMainActivity : BaseActivity(), BaseFragment.OnFragmentInteractionListener,
-    View.OnClickListener, IDialogCallbacks {
+    View.OnClickListener, IDialogCallbacks, JapaShellHost {
 
     private lateinit var binding: ActivityHsvjMainBinding
     private lateinit var sideMenuAdapter: SideMenuAdapter
@@ -324,14 +327,72 @@ class HSVJMainActivity : BaseActivity(), BaseFragment.OnFragmentInteractionListe
     }
 
     fun openJapaHome() {
-        switchFragment(JapaHostFragment())
+        switchFragment(JapaHostFragment.newInstance())
     }
 
-    /**
-     * STARTJAPA: open Japa host → selection, then auto-start a new default japa → Sankalp.
+    fun openJapaSelectionForCategory(
+        categoryId: String,
+        bannerCampaignId: String? = null,
+        autoStartDefaultJapa: Boolean = false,
+        startJapaId: String = ""
+    ) {
+        switchFragment(
+            JapaHostFragment.newInstanceForCategory(
+                categoryId = categoryId,
+                bannerCampaignId = bannerCampaignId,
+                autoStartDefaultJapa = autoStartDefaultJapa,
+                startJapaId = startJapaId
+            )
+        )
+    }
+
+  /**
+     * Legacy STARTJAPA: Suryanarayan selection → new default japa → Sankalp.
      */
     fun openJapaHomeForStartJapa(startJapaId: String) {
-        switchFragment(JapaHostFragment.newInstanceForStartJapa(startJapaId))
+        openJapaSelectionForCategory(
+            categoryId = JapaCategoryIds.SHRI_SURYANARAYAN,
+            autoStartDefaultJapa = true,
+            startJapaId = startJapaId
+        )
+    }
+
+    fun openJapaFromDeepLink(linkUrl: String) {
+        val route = JapaDeeplinkRouter.parseRedirect(linkUrl) ?: return
+        openJapaSelectionForCategory(
+            categoryId = route.categoryId,
+            bannerCampaignId = route.bannerCampaignId
+        )
+    }
+
+    override fun onJapaHeaderTitleCount(title: String) {
+        onFragmentInteraction(HeaderTypes.TITLECNT, title, "")
+    }
+
+    override fun onJapaHeaderBackTitle(title: String) {
+        onFragmentInteraction(HeaderTypes.ARROWTITLE, title, "")
+    }
+
+    override fun showJapaIncrementPicker(onSelected: (Int) -> Unit) {
+        com.shreeramarchakaru.ssdyysbsklbgapp.ui.settings.ChangeIncrementDialogFragment(onSelected)
+            .show(supportFragmentManager, "ChangeIncrement")
+    }
+
+    override fun maybeShowForceStartSubmitAfterJapa(
+        japaCount: Int,
+        isTrackedJapa: Boolean,
+        onContinue: () -> Unit
+    ) {
+        val active = isTrackedJapa &&
+            com.shreeramarchakaru.ssdyysbsklbgapp.data.forcejapa.ForceStartJapaStore.isActive(this)
+        if (!active) {
+            onContinue()
+            return
+        }
+        com.shreeramarchakaru.ssdyysbsklbgapp.dialog.ForceStartJapaSubmitDialog
+            .newInstance(japaCount)
+            .setOnDone { onContinue() }
+            .show(supportFragmentManager, com.shreeramarchakaru.ssdyysbsklbgapp.dialog.ForceStartJapaSubmitDialog.TAG)
     }
 
     fun openJapaTracker() {

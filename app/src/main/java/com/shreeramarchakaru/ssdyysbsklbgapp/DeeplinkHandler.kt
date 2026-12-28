@@ -224,6 +224,12 @@ object DeeplinkHandler {
             linkUrl
         }.trim()
         val main = activity as? HSVJMainActivity ?: return
+        val japaRoute = com.shreeramarchakaru.ssdyysbsklbgapp.japa.navigation.JapaDeeplinkRouter
+            .parseRedirect(linkUrl)
+        if (japaRoute != null) {
+            main.openJapaFromDeepLink(linkUrl)
+            return
+        }
         when (page.uppercase()) {
             "JAPA", "JAPAHOME" -> main.openJapaHome()
             "JAPATRACKER", "JAPATRACKERHOME" -> main.openJapaTracker()

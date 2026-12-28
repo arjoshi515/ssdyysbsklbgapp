@@ -98,8 +98,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
                 appUser.role.claimValue
             )
             _photoPath.value = sharedPref.getFromStore(Constants.PROFILE_PHOTO_PATH)
-            _canAccessAdmin.value =
-                appUser.role.canManageFeeds() || appUser.role.canManageHomeConfig()
+            _canAccessAdmin.value = appUser.role.hasAdminHubAccess()
         }
     }
 

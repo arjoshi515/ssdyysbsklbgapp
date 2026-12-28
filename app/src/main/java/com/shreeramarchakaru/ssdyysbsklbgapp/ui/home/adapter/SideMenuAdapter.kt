@@ -37,9 +37,9 @@ class SideMenuAdapter(
             binding.tvName.text = item.name
             if (item.imageurl.isNotBlank()) {
 
-                binding.ivIcon.imageTintList = ColorStateList.valueOf(
+/*                binding.ivIcon.imageTintList = ColorStateList.valueOf(
                     ContextCompat.getColor(binding.root.context, R.color.primary_color)
-                )
+                )*/
                 Glide.with(binding.ivIcon)
                     .load(item.imageurl)
                     .placeholder(R.mipmap.ic_launcher)

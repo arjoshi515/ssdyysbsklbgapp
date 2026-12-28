@@ -9,6 +9,9 @@ import com.shreeramarchakaru.ssdyysbsklbgapp.data.models.firebase.FeedItem
 import com.shreeramarchakaru.ssdyysbsklbgapp.data.models.firebase.HomeBannerItem
 import com.shreeramarchakaru.ssdyysbsklbgapp.data.models.firebase.HomeMenuItem
 import com.shreeramarchakaru.ssdyysbsklbgapp.data.models.firebase.InboxMessage
+import com.shreeramarchakaru.ssdyysbsklbgapp.data.models.firebase.JapaCategoryConfigDefaults
+import com.shreeramarchakaru.ssdyysbsklbgapp.data.models.firebase.JapaCategoryConfigItem
+import com.shreeramarchakaru.ssdyysbsklbgapp.data.models.firebase.JapaDashboardPlacement
 import com.shreeramarchakaru.ssdyysbsklbgapp.data.models.firebase.PopupBannerData
 import com.shreeramarchakaru.ssdyysbsklbgapp.data.models.firebase.SideMenuItem
 import com.shreeramarchakaru.ssdyysbsklbgapp.utils.LogUtils
@@ -175,7 +178,7 @@ class AdminContentRepository(
     suspend fun saveAppUpdateConfig(
         config: com.shreeramarchakaru.ssdyysbsklbgapp.data.models.firebase.AppUpdateConfig
     ) = withContext(Dispatchers.IO) {
-        database.reference.child("app_config").setValue(
+        database.reference.child("app_config").updateChildren(
             mapOf(
                 "min_version_code" to config.minVersionCode,
                 "force_update" to if (config.forceUpdate) "T" else "F",
@@ -185,6 +188,75 @@ class AdminContentRepository(
                 "skipbuttontext" to config.skipButtonText
             )
         ).await()
+    }
+
+    suspend fun loadJapaCategories(): List<JapaCategoryConfigItem> = withContext(Dispatchers.IO) {
+        val snap = database.reference.child("app_config").child("japa_categories").get().await()
+        val remote: List<JapaCategoryConfigItem> = if (snap.exists()) {
+            parseList(snap.value)
+        } else {
+            emptyList()
+        }
+        if (remote.isEmpty()) {
+            return@withContext JapaCategoryConfigDefaults.categories()
+        }
+        mergeJapaCategoriesWithDefaults(remote)
+    }
+
+    suspend fun saveJapaCategories(list: List<JapaCategoryConfigItem>) = withContext(Dispatchers.IO) {
+        val payload = list
+            .filter { it.id.isNotBlank() }
+            .sortedBy { it.sortOrder }
+            .map { it.copy(source = "firebase").toFirebaseMap() }
+        database.reference.child("app_config").child("japa_categories").setValue(payload).await()
+    }
+
+    suspend fun loadJapaDashboardPlacement(): JapaDashboardPlacement = withContext(Dispatchers.IO) {
+        val snap = database.reference.child("home_common").child("japa_dashboard").get().await()
+        if (!snap.exists()) return@withContext JapaDashboardPlacement()
+        val showRaw = snap.child("show_on_home").value
+        val showOnHome = when (showRaw) {
+            is Boolean -> showRaw
+            is Number -> showRaw.toInt() != 0
+            is String -> showRaw.equals("T", true) || showRaw.equals("true", true) || showRaw == "1"
+            else -> true
+        }
+        JapaDashboardPlacement(
+            showOnHome = showOnHome,
+            roles = snap.child("roles").getValue(String::class.java).orEmpty()
+        )
+    }
+
+    suspend fun saveJapaDashboardPlacement(placement: JapaDashboardPlacement) = withContext(Dispatchers.IO) {
+        database.reference.child("home_common").child("japa_dashboard").updateChildren(
+            mapOf(
+                "show_on_home" to if (placement.showOnHome) "T" else "F",
+                "roles" to placement.roles.trim()
+            )
+        ).await()
+        clearHomeCache()
+    }
+
+    private fun mergeJapaCategoriesWithDefaults(
+        remote: List<JapaCategoryConfigItem>
+    ): List<JapaCategoryConfigItem> {
+        val defaults = JapaCategoryConfigDefaults.categories().associateBy { it.id }
+        val remoteById = remote.associateBy { it.id }
+        val order = LinkedHashSet<String>()
+        defaults.keys.forEach { order.add(it) }
+        remote.forEach { if (it.id.isNotBlank()) order.add(it.id) }
+        return order.mapNotNull { id ->
+            val base = defaults[id] ?: remoteById[id] ?: return@mapNotNull null
+            val overlay = remoteById[id] ?: return@mapNotNull base
+            overlay.copy(
+                title = overlay.title.ifBlank { base.title },
+                japaTitle = overlay.japaTitle.ifBlank { base.japaTitle },
+                japaMantra = overlay.japaMantra.ifBlank { base.japaMantra },
+                targetCount = if (overlay.targetCount > 0) overlay.targetCount else base.targetCount,
+                deepLinkKey = overlay.deepLinkKey.ifBlank { base.deepLinkKey },
+                sortOrder = if (overlay.sortOrder != 0) overlay.sortOrder else base.sortOrder
+            )
+        }
     }
 
     /**

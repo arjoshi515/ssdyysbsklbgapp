@@ -20,7 +20,9 @@ data class Japa(
     val updatedAt: Long = System.currentTimeMillis(),
     /** Non-blank only when this japa was created from a STARTJAPA redirect. */
     @androidx.room.ColumnInfo(defaultValue = "")
-    val startJapaId: String = ""
+    val startJapaId: String = "",
+    @androidx.room.ColumnInfo(defaultValue = "shri_suryanarayan")
+    val categoryId: String = "shri_suryanarayan"
 ) {
     val isJapaTracked: Boolean
         get() = startJapaId.isNotBlank()

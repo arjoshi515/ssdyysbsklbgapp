@@ -60,7 +60,7 @@ class MainActivity : BaseActivity() {
         binding.bottomNavigation.setOnItemSelectedListener { item ->
             when (item.itemId) {
                 R.id.japaSelectionFragment -> {
-                    navController.navigate(R.id.japaSelectionFragment)
+                    navController.navigate(R.id.japaCategoryFragment)
                     true
                 }
                 R.id.historyFragment -> {

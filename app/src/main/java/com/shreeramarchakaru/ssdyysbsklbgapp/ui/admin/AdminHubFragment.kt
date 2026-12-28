@@ -1,10 +1,12 @@
 package com.shreeramarchakaru.ssdyysbsklbgapp.ui.admin
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.button.MaterialButton
 import com.shreeramarchakaru.ssdyysbsklbgapp.BaseFragment
@@ -21,6 +23,8 @@ class AdminHubFragment : BaseFragment() {
 
     private var _binding: FragmentAdminHubBinding? = null
     private val binding get() = _binding!!
+    private val exportViewModel: AdminKotiParticipantsExportViewModel by viewModels()
+    private var downloadXlsxButton: MaterialButton? = null
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -34,16 +38,47 @@ class AdminHubFragment : BaseFragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        exportViewModel.isExporting.observe(viewLifecycleOwner) { exporting ->
+            val busy = exporting == true
+            binding.progressExport.visibility = if (busy) View.VISIBLE else View.GONE
+            downloadXlsxButton?.isEnabled = !busy
+        }
+        exportViewModel.exportReady.observe(viewLifecycleOwner) { event ->
+            event ?: return@observe
+            Toast.makeText(
+                requireContext(),
+                getString(R.string.koti_participants_export_success, event.displayPath),
+                Toast.LENGTH_LONG
+            ).show()
+            shareXlsx(event)
+            exportViewModel.clearEvents()
+        }
+        exportViewModel.errorRes.observe(viewLifecycleOwner) { resId ->
+            if (resId != null) {
+                Toast.makeText(requireContext(), resId, Toast.LENGTH_LONG).show()
+                exportViewModel.clearEvents()
+            }
+        }
         viewLifecycleOwner.lifecycleScope.launch {
             val user = AuthRepository.getInstance(requireContext()).getCurrentAppUser()
             val role = user.role
-            if (!role.canManageFeeds() && !role.canManageHomeConfig()) {
+            if (!role.hasAdminHubAccess()) {
                 Toast.makeText(requireContext(), R.string.admin_only, Toast.LENGTH_LONG).show()
                 parentFragmentManager.popBackStack()
                 return@launch
             }
             buildActions(role)
         }
+    }
+
+    private fun shareXlsx(event: AdminKotiParticipantsExportViewModel.ExportReadyEvent) {
+        val share = Intent(Intent.ACTION_SEND).apply {
+            type = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+            putExtra(Intent.EXTRA_STREAM, event.shareUri)
+            putExtra(Intent.EXTRA_SUBJECT, event.fileName)
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+        startActivity(Intent.createChooser(share, getString(R.string.koti_participants_share_xlsx)))
     }
 
     private fun buildActions(role: UserRole) {
@@ -103,10 +138,33 @@ class AdminHubFragment : BaseFragment() {
             add(R.string.manage_japa_tracker_whatsapp) {
                 host.switchFragment(AdminJapaTrackerWhatsAppFragment())
             }
+            add(R.string.manage_japa_dashboard) {
+                host.switchFragment(AdminJapaDashboardFragment())
+            }
+            downloadXlsxButton = MaterialButton(requireContext()).apply {
+                text = getString(R.string.koti_participants_download_xlsx)
+                isEnabled = exportViewModel.isExporting.value != true
+                setOnClickListener { exportViewModel.exportParticipantsXlsx() }
+                layoutParams = ViewGroup.MarginLayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT
+                ).apply {
+                    bottomMargin = (8 * resources.displayMetrics.density).toInt()
+                }
+            }
+            binding.llAdminActions.addView(downloadXlsxButton)
+        }
+        if (role.canManageJapaCategories()) {
+            add(R.string.manage_japa_categories) {
+                host.switchFragment(AdminJapaCategoriesFragment())
+            }
         }
         if (role.canManageFeeds()) {
             add(R.string.manage_feeds) {
                 host.switchFragment(AdminListFragment.newInstance(AdminListFragment.TYPE_FEEDS))
+            }
+            add(R.string.manage_feed_image_upload) {
+                host.switchFragment(AdminFeedImageUploadFragment())
             }
         }
         if (role.canManageEvents()) {
@@ -123,6 +181,7 @@ class AdminHubFragment : BaseFragment() {
 
     override fun onDestroyView() {
         super.onDestroyView()
+        downloadXlsxButton = null
         _binding = null
     }
 }

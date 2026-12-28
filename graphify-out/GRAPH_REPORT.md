@@ -1,276 +1,315 @@
-# Graph Report - ssdyysbsklbgapp  (2026-12-12)
+# Graph Report - My1Application  (2026-12-28)
 
 ## Corpus Check
-- 144 files · ~63,466 words
+- 175 files · ~69,392 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 132 file(s) not represented in the graph (top: .xml 106, .mdc 8, (none) 4)
-- WARNING: 132 of 320 files seen (41%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
+- Unclassified: 159 file(s) not represented in the graph (top: .xml 131, .mdc 8, (none) 4)
 
 ## Summary
-- 1813 nodes · 4107 edges · 185 communities (25 shown, 160 thin omitted)
-- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 47 edges (avg confidence: 0.85)
+- 2171 nodes · 4798 edges · 266 communities (31 shown, 235 thin omitted)
+- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 49 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `58e4788a`
+- Built from commit: `13ae9f4a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- AuthRepository
-- StartJapaPhoneDialog.kt
-- JapaHostFragment
-- AdminContentRepository
-- AdminJapaTrackerWhatsAppFragment.kt
+- FeedRepository.kt
 - BaseActivity
-- MessageDialog.kt
-- PermissionHelper.kt
-- AppUpdateDialog
-- JapaFragment
-- SettingsViewModel
-- VideoPlayerFragment
-- HomeConfigRepository
-- ParticipantJapaListFragment.kt
-- HomeFragment
-- Japa
+- JapaHostFragment
+- NotificationRenderer.java
+- JapaBaseFragment
+- JapaSelectionFragment.kt
 - NotificationInboxRepository
+- HomeConfigRepository
+- PushInboxFragment.kt
+- HomeFragment
+- VideoPlayerFragment.kt
+- JapaDao
+- AuthRepository
 - HSVJMainActivity
-- JapaDashboardFragment.kt
-- UserRole
-- BottomBaseDialog.java
-- LogUtils
-- MainActivity.kt
-- MainJapaTrackerActivity
-- JapaDatabase
+- AdminContentRepository
+- JapaDashboardViewModel.kt
+- r
 - SharedPref
+- JapaDashboardRepository.kt
+- ForceStartJapaSubmitDialog.kt
+- MessageDialog.kt
 - HomeBannerDialog.java
-- AdminInboxFragment.kt
-- LanguageManager
-- UsersAdapter
-- ContentListFragment.kt
+- JapaItem
+- HistoryViewModel
+- JapaDashboardFragment.kt
+- JapaViewModel
+- JapaDashboardFragment
+- AppUpdateDialog
+- ParticipantJapaListFragment.kt
+- UserRole
 - ParticipantJapaEntity
 - .logException
-- AdminSimpleFragments.kt
-- JapaViewModel
+- SettingsViewModel
 - HSVJApplication
-- AlertDialog
-- AdminListFragment.kt
-- BroadcastNotificationWatcher.kt
-- .syncToRealtimeDb
-- AdminPushFragment.kt
-- SideMenuItem
-- r
-- HomeBannerItem
-- JapaDao
-- ForceStartJapaSubmitDialog.kt
-- AdminUsersFragment.kt
-- RecyclerView
-- Record
 - JapaRepository
-- PushInboxFragment.kt
-- AdminHubFragment.kt
-- HeaderTypes
-- LoginActivity.kt
-- DeeplinkHandler.kt
-- HistoryViewModel
-- HomeMenuAdapter
-- JapaDao
-- AddJapaDialogFragment.kt
-- .showMessageDialog
-- BaseDialog.kt
-- JapaDashboardMetrics.kt
-- launch
-- SankalpFragment.kt
-- JapaDashboardFragment
-- SankalpViewModel.kt
-- HistoryFragment.kt
-- SettingsFragment.kt
-- ExampleInstrumentedTest.kt
-- BaseActivity
-- ContentDetailsFragment.kt
-- .getInstance
-- ListOnlyRecordAdapter
-- MoreFragment.kt
+- RecyclerView
+- AdminInboxFragment.kt
+- BaseFragment
+- ssdyysbsklbgapp/constants/DefaultJapa.kt
+- AdminPushFragment.kt
+- AdminUsersFragment.kt
+- LogUtils
+- JapaDatabase
+- LoginViewModel.kt
 - JapaDashboardLeaderboardAdapter
-- ExampleUnitTest.kt
-- NotificationRenderer.java
+- JapaDao
+- AppUpdateDialog.java
+- StartJapaPhoneDialog.kt
 - ViewHolder
-- toast
-- AppUser
-- kotijapa/JapaViewModel.kt
-- HistoryAdapter
-- JapaDashboardViewModel.kt
-- QuickCountDialogFragment.kt
-- FeedsAdapter
-- TextWatcher
-- .submit
-- BaseFragment
-- PopupBannerStore
-- JapaTrackerWhatsAppConfig
+- lifecyclescope
+- AdminListFragment.kt
+- SideMenuAdapter
+- Utils.kt
+- AdminJapaCategoriesFragment.kt
+- MainJapaTrackerActivity
+- android.os.Bundle
+- .onCreateView
+- HomeMenuAdapter
+- ListOnlyRecordAdapter
+- SettingsFragment.kt
+- DeeplinkHandler.kt
+- PermissionHelper.kt
+- .getInstance
+- launch
+- JapaDashboardMetrics.kt
+- AdminHubFragment.kt
 - KotiJapaWeeks
-- KotiJapaFirebaseRepository
+- CompletedJapaDialogFragment.kt
+- DriveImageUploader
+- AdminForceUpdateFragment.kt
+- HeaderTypes
+- Record
+- color
+- JapaFlowDataSourceImpl
+- CsvDownloadsSaver.kt
+- TextWatcher
+- AddJapaDialogFragment.kt
+- Japa
+- JapaSelectionViewModel
+- AppDatabase
+- PopupBannerStore
+- .showMessageDialog
+- AdminFeedImageUploadViewModel.kt
+- UsersAdapter
 - ParticipantJapaAdapter
+- toast
+- AlertDialog
+- ContentDetailsFragment.kt
 - Constants
-- SplashViewModel.kt
-- AppFirebaseMessagingService.kt
+- launch
 - DateUtils
-- SplashActivity.kt
-- LanguageSelectionDialogFragment.kt
+- HSVJMainActivity.kt
+- ExampleInstrumentedTest.kt
+- ContentListFragment.kt
+- JapaCompletionDialogFragment.kt
+- .syncToRealtimeDb
+- SankalpFragment.kt
+- HistoryFragment.kt
+- ChildEventListener
+- ExampleUnitTest.kt
+- KotiParticipantsCsvExporter
+- DriveUploadException
+- AdminJapaDashboardFragment.kt
+- JapaCategoryFragment.kt
+- AdminKotiParticipantsExportViewModel.kt
+- PopupBannerRepository.kt
+- FeedItem
+- AdminSimpleFragments.kt
+- StaticPageRepository
+- JapaFragment
+- Participant
+- JapaAdapter
+- PdfReaderFragment.kt
+- WebViewFragment.kt
+- JapaSession
+- MoreFragment.kt
+- JapaCategoryConfigItem
+- JapaTrackerWhatsAppConfig
+- Record
 - AddRemarksDialogFragment.kt
-- BaseFragment
-- AuthUiMessages.kt
-- User
-- .setupAdapters
-- JapaTrackerFirebaseRepository
+- AppFirebaseMessagingService.kt
 
 ## God Nodes (most connected - your core abstractions)
-1. `HSVJMainActivity` - 47 edges
-2. `Japa` - 45 edges
-3. `ParticipantJapaEntity` - 45 edges
-4. `HomeFragment` - 39 edges
-5. `AdminContentRepository` - 39 edges
-6. `BaseFragment` - 37 edges
-7. `AuthRepository` - 34 edges
-8. `LogUtils` - 34 edges
-9. `SharedPref` - 33 edges
-10. `MainJapaTrackerActivity` - 30 edges
+1. `HSVJMainActivity` - 54 edges
+2. `ParticipantJapaEntity` - 49 edges
+3. `AdminContentRepository` - 48 edges
+4. `JapaItem` - 45 edges
+5. `LogUtils` - 43 edges
+6. `AuthRepository` - 40 edges
+7. `HomeFragment` - 39 edges
+8. `BaseFragment` - 37 edges
+9. `SharedPref` - 32 edges
+10. `UserRole` - 31 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `ParticipantJapaListFragment` --calls--> `ParticipantJapaAdapter`  [INFERRED]
-  app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/kotijapa/ParticipantJapaListFragment.kt → app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/kotijapa/ParticipantJapaAdapter.kt
-- `VH` --inherits--> `ViewHolder`  [EXTRACTED]
-  app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/admin/AdminInboxFragment.kt → app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/japatracker/RecordAdapter.kt
+- `HSVJMainActivity` --implements--> `JapaShellHost`  [EXTRACTED]
+  app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/HSVJMainActivity.kt → japamodule/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/japa/di/JapaShellHost.kt
+- `JapaFlowDataSourceImpl` --implements--> `JapaFlowDataSource`  [EXTRACTED]
+  app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/japa/JapaFlowDataSourceImpl.kt → japamodule/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/japa/di/JapaFlowDataSource.kt
 - `JapaDashboardFragment` --calls--> `JapaDashboardLeaderboardAdapter`  [INFERRED]
   app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/kotijapa/JapaDashboardFragment.kt → app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/kotijapa/JapaDashboardLeaderboardAdapter.kt
-- `MainJapaTrackerActivity` --calls--> `JapaTrackerConfigRepository`  [EXTRACTED]
-  app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/japatracker/MainJapaTrackerActivity.kt → app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/data/kotijapa/JapaTrackerConfigRepository.kt
-- `MainJapaTrackerActivity` --references--> `RecordAdapter`  [EXTRACTED]
-  app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/japatracker/MainJapaTrackerActivity.kt → app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/japatracker/RecordAdapter.kt
+- `ParticipantJapaListFragment` --calls--> `ParticipantJapaAdapter`  [INFERRED]
+  app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/kotijapa/ParticipantJapaListFragment.kt → app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/ui/kotijapa/ParticipantJapaAdapter.kt
+- `KotiParticipantsCsvExporter` --references--> `KotiJapaFirebaseRepository`  [EXTRACTED]
+  app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/data/kotijapa/KotiParticipantsCsvExporter.kt → app/src/main/java/com/shreeramarchakaru/ssdyysbsklbgapp/data/kotijapa/KotiJapaFirebaseRepository.kt
 
 ## Import Cycles
 - None detected.
 
-## Communities (185 total, 160 thin omitted)
+## Communities (266 total, 235 thin omitted)
 
-### Community 2 - "JapaHostFragment"
-Cohesion: 0.06
-Nodes (9): JapaHostFragment, JapaAdapter, JapaViewHolder, Action, RESTART, START_NEW, VIEW_HISTORY, CompletedJapaDialogFragment (+1 more)
+### Community 0 - "FeedRepository.kt"
+Cohesion: 0.20
+Nodes (3): FeedRepository, TypeToken, FeedListResponse
 
-### Community 3 - "AdminContentRepository"
-Cohesion: 0.05
-Nodes (12): AdminContentRepository, TypeToken, TypeToken, TypeToken, TypeToken, PopupBannerRepository, AppUpdateConfig, FeedItem (+4 more)
-
-### Community 8 - "AppUpdateDialog"
-Cohesion: 0.13
-Nodes (6): AppUpdateDialog, OnKeyListener, View.OnClickListener, View.OnClickListener, View.OnClickListener, IUpdateCallback
-
-### Community 11 - "VideoPlayerFragment"
+### Community 3 - "NotificationRenderer.java"
 Cohesion: 0.10
-Nodes (3): InstagramReelHelper, VideoPlayerFragment, YouTubePlayerHelper
+Nodes (4): NotificationRenderer, CustomTarget<Bitmap>, CustomTarget<Bitmap>, DeepLinking
 
-### Community 12 - "HomeConfigRepository"
-Cohesion: 0.07
-Nodes (8): HomeConfigRepository, TypeToken, JapaDashboardRepository, ValueEventListener, Participant, HomeConfig, HomeMenuItem, JapaDashboardPlacement
-
-### Community 15 - "Japa"
-Cohesion: 0.13
-Nodes (4): Japa, JapaDiffCallback, JapaDiffCallback, JapaSelectionViewModel
-
-### Community 16 - "NotificationInboxRepository"
+### Community 6 - "NotificationInboxRepository"
 Cohesion: 0.15
 Nodes (5): NotificationInboxRepository, TypeToken, InboxListResponse, InboxMessage, MarkReadResponse
 
-### Community 19 - "UserRole"
-Cohesion: 0.13
-Nodes (6): rolesAllow(), UserRole, ADMIN, GUEST, SUPERADMIN, USER
-
-### Community 24 - "JapaDatabase"
-Cohesion: 0.15
-Nodes (4): DefaultJapa, DatabaseCallback, JapaDatabase, AppDatabase
-
-### Community 28 - "LanguageManager"
+### Community 7 - "HomeConfigRepository"
 Cohesion: 0.14
-Nodes (4): LanguageAdapter, LanguageViewHolder, Language, LanguageManager
+Nodes (6): HomeConfigRepository, TypeToken, HomeConfig, HomeMenuItem, JapaDashboardPlacement, SideMenuItem
 
-### Community 30 - "ContentListFragment.kt"
-Cohesion: 0.08
-Nodes (6): FeedRepository, TypeToken, StaticPageRepository, FeedListResponse, StaticPageContent, ContentListFragment
-
-### Community 33 - "AdminSimpleFragments.kt"
-Cohesion: 0.20
-Nodes (3): AdminHeroFragment, AdminPopupFragment, AdminSuggestFields
-
-### Community 38 - "BroadcastNotificationWatcher.kt"
-Cohesion: 0.16
-Nodes (3): BroadcastNotificationWatcher, ValueEventListener, ChildEventListener
-
-### Community 44 - "HomeBannerItem"
-Cohesion: 0.23
-Nodes (3): HomeBannerItem, BannerSliderAdapter, VH
-
-### Community 45 - "JapaDao"
-Cohesion: 0.10
-Nodes (3): JapaDao, AppSettings, JapaSession
-
-### Community 51 - "JapaRepository"
-Cohesion: 0.17
-Nodes (3): JapaRepository, SyncResult, UpsertResult
-
-### Community 52 - "PushInboxFragment.kt"
+### Community 8 - "PushInboxFragment.kt"
 Cohesion: 0.19
 Nodes (3): InboxAdapter, PushInboxFragment, VH
 
-### Community 54 - "HeaderTypes"
-Cohesion: 0.20
-Nodes (8): OnFragmentInteractionListener, HeaderTypes, ALLIMAGES, ARROWTITLE, ONLYIMAGE, ONLYTITLE, REDARROW, TITLECNT
+### Community 11 - "JapaDao"
+Cohesion: 0.12
+Nodes (3): JapaDao, AppSettings, User
 
-### Community 57 - "HistoryViewModel"
+### Community 14 - "AdminContentRepository"
+Cohesion: 0.11
+Nodes (7): AdminContentRepository, TypeToken, TypeToken, TypeToken, TypeToken, FeedItem, HomeBannerItem
+
+### Community 20 - "MessageDialog.kt"
+Cohesion: 0.09
+Nodes (3): IDialogCallbacks, BaseDialog, MessageDialog
+
+### Community 22 - "JapaItem"
+Cohesion: 0.10
+Nodes (5): JapaItem, JapaFlowDataSource, JapaModule, JapaDiffCallback, JapaDiffCallback
+
+### Community 23 - "HistoryViewModel"
 Cohesion: 0.24
 Nodes (5): FilterType, ALL, COMPLETED, IN_PROGRESS, HistoryViewModel
 
-### Community 64 - "JapaDashboardMetrics.kt"
-Cohesion: 0.21
-Nodes (4): JapaDashboardMetrics, JapaDashboardUiState, PieSlice, ValueFormatter
+### Community 27 - "AppUpdateDialog"
+Cohesion: 0.23
+Nodes (5): AppUpdateDialog, View.OnClickListener, View.OnClickListener, View.OnClickListener, IUpdateCallback
 
-### Community 82 - "JapaDashboardLeaderboardAdapter"
-Cohesion: 0.29
-Nodes (4): LeaderboardRow, JapaDashboardLeaderboardAdapter, Diff, VH
+### Community 28 - "ParticipantJapaListFragment.kt"
+Cohesion: 0.06
+Nodes (3): GoogleDriveCredentialProvider, AdminFeedImageUploadFragment, ParticipantJapaListFragment
 
-### Community 84 - "NotificationRenderer.java"
-Cohesion: 0.08
-Nodes (5): NotificationRenderer, CustomTarget<Bitmap>, CustomTarget<Bitmap>, DeepLinking, Utils
+### Community 29 - "UserRole"
+Cohesion: 0.13
+Nodes (6): rolesAllow(), UserRole, ADMIN, GUEST, SUPERADMIN, USER
 
-### Community 91 - "ViewHolder"
-Cohesion: 0.27
-Nodes (3): VH, RecordAdapter, ViewHolder
-
-### Community 147 - "BaseFragment"
+### Community 30 - "ParticipantJapaEntity"
 Cohesion: 0.14
-Nodes (3): BaseFragment, PdfReaderFragment, WebViewFragment
+Nodes (4): JapaTrackerFirebaseRepository, KotiJapaFirebaseRepository, ParticipantJapaEntity, Diff
 
-### Community 164 - "SplashViewModel.kt"
-Cohesion: 0.32
-Nodes (4): NavigationDestination, LOGIN, MAIN, SplashViewModel
+### Community 34 - "JapaRepository"
+Cohesion: 0.15
+Nodes (3): JapaRepository, SyncResult, UpsertResult
+
+### Community 46 - "JapaDashboardLeaderboardAdapter"
+Cohesion: 0.24
+Nodes (4): LeaderboardRow, Diff, JapaDashboardLeaderboardAdapter, VH
+
+### Community 50 - "ViewHolder"
+Cohesion: 0.22
+Nodes (4): VH, VH, RecordAdapter, ViewHolder
+
+### Community 61 - "SettingsFragment.kt"
+Cohesion: 0.05
+Nodes (9): LoginActivity, BaseActivity, SettingsFragment, BaseFragment, LanguageAdapter, LanguageViewHolder, LanguageSelectionDialogFragment, Language (+1 more)
+
+### Community 65 - "launch"
+Cohesion: 0.08
+Nodes (13): CategorySource, DEFAULT, FIREBASE, JapaCategory, JapaCategoryRemoteSource, TypeToken, RemoteCategory, RemoteEnvelope (+5 more)
+
+### Community 66 - "JapaDashboardMetrics.kt"
+Cohesion: 0.14
+Nodes (4): JapaDashboardMetrics, JapaDashboardUiState, PieSlice, JapaDashboardViewModel
+
+### Community 70 - "CompletedJapaDialogFragment.kt"
+Cohesion: 0.25
+Nodes (5): Action, RESTART, START_NEW, VIEW_HISTORY, CompletedJapaDialogFragment
+
+### Community 73 - "HeaderTypes"
+Cohesion: 0.22
+Nodes (8): OnFragmentInteractionListener, HeaderTypes, ALLIMAGES, ARROWTITLE, ONLYIMAGE, ONLYTITLE, REDARROW, TITLECNT
+
+### Community 86 - "AdminFeedImageUploadViewModel.kt"
+Cohesion: 0.29
+Nodes (3): FirebaseFeedRepository, AdminFeedImageUploadViewModel, PendingUpload
+
+### Community 94 - "launch"
+Cohesion: 0.09
+Nodes (6): NavigationDestination, LOGIN, MAIN, SplashViewModel, JapaModuleRegistry, SankalpViewModel
+
+### Community 96 - "HSVJMainActivity.kt"
+Cohesion: 0.18
+Nodes (3): JapaCategoryIds, JapaDeeplinkRouter, StartJapaRoute
+
+### Community 98 - "ContentListFragment.kt"
+Cohesion: 0.13
+Nodes (3): ContentListFragment, FeedsAdapter, VH
+
+### Community 106 - "HistoryFragment.kt"
+Cohesion: 0.14
+Nodes (3): HistoryAdapter, HistoryViewHolder, HistoryFragment
+
+### Community 107 - "ChildEventListener"
+Cohesion: 0.18
+Nodes (3): BroadcastNotificationWatcher, ValueEventListener, ChildEventListener
+
+### Community 119 - "KotiParticipantsCsvExporter"
+Cohesion: 0.27
+Nodes (3): KotiParticipantsCsvExporter, NoParticipantsException, CsvFormats
+
+### Community 127 - "DriveUploadException"
+Cohesion: 0.22
+Nodes (8): DriveUploadException, FirebaseWriteFailed, GoogleAccountRequired, ImageOpenFailed, OAuthTokenFailed, PermissionFailed, UploadFailed, UserNotSignedIn
+
+### Community 166 - "PopupBannerRepository.kt"
+Cohesion: 0.26
+Nodes (3): PopupBannerRepository, PopupBannerData, PopupBannerResponse
 
 ## Knowledge Gaps
-- **18 isolated node(s):** `LOGIN`, `MAIN`, `ADMIN`, `GUEST`, `SUPERADMIN` (+13 more)
-  These have ≤1 connection - possible missing edges. (Counts symbols only; 311 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **160 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **27 isolated node(s):** `FirebaseWriteFailed`, `GoogleAccountRequired`, `ImageOpenFailed`, `OAuthTokenFailed`, `PermissionFailed` (+22 more)
+  These have ≤1 connection - possible missing edges. (Counts symbols only; 435 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **235 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `LogUtils` connect `LogUtils` to `AuthRepository`, `AdminContentRepository`, `BaseActivity`, `MessageDialog.kt`, `AppUpdateDialog`, `NotificationInboxRepository`, `HomeBannerDialog.java`, `AdminInboxFragment.kt`, `ContentListFragment.kt`, `.logException`, `AdminSimpleFragments.kt`, `AppFirebaseMessagingService.kt`, `BroadcastNotificationWatcher.kt`, `.syncToRealtimeDb`, `AdminListFragment.kt`, `AdminPushFragment.kt`, `AdminUsersFragment.kt`, `PushInboxFragment.kt`, `LoginActivity.kt`, `BaseDialog.kt`, `launch`, `NotificationRenderer.java`, `ViewHolder`?**
-  _High betweenness centrality (0.073) - this node is a cross-community bridge._
-- **Are the 2 inferred relationships involving `HomeFragment` (e.g. with `.routeInApp()` and `.onCreate()`) actually correct?**
-  _`HomeFragment` has 2 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `LOGIN`, `MAIN`, `ADMIN` to the rest of the system?**
-  _18 weakly-connected nodes found - possible missing edges._
-- **Should `JapaHostFragment` be split into smaller, more focused modules?**
-  _Cohesion score 0.06095791001451379 - nodes in this community are weakly interconnected._
-- **Why does `HSVJMainActivity` connect `HSVJMainActivity` to `AuthRepository`, `PermissionHelper.kt`, `SettingsFragment.kt`, `SideMenuItem`, `SplashActivity.kt`, `HomeConfigRepository`, `RecyclerView`, `.onCreate`, `ContentListFragment.kt`, `HeaderTypes`, `LoginActivity.kt`, `SharedPref`, `HSVJMainActivity.kt`, `.showMessageDialog`?**
-  _High betweenness centrality (0.067) - this node is a cross-community bridge._
-- **Should `AdminContentRepository` be split into smaller, more focused modules?**
-  _Cohesion score 0.05136986301369863 - nodes in this community are weakly interconnected._
-- **Why does `Japa` connect `Japa` to `.logException`, `launch`, `JapaViewModel`, `JapaHostFragment`, `SankalpViewModel.kt`, `HistoryFragment.kt`, `JapaDao`, `AddRemarksDialogFragment.kt`, `LogUtils`, `JapaDatabase`, `HistoryViewModel`, `HistoryAdapter`, `ParticipantJapaEntity`?**
-  _High betweenness centrality (0.044) - this node is a cross-community bridge._
+- **Why does `LogUtils` connect `LogUtils` to `FeedRepository.kt`, `BaseActivity`, `AppFirebaseMessagingService.kt`, `NotificationRenderer.java`, `NotificationInboxRepository`, `HomeConfigRepository`, `PushInboxFragment.kt`, `AuthRepository`, `JapaDashboardViewModel.kt`, `SharedPref`, `JapaDashboardRepository.kt`, `ForceStartJapaSubmitDialog.kt`, `MessageDialog.kt`, `HomeBannerDialog.java`, `.logException`, `AdminInboxFragment.kt`, `PopupBannerRepository.kt`, `AdminPushFragment.kt`, `StaticPageRepository`, `AdminSimpleFragments.kt`, `AdminUsersFragment.kt`, `LoginViewModel.kt`, `AppUpdateDialog.java`, `StartJapaPhoneDialog.kt`, `ViewHolder`, `lifecyclescope`, `AdminListFragment.kt`, `android.os.Bundle`, `ListOnlyRecordAdapter`, `SettingsFragment.kt`, `AdminForceUpdateFragment.kt`, `HomeFragment.kt`, `.syncToRealtimeDb`, `ChildEventListener`?**
+  _High betweenness centrality (0.088) - this node is a cross-community bridge._
+- **What connects `FirebaseWriteFailed`, `GoogleAccountRequired`, `ImageOpenFailed` to the rest of the system?**
+  _27 weakly-connected nodes found - possible missing edges._
+- **Should `BaseActivity` be split into smaller, more focused modules?**
+  _Cohesion score 0.09885057471264368 - nodes in this community are weakly interconnected._
+- **Why does `ParticipantJapaEntity` connect `ParticipantJapaEntity` to `Record`, `JapaDashboardMetrics.kt`, `JapaRepository`, `Participant`, `JapaDao`, `JapaDashboardViewModel.kt`, `Japa`, `JapaDashboardRepository.kt`, `AppDatabase`, `JapaDashboardFragment.kt`, `ParticipantJapaAdapter`, `ParticipantJapaListFragment.kt`?**
+  _High betweenness centrality (0.057) - this node is a cross-community bridge._
+- **Should `NotificationRenderer.java` be split into smaller, more focused modules?**
+  _Cohesion score 0.09966777408637874 - nodes in this community are weakly interconnected._
+- **Why does `AuthRepository` connect `AuthRepository` to `HSVJMainActivity.kt`, `HomeFragment.kt`, `DriveImageUploader`, `DriveImageUploader.kt`, `AdminSimpleFragments.kt`, `Record`, `AdminUsersFragment.kt`, `HSVJMainActivity`, `LoginViewModel.kt`, `ListOnlyRecordAdapter`, `MoreFragment.kt`, `AdminListFragment.kt`, `AdminFeedImageUploadViewModel.kt`, `MainJapaTrackerActivity`, `ParticipantJapaListFragment.kt`, `UserRole`?**
+  _High betweenness centrality (0.038) - this node is a cross-community bridge._
+- **Should `HomeConfigRepository` be split into smaller, more focused modules?**
+  _Cohesion score 0.14260249554367202 - nodes in this community are weakly interconnected._

@@ -13,9 +13,16 @@ import com.shreeramarchakaru.ssdyysbsklbgapp.R
  */
 object AdminSuggestFields {
 
+    val CATEGORY_DEEP_LINK_KEYS = arrayOf(
+        "SHRISURYANRAYAN",
+        "KRISHNA"
+    )
+
     val REDIRECT_URLS = arrayOf(
         "ALL##REDIRECT##JAPA",
         "ALL##REDIRECT##STARTJAPA",
+        "ALL##REDIRECT##SHRISURYANRAYAN##STARTJAPA",
+        "ALL##REDIRECT##KRISHNA##STARTJAPA",
         "ALL##REDIRECT##HOME",
         "ALL##REDIRECT##INBOX",
         "ALL##REDIRECT##ADMIN",
